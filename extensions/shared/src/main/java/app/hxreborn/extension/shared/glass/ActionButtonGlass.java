@@ -41,8 +41,6 @@ public final class ActionButtonGlass extends View implements ViewTreeObserver.On
 
     private int glyphTint;
 
-    private volatile boolean failed;
-
     public ActionButtonGlass(Context context, View source, Drawable tint, int blurStrengthDp, int tintAlpha) {
         this(context, source, tint, blurStrengthDp, tintAlpha, BarStyleSetting.style(context));
     }
@@ -83,69 +81,38 @@ public final class ActionButtonGlass extends View implements ViewTreeObserver.On
     @Override
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
-        try {
-            if (this.failed) {
-                return;
-            }
-            if (getParent() instanceof ViewGroup parent) {
-                parent.setClipChildren(false);
-            }
-            this.surface.resolveBackdropColor(this);
-            getViewTreeObserver().addOnScrollChangedListener(this.scrollListener);
-            getViewTreeObserver().addOnPreDrawListener(this);
-        } catch (Throwable ignored) {
-            this.failed = true;
+        if (getParent() instanceof ViewGroup parent) {
+            parent.setClipChildren(false);
         }
+        this.surface.resolveBackdropColor(this);
+        getViewTreeObserver().addOnScrollChangedListener(this.scrollListener);
+        getViewTreeObserver().addOnPreDrawListener(this);
     }
 
     @Override
     protected void onDetachedFromWindow() {
-        try {
-            getViewTreeObserver().removeOnScrollChangedListener(this.scrollListener);
-            getViewTreeObserver().removeOnPreDrawListener(this);
-        } catch (Throwable ignored) {
-        }
+        getViewTreeObserver().removeOnScrollChangedListener(this.scrollListener);
+        getViewTreeObserver().removeOnPreDrawListener(this);
         super.onDetachedFromWindow();
     }
 
     @Override
     protected void onSizeChanged(int width, int height, int oldWidth, int oldHeight) {
         super.onSizeChanged(width, height, oldWidth, oldHeight);
-        try {
-            this.surface.setSize(width, height);
-        } catch (Throwable ignored) {
-            this.failed = true;
-        }
+        this.surface.setSize(width, height);
     }
 
     @Override
     public boolean onPreDraw() {
-        try {
-            if (!this.failed && getVisibility() == View.VISIBLE
-                    && this.surface.backdropNeedsRedraw(this.source, this)) {
-                invalidate();
-            }
-        } catch (Throwable ignored) {
-            this.failed = true;
-            try {
-                getViewTreeObserver().removeOnPreDrawListener(this);
-            } catch (Throwable ignoredAgain) {
-            }
+        if (getVisibility() == View.VISIBLE && this.surface.backdropNeedsRedraw(this.source, this)) {
+            invalidate();
         }
         return true;
     }
 
     @Override
     protected void onDraw(Canvas canvas) {
-        try {
-            onDrawInternal(canvas);
-        } catch (Throwable ignored) {
-            this.failed = true;
-        }
-    }
-
-    private void onDrawInternal(Canvas canvas) {
-        if (this.failed || getWidth() <= 0 || getHeight() <= 0) {
+        if (getWidth() <= 0 || getHeight() <= 0) {
             return;
         }
         this.surface.drawBehind(canvas, this.source, this);
