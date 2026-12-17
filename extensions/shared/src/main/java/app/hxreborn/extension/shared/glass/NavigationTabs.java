@@ -76,12 +76,7 @@ final class NavigationTabs {
     View refresh(View navigation) {
         this.items.clear();
         if (this.row == null || !this.row.isAttachedToWindow()) {
-            this.row = findRow(navigation, MIN_TABS);
-            if (this.row == null) {
-                // BOS fix: hiding Calendar/Apps can leave one tab; the bar
-                // must still find it instead of rendering an empty pill.
-                this.row = findRow(navigation, 1);
-            }
+            this.row = findRow(navigation);
         }
         if (this.row == null) {
             return null;
@@ -243,7 +238,7 @@ final class NavigationTabs {
         return (view != null && view.getVisibility() == View.VISIBLE) ? view : null;
     }
 
-    private static ViewGroup findRow(View view, int minTabs) {
+    private static ViewGroup findRow(View view) {
         if (!(view instanceof ViewGroup group)) {
             return null;
         }
@@ -253,11 +248,11 @@ final class NavigationTabs {
                 clickable++;
             }
         }
-        if (clickable >= minTabs) {
+        if (clickable >= MIN_TABS) {
             return group;
         }
         for (int index = 0; index < group.getChildCount(); index++) {
-            final ViewGroup row = findRow(group.getChildAt(index), minTabs);
+            final ViewGroup row = findRow(group.getChildAt(index));
             if (row != null) {
                 return row;
             }
