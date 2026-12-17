@@ -39,6 +39,7 @@ private val AUTHENTICATOR_BRAND_COLORS = listOf(
 @Suppress("unused")
 val accentColorPatch: Patch = patch(
     name = "Custom accent color",
+    default = false,
     description = "Changes the accent color. Choose a color in the patches menu.",
 ) {
     compatibleWith(AppCompatibilities.PROTON_AUTHENTICATOR)
