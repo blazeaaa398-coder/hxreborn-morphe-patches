@@ -155,12 +155,16 @@ public final class FloatingNavigationBar {
     }
 
     public static boolean isEnabled() {
-        Boolean enabled = enabledAtLaunch;
-        if (enabled == null) {
-            enabled = PatchSettings.floatingNavigationBar();
-            enabledAtLaunch = enabled;
+        try {
+            Boolean enabled = enabledAtLaunch;
+            if (enabled == null) {
+                enabled = PatchSettings.floatingNavigationBar();
+                enabledAtLaunch = enabled;
+            }
+            return enabled;
+        } catch (Throwable ignored) {
+            return false;
         }
-        return enabled;
     }
 
     public static int blurStrengthDp(Context context) {
@@ -180,7 +184,11 @@ public final class FloatingNavigationBar {
     }
 
     public static int centralLayout(int stockLayout) {
-        return isEnabled() ? glassLayout(stockLayout) : stockLayout;
+        try {
+            return isEnabled() ? glassLayout(stockLayout) : stockLayout;
+        } catch (Throwable ignored) {
+            return stockLayout;
+        }
     }
 
     public static long dynamicBarColor(long color) {
@@ -208,12 +216,16 @@ public final class FloatingNavigationBar {
     }
 
     public static void menuAttached(View menu) {
-        if (!isBottomBar(menu)) {
-            return;
-        }
-        NavigationPreview.remember(menu);
-        if (menu.getParent() instanceof FloatingNavigationView bar) {
-            GlassBar.prepare(menu, bar);
+        try {
+            if (!isBottomBar(menu)) {
+                return;
+            }
+            NavigationPreview.remember(menu);
+            if (menu.getParent() instanceof FloatingNavigationView bar) {
+                GlassBar.prepare(menu, bar);
+            }
+        } catch (Throwable ignored) {
+            // BOS: fall back to stock bar instead of crashing.
         }
     }
 
