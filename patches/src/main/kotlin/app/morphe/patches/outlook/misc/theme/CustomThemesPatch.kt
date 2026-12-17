@@ -272,6 +272,7 @@ private fun lightModeHeaderColors() = document("res/values/styles.xml").use { st
 @Suppress("unused")
 val customThemesPatch: Patch = patch(
     name = "Add custom themes",
+    default = false,
     description = "Adds Custom color and Custom picture to Outlook's theme picker. " +
         "Pick any color on a color wheel or any photo from the gallery.",
 ) {
