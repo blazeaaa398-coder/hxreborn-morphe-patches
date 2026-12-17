@@ -35,6 +35,8 @@ private const val OBJECT = "Ljava/lang/Object;"
 @Suppress("unused")
 val floatingNavigationBarPatch: Patch = patch(
     name = "Floating navigation bar",
+    // BOS fail-open: opt-in like Outlook/Proton VPN, must never block launch.
+    default = false,
     description = "Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later.",
 ) {
     compatibleWith(AppCompatibilities.PROTON_PASS, AppCompatibilities.PROTON_PASS_FDROID)

@@ -108,12 +108,39 @@ final class NavigationOverlay implements ViewTreeObserver.OnPreDrawListener {
     }
 
     void show(BarTabs tabs) {
-        this.tabRow.show(tabs);
-        this.bar.invalidate();
+        try {
+            this.tabRow.show(tabs);
+            this.bar.invalidate();
+        } catch (Throwable ignored) {
+            FloatingNavigationBar.disable();
+            unregister();
+        }
     }
 
     @Override
     public boolean onPreDraw() {
+        try {
+            if (FloatingNavigationBar.isDisabled()) {
+                unregister();
+                return true;
+            }
+            return onPreDrawInternal();
+        } catch (Throwable ignored) {
+            FloatingNavigationBar.disable();
+            unregister();
+            return true;
+        }
+    }
+
+    private void unregister() {
+        try {
+            this.shield.getViewTreeObserver().removeOnPreDrawListener(this);
+            this.shield.setVisibility(View.GONE);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private boolean onPreDrawInternal() {
         if (PatchesTheme.uiNightMode() != this.nightMode) {
             this.shield.removeView(this.bar);
             inflateBar(FloatingNavigationBar.tabs());
@@ -143,8 +170,12 @@ final class NavigationOverlay implements ViewTreeObserver.OnPreDrawListener {
         this.slide.setInterpolator(
                 slidingIn ? new PathInterpolator(0f, 0f, 0.2f, 1f) : new PathInterpolator(0.4f, 0f, 1f, 1f));
         this.slide.addUpdateListener((animator) -> {
-            this.slideOutFraction = (float) animator.getAnimatedValue();
-            applyTranslation();
+            try {
+                this.slideOutFraction = (float) animator.getAnimatedValue();
+                applyTranslation();
+            } catch (Throwable ignored) {
+                FloatingNavigationBar.disable();
+            }
         });
         this.slide.start();
     }

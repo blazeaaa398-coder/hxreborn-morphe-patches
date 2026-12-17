@@ -28,15 +28,23 @@ final class GlassFillVisibilityListener extends ActivityCallbacksAdapter {
 
     @Override
     public void onActivityStarted(Activity activity) {
-        if (hostsDynamicBar(activity)) {
-            ComposeButtonGlass.setHostVisible(true);
+        try {
+            if (hostsDynamicBar(activity)) {
+                ComposeButtonGlass.setHostVisible(true);
+            }
+        } catch (Throwable ignored) {
+            FloatingNavigationBar.disable();
         }
     }
 
     @Override
     public void onActivityStopped(Activity activity) {
-        if (hostsDynamicBar(activity)) {
-            ComposeButtonGlass.setHostVisible(false);
+        try {
+            if (hostsDynamicBar(activity)) {
+                ComposeButtonGlass.setHostVisible(false);
+            }
+        } catch (Throwable ignored) {
+            FloatingNavigationBar.disable();
         }
     }
 

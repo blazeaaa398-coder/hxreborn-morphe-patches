@@ -188,6 +188,9 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
 
     private boolean hiddenByBar;
 
+    // BOS fail-open latch: stock bar after first glass failure.
+    private volatile boolean failed;
+
     public FloatingNavigationView(Context context, AttributeSet attributes) {
         this(context, attributes, isEnabled(context));
     }
@@ -221,6 +224,14 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
     }
 
     private void loadSettings(Context context) {
+        try {
+            loadSettingsInternal(context);
+        } catch (Throwable ignored) {
+            this.failed = true;
+        }
+    }
+
+    private void loadSettingsInternal(Context context) {
         this.labelsMode = LabelsMode.of(labelsMode(context));
         this.dragsIndicator = SelectionSetting.SWIPE.isActive(context);
         this.ticksOnTabCrossing = SelectionSetting.HAPTICS.isActive(context);
@@ -300,43 +311,59 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
     @Override
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
-        if (!this.enabled) {
-            return;
+        try {
+            if (!this.enabled || this.failed) {
+                return;
+            }
+            if (getParent() instanceof ViewGroup parent) {
+                parent.setClipChildren(false);
+            }
+            this.surface.resolveBackdropColor(this);
+            getViewTreeObserver().addOnScrollChangedListener(this.scrollListener);
+            getViewTreeObserver().addOnPreDrawListener(this);
+        } catch (Throwable ignored) {
+            this.failed = true;
         }
-        if (getParent() instanceof ViewGroup parent) {
-            parent.setClipChildren(false);
-        }
-        this.surface.resolveBackdropColor(this);
-        getViewTreeObserver().addOnScrollChangedListener(this.scrollListener);
-        getViewTreeObserver().addOnPreDrawListener(this);
     }
 
     @Override
     protected void onDetachedFromWindow() {
-        getViewTreeObserver().removeOnScrollChangedListener(this.scrollListener);
-        getViewTreeObserver().removeOnPreDrawListener(this);
-        this.indicator.jumpToTarget();
-        this.source = null;
+        try {
+            getViewTreeObserver().removeOnScrollChangedListener(this.scrollListener);
+            getViewTreeObserver().removeOnPreDrawListener(this);
+            this.indicator.jumpToTarget();
+            this.source = null;
+        } catch (Throwable ignored) {
+            this.failed = true;
+        }
         super.onDetachedFromWindow();
     }
 
     @Override
     public void onWindowFocusChanged(boolean hasWindowFocus) {
         super.onWindowFocusChanged(hasWindowFocus);
-        if (!hasWindowFocus && this.pressed) {
-            release();
+        try {
+            if (!hasWindowFocus && this.pressed) {
+                release();
+            }
+        } catch (Throwable ignored) {
+            this.failed = true;
         }
     }
 
     @Override
     protected void onFinishInflate() {
         super.onFinishInflate();
-        clipNavigation();
+        try {
+            clipNavigation();
+        } catch (Throwable ignored) {
+            this.failed = true;
+        }
     }
 
     private void clipNavigation() {
         final View navigation = getChildAt(0);
-        if (!this.enabled || navigation == null) {
+        if (!this.enabled || this.failed || navigation == null) {
             return;
         }
         navigation.setOutlineProvider(this.surface);
@@ -348,6 +375,23 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
 
     @Override
     public boolean onPreDraw() {
+        try {
+            if (this.failed) {
+                getViewTreeObserver().removeOnPreDrawListener(this);
+                return true;
+            }
+            return onPreDrawInternal();
+        } catch (Throwable ignored) {
+            this.failed = true;
+            try {
+                getViewTreeObserver().removeOnPreDrawListener(this);
+            } catch (Throwable ignoredAgain) {
+            }
+            return true;
+        }
+    }
+
+    private boolean onPreDrawInternal() {
         final View navigation = getChildAt(0);
         if (navigation == null || isExpanded(navigation)) {
             return true;
@@ -466,6 +510,22 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
 
     @Override
     protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
+        try {
+            if (this.failed) {
+                super.onMeasure(widthMeasureSpec, heightMeasureSpec);
+                return;
+            }
+            onMeasureInternal(widthMeasureSpec, heightMeasureSpec);
+        } catch (Throwable ignored) {
+            this.failed = true;
+            try {
+                super.onMeasure(widthMeasureSpec, heightMeasureSpec);
+            } catch (Throwable ignoredAgain) {
+            }
+        }
+    }
+
+    private void onMeasureInternal(int widthMeasureSpec, int heightMeasureSpec) {
         final View navigation = getChildAt(0);
         if (!this.enabled || navigation == null || isExpanded(navigation)) {
             super.onMeasure(widthMeasureSpec, heightMeasureSpec);
@@ -614,6 +674,22 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
 
     @Override
     protected void onLayout(boolean changed, int left, int top, int right, int bottom) {
+        try {
+            if (this.failed) {
+                super.onLayout(changed, left, top, right, bottom);
+                return;
+            }
+            onLayoutInternal(changed, left, top, right, bottom);
+        } catch (Throwable ignored) {
+            this.failed = true;
+            try {
+                super.onLayout(changed, left, top, right, bottom);
+            } catch (Throwable ignoredAgain) {
+            }
+        }
+    }
+
+    private void onLayoutInternal(boolean changed, int left, int top, int right, int bottom) {
         final View navigation = getChildAt(0);
         if (!this.enabled || navigation == null || isExpanded(navigation)) {
             super.onLayout(changed, left, top, right, bottom);
@@ -627,6 +703,22 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
 
     @Override
     protected void dispatchDraw(Canvas canvas) {
+        try {
+            if (this.failed) {
+                super.dispatchDraw(canvas);
+                return;
+            }
+            dispatchDrawInternal(canvas);
+        } catch (Throwable ignored) {
+            this.failed = true;
+            try {
+                super.dispatchDraw(canvas);
+            } catch (Throwable ignoredAgain) {
+            }
+        }
+    }
+
+    private void dispatchDrawInternal(Canvas canvas) {
         final View navigation = getChildAt(0);
         if (!this.enabled || navigation == null || isExpanded(navigation) || navigation.getWidth() <= 0
                 || navigation.getHeight() <= 0 || this.tabs.items().isEmpty()) {
@@ -818,6 +910,15 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
 
     @Override
     public boolean onInterceptTouchEvent(MotionEvent event) {
+        try {
+            return !this.failed && onInterceptTouchEventInternal(event);
+        } catch (Throwable ignored) {
+            this.failed = true;
+            return false;
+        }
+    }
+
+    private boolean onInterceptTouchEventInternal(MotionEvent event) {
         if (!this.enabled || isExpanded(getChildAt(0))) {
             return false;
         }
@@ -858,6 +959,22 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
 
     @Override
     public boolean onTouchEvent(MotionEvent event) {
+        try {
+            if (this.failed) {
+                return super.onTouchEvent(event);
+            }
+            return onTouchEventInternal(event);
+        } catch (Throwable ignored) {
+            this.failed = true;
+            try {
+                return super.onTouchEvent(event);
+            } catch (Throwable ignoredAgain) {
+                return false;
+            }
+        }
+    }
+
+    private boolean onTouchEventInternal(MotionEvent event) {
         if (!this.enabled || isExpanded(getChildAt(0))) {
             return super.onTouchEvent(event);
         }

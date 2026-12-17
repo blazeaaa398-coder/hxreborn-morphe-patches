@@ -197,8 +197,12 @@ final class ComposeButtonGlass implements ViewTreeObserver.OnPreDrawListener {
     }
 
     static void setHostVisible(boolean visible) {
-        hostVisible = visible;
-        showGlassFill(false);
+        try {
+            hostVisible = visible;
+            showGlassFill(false);
+        } catch (Throwable ignored) {
+            FloatingNavigationBar.disable();
+        }
     }
 
     private static void showGlassFill(boolean shown) {
@@ -209,6 +213,31 @@ final class ComposeButtonGlass implements ViewTreeObserver.OnPreDrawListener {
 
     @Override
     public boolean onPreDraw() {
+        try {
+            if (FloatingNavigationBar.isDisabled()) {
+                unregister();
+                return true;
+            }
+            return onPreDrawInternal();
+        } catch (Throwable ignored) {
+            FloatingNavigationBar.disable();
+            unregister();
+            try {
+                release();
+            } catch (Throwable ignoredAgain) {
+            }
+            return true;
+        }
+    }
+
+    private void unregister() {
+        try {
+            this.bar.getViewTreeObserver().removeOnPreDrawListener(this);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private boolean onPreDrawInternal() {
         View host = host();
         if (host == null || !isCapsuleShown() || !(host.getParent() instanceof ViewGroup parent)) {
             release();

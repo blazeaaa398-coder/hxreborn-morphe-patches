@@ -232,6 +232,8 @@ private fun MutableMethod.replaceInlineMessageBackground(index: Int) {
 @Suppress("unused")
 val amoledThemePatch: Patch = patch(
     name = "AMOLED dark theme",
+    // BOS fail-open: opt-in, a theme overlay must never block launch.
+    default = false,
     description = "Replaces the dark theme background with pure black and can dim menus, bars and buttons.",
 ) {
     dependsOn(protonMailWebContentBackgroundExtensionPatch, sharedStreamsExtensionPatch)

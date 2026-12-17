@@ -45,19 +45,28 @@ public final class PatchContext {
             PatchSettings.updateUnreadShortcut(application);
         } catch (Throwable ignored) {
         }
-        application.registerActivityLifecycleCallbacks(new ActivityCallbacksAdapter() {
-            @Override
-            public void onActivityResumed(Activity activity) {
-                resumedActivity = new WeakReference<>(activity);
-            }
-
-            @Override
-            public void onActivityPaused(Activity activity) {
-                if (resumedActivity.get() == activity) {
-                    resumedActivity = new WeakReference<>(null);
+        try {
+            application.registerActivityLifecycleCallbacks(new ActivityCallbacksAdapter() {
+                @Override
+                public void onActivityResumed(Activity activity) {
+                    try {
+                        resumedActivity = new WeakReference<>(activity);
+                    } catch (Throwable ignored) {
+                    }
                 }
-            }
-        });
+
+                @Override
+                public void onActivityPaused(Activity activity) {
+                    try {
+                        if (resumedActivity.get() == activity) {
+                            resumedActivity = new WeakReference<>(null);
+                        }
+                    } catch (Throwable ignored) {
+                    }
+                }
+            });
+        } catch (Throwable ignored) {
+        }
     }
 
     static Activity resumedActivity() {

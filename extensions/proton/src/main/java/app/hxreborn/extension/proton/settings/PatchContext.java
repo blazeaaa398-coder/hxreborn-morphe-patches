@@ -36,12 +36,21 @@ public final class PatchContext {
 
     private static WeakReference<Activity> resumedActivityReference = new WeakReference<>(null);
 
+    // BOS fail-open latches: first overlay failure disables it for the process.
+    private static volatile boolean accentDisabled;
+
+    private static volatile boolean amoledDisabled;
+
     private PatchContext() {
 
     }
 
     public static Activity resumedActivity() {
-        return resumedActivityReference.get();
+        try {
+            return resumedActivityReference.get();
+        } catch (Throwable ignored) {
+            return null;
+        }
     }
 
     @SuppressWarnings("NullableProblems")
@@ -52,20 +61,31 @@ public final class PatchContext {
             // BOS launch hardening: settings setup must never kill Proton at startup.
         }
         try {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            if (!accentDisabled && Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
                 AccentOverlay.install(application);
             }
         } catch (Throwable ignored) {
+            accentDisabled = true;
             // Fall back to the stock accent.
         }
+        try {
+            registerCallbacks(application);
+        } catch (Throwable ignored) {
+            accentDisabled = true;
+            amoledDisabled = true;
+        }
+    }
+
+    private static void registerCallbacks(Application application) {
         application.registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
             @Override
             public void onActivityPreCreated(Activity activity, Bundle bundle) {
                 try {
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                    if (!accentDisabled && Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
                         AccentOverlay.applyTo(activity);
                     }
                 } catch (Throwable ignored) {
+                    accentDisabled = true;
                     // Fall back to the stock accent.
                 }
             }
@@ -73,8 +93,11 @@ public final class PatchContext {
             @Override
             public void onActivityCreated(Activity activity, Bundle bundle) {
                 try {
-                    AmoledBackgroundOverlay.apply(activity);
+                    if (!amoledDisabled) {
+                        AmoledBackgroundOverlay.apply(activity);
+                    }
                 } catch (Throwable ignored) {
+                    amoledDisabled = true;
                     // Fall back to the stock background.
                 }
             }
@@ -85,7 +108,10 @@ public final class PatchContext {
 
             @Override
             public void onActivityResumed(Activity activity) {
-                resumedActivityReference = new WeakReference<>(activity);
+                try {
+                    resumedActivityReference = new WeakReference<>(activity);
+                } catch (Throwable ignored) {
+                }
             }
 
             @Override
@@ -110,8 +136,11 @@ public final class PatchContext {
     }
 
     private static void clearResumedActivity(Activity activity) {
-        if (resumedActivityReference.get() == activity) {
-            resumedActivityReference = new WeakReference<>(null);
+        try {
+            if (resumedActivityReference.get() == activity) {
+                resumedActivityReference = new WeakReference<>(null);
+            }
+        } catch (Throwable ignored) {
         }
     }
 

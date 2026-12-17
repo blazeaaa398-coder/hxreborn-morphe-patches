@@ -88,7 +88,13 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
 
     @Override
     protected void attachBaseContext(Context base) {
-        super.attachBaseContext(PatchesTheme.withNightMode(base));
+        Context themed = base;
+        try {
+            themed = PatchesTheme.withNightMode(base);
+        } catch (Throwable ignored) {
+            // BOS fail-open: stock context instead of closing.
+        }
+        super.attachBaseContext(themed != null ? themed : base);
     }
 
     @Override

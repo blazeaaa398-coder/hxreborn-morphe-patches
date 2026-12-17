@@ -38,24 +38,53 @@ public class SpoofSignature extends Application {
 
     private static Object spoofedPackageManager;
 
-    private static final Signature spoofedSignature;
+    private static Signature spoofedSignature;
+
+    // BOS fail-open: placeholders only in <clinit> (the patcher rewrites these
+    // two strings there). No reflection, decoding or throwing in the static
+    // initializer: a failure there is ExceptionInInitializerError and kills
+    // the app before any try/catch can run. Real setup is lazy, below.
+    private static String packageName;
+
+    private static String certificate;
+
+    private static volatile boolean disabled;
+
+    private static volatile boolean initialized;
 
     static {
-        String packageName = "<package-name>";
-        String certificate = "<certificate>";
-
-        spoofedSignature = new Signature(Base64.decode(certificate, Base64.DEFAULT));
-        try {
-            spoofPackageInfoCreator(packageName);
-        } catch (ReflectiveOperationException ex) {
-            spoofPackageManagerBinder(packageName);
-        }
+        packageName = "<package-name>";
+        certificate = "<certificate>";
     }
 
     @Override
     protected void attachBaseContext(Context base) {
         super.attachBaseContext(base);
+        // BOS fail-open: any spoofing failure disables spoofing for this
+        // process and the app runs stock instead of closing at launch.
+        try {
+            initialize(base);
+        } catch (Throwable ignored) {
+            disabled = true;
+        }
+    }
 
+    private static void initialize(Context base) {
+        if (disabled || initialized) {
+            return;
+        }
+        initialized = true;
+        spoofedSignature = new Signature(Base64.decode(certificate, Base64.DEFAULT));
+        try {
+            spoofPackageInfoCreator(packageName);
+        } catch (Throwable ignored) {
+            try {
+                spoofPackageManagerBinder(packageName);
+            } catch (Throwable ignoredAgain) {
+                disabled = true;
+                return;
+            }
+        }
         PackageManager packageManager = base.getPackageManager();
         if (packageManagerBinder != null) {
             replacePackageManagerProxy(packageManager);
@@ -71,7 +100,13 @@ public class SpoofSignature extends Application {
             @Override
             public PackageInfo createFromParcel(Parcel source) {
                 PackageInfo packageInfo = original.createFromParcel(source);
-                spoofSignatures(packageInfo, packageName, spoofedSignature);
+                try {
+                    if (!disabled) {
+                        spoofSignatures(packageInfo, packageName, spoofedSignature);
+                    }
+                } catch (Throwable ignored) {
+                    disabled = true;
+                }
 
                 return packageInfo;
             }
@@ -100,8 +135,8 @@ public class SpoofSignature extends Application {
     private static void spoofCachedPackageInfo(PackageManager packageManager, String packageName, int flags) {
         try {
             spoofSignatures(packageManager.getPackageInfo(packageName, flags), packageName, spoofedSignature);
-        } catch (PackageManager.NameNotFoundException ex) {
-            throw new IllegalStateException("Could not read the package info of " + packageName, ex);
+        } catch (Throwable ignored) {
+            disabled = true;
         }
     }
 
@@ -126,8 +161,8 @@ public class SpoofSignature extends Application {
 
             packageManagerBinder = binder;
             spoofedPackageManager = packageManager;
-        } catch (ReflectiveOperationException ex) {
-            throw new IllegalStateException("Could not wrap the package manager binder", ex);
+        } catch (Throwable ignored) {
+            disabled = true;
         }
     }
 
@@ -137,14 +172,15 @@ public class SpoofSignature extends Application {
             Field binderField = packageManager.getClass().getDeclaredField("mPM");
             binderField.setAccessible(true);
             binderField.set(packageManager, spoofedPackageManager);
-        } catch (ReflectiveOperationException ex) {
-            throw new IllegalStateException("Could not replace ApplicationPackageManager.mPM", ex);
+        } catch (Throwable ignored) {
+            disabled = true;
         }
     }
 
     @SuppressWarnings("deprecation")
     private static void spoofSignatures(PackageInfo packageInfo, String packageName, Signature spoofed) {
-        if (!packageName.equals(packageInfo.packageName)) {
+        if (packageInfo == null || spoofed == null || packageName == null
+                || !packageName.equals(packageInfo.packageName)) {
             return;
         }
 
@@ -184,14 +220,14 @@ public class SpoofSignature extends Application {
             try {
                 packageManager.getPackageInfo(this.packageName,
                         PackageManager.GET_CONFIGURATIONS | PackageManager.GET_GIDS);
-            } catch (PackageManager.NameNotFoundException ex) {
-                throw new IllegalStateException("Could not read the package info of " + this.packageName, ex);
+            } catch (Throwable ignored) {
+                disabled = true;
             } finally {
                 this.learningThread = null;
             }
 
             if (this.packageInfoTransactionCode < 0) {
-                throw new IllegalStateException("Could not learn the getPackageInfo transaction code");
+                disabled = true;
             }
         }
 
@@ -203,8 +239,12 @@ public class SpoofSignature extends Application {
             }
 
             boolean handled = this.original.transact(code, data, reply, flags);
-            if (handled && reply != null && code == this.packageInfoTransactionCode) {
-                spoofReply(reply);
+            if (!disabled && handled && reply != null && code == this.packageInfoTransactionCode) {
+                try {
+                    spoofReply(reply);
+                } catch (Throwable ignored) {
+                    disabled = true;
+                }
             }
 
             return handled;

@@ -31,7 +31,11 @@ public class PatchApplication extends SpoofSignature {
     @Override
     protected void attachBaseContext(Context base) {
         super.attachBaseContext(base);
-        Utils.setContext(this);
+        try {
+            Utils.setContext(this);
+        } catch (Throwable ignored) {
+            // BOS fail-open: never kill Proton in attachBaseContext.
+        }
     }
 
     @Override

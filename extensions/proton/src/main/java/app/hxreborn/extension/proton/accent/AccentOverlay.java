@@ -46,18 +46,24 @@ public final class AccentOverlay {
 
     private static volatile ResourcesLoader loader;
 
+    // BOS fail-open latch.
+    private static volatile boolean disabled;
+
     private AccentOverlay() {
 
     }
 
     @SuppressLint("DiscouragedApi")
     public static void install(Context context) {
-        final int brandColors = context.getResources()
-            .getIdentifier(BRAND_COLORS_ARRAY, "array", context.getPackageName());
-        if (brandColors == 0) {
+        if (disabled) {
             return;
         }
         try {
+            final int brandColors = context.getResources()
+                .getIdentifier(BRAND_COLORS_ARRAY, "array", context.getPackageName());
+            if (brandColors == 0) {
+                return;
+            }
             final OverlayManager overlayManager = context.getSystemService(OverlayManager.class);
             if (overlayManager == null) {
                 return;
@@ -77,11 +83,19 @@ public final class AccentOverlay {
             loader = resourcesLoader;
             context.getResources().addLoaders(resourcesLoader);
         } catch (Throwable ex) {
-            Logger.printException(() -> "Could not apply the accent color overlay", ex);
+            disabled = true;
+            loader = null;
+            try {
+                Logger.printException(() -> "Could not apply the accent color overlay", ex);
+            } catch (Throwable ignored) {
+            }
         }
     }
 
     public static void applyTo(Context context) {
+        if (disabled) {
+            return;
+        }
         final ResourcesLoader resourcesLoader = loader;
         if (resourcesLoader == null) {
             return;
@@ -89,7 +103,12 @@ public final class AccentOverlay {
         try {
             context.getResources().addLoaders(resourcesLoader);
         } catch (Throwable ex) {
-            Logger.printException(() -> "Could not load the accent color overlay", ex);
+            disabled = true;
+            loader = null;
+            try {
+                Logger.printException(() -> "Could not load the accent color overlay", ex);
+            } catch (Throwable ignored) {
+            }
         }
     }
 

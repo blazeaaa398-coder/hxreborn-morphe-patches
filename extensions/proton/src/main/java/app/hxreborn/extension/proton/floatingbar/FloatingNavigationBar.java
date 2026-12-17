@@ -42,6 +42,18 @@ public final class FloatingNavigationBar {
 
     private static volatile Boolean enabledAtLaunch;
 
+    // BOS fail-open latch: first failure disables the floating bar for the process.
+    private static volatile boolean disabled;
+
+    static void disable() {
+        disabled = true;
+        enabledAtLaunch = false;
+    }
+
+    static boolean isDisabled() {
+        return disabled;
+    }
+
     private static volatile boolean blurStrengthMigrated;
 
     private static volatile float placeholderHeightDp = DEFAULT_PLACEHOLDER_HEIGHT_DP;
@@ -60,7 +72,12 @@ public final class FloatingNavigationBar {
     }
 
     static boolean isEnabledInSettings(Context context) {
-        return preferences(context).getBoolean(ENABLED_KEY, enabledByDefault());
+        try {
+            return !disabled && preferences(context).getBoolean(ENABLED_KEY, enabledByDefault());
+        } catch (Throwable ignored) {
+            disable();
+            return false;
+        }
     }
 
     static void setEnabledInSettings(Context context, boolean enabled) {
@@ -68,38 +85,72 @@ public final class FloatingNavigationBar {
     }
 
     public static boolean isEnabled() {
-        Boolean enabled = enabledAtLaunch;
-        if (enabled == null) {
-            enabled = PatchSettings.isEnabled(ENABLED_KEY, enabledByDefault());
-            enabledAtLaunch = enabled;
+        if (disabled) {
+            return false;
         }
-        return enabled;
+        try {
+            Boolean enabled = enabledAtLaunch;
+            if (enabled == null) {
+                enabled = PatchSettings.isEnabled(ENABLED_KEY, enabledByDefault());
+                enabledAtLaunch = enabled;
+            }
+            return enabled;
+        } catch (Throwable ignored) {
+            disable();
+            return false;
+        }
     }
 
     public static int navigationTransitionMs(int stockMs) {
-        return isEnabled() ? 0 : stockMs;
+        try {
+            return isEnabled() ? 0 : stockMs;
+        } catch (Throwable ignored) {
+            disable();
+            return stockMs;
+        }
     }
 
     public static SharedPreferences preferences(Context context) {
         SharedPreferences preferences = context.getSharedPreferences(PatchSettings.PREFERENCES_NAME,
                 Context.MODE_PRIVATE);
-        if (!blurStrengthMigrated) {
-            LegacyBlurStrength.migrate(preferences, GlassSetting.BLUR_RADIUS.key(), GlassSetting.BLUR_RADIUS.max());
+        try {
+            if (!blurStrengthMigrated) {
+                LegacyBlurStrength.migrate(preferences, GlassSetting.BLUR_RADIUS.key(),
+                        GlassSetting.BLUR_RADIUS.max());
+                blurStrengthMigrated = true;
+            }
+        } catch (Throwable ignored) {
             blurStrengthMigrated = true;
         }
         return preferences;
     }
 
     public static int blurStrengthDp(Context context) {
-        return GlassSetting.BLUR_RADIUS.read(context);
+        try {
+            return disabled ? 0 : GlassSetting.BLUR_RADIUS.read(context);
+        } catch (Throwable ignored) {
+            disable();
+            return 0;
+        }
     }
 
     public static int tintAlpha(Context context) {
-        return Math.round(GlassSetting.OPACITY.read(context) * OPAQUE_ALPHA / (float) GlassSetting.OPACITY.max());
+        try {
+            return disabled ? OPAQUE_ALPHA
+                    : Math.round(GlassSetting.OPACITY.read(context) * OPAQUE_ALPHA / (float) GlassSetting.OPACITY.max());
+        } catch (Throwable ignored) {
+            disable();
+            return OPAQUE_ALPHA;
+        }
     }
 
     public static int labelsMode(Context context) {
-        return LabelsSetting.mode(context).ordinal();
+        try {
+            return disabled ? 0 : LabelsSetting.mode(context).ordinal();
+        } catch (Throwable ignored) {
+            disable();
+            return 0;
+        }
     }
 
     public static int sourceId() {
@@ -124,31 +175,47 @@ public final class FloatingNavigationBar {
     }
 
     public static void attach(Activity activity) {
-        enabledAtLaunch = isEnabledInSettings(activity);
-        if (!enabledAtLaunch) {
-            return;
-        }
-        NavigationOverlay attached = NavigationOverlay.attach(activity, tabs());
-        if (attached != null) {
-            overlay = new WeakReference<>(attached);
-            placeholderHeightDp = attached.footprintDp();
+        try {
+            if (disabled) {
+                return;
+            }
+            enabledAtLaunch = isEnabledInSettings(activity);
+            if (!enabledAtLaunch) {
+                return;
+            }
+            NavigationOverlay attached = NavigationOverlay.attach(activity, tabs());
+            if (attached != null) {
+                overlay = new WeakReference<>(attached);
+                placeholderHeightDp = attached.footprintDp();
+            }
+        } catch (Throwable ignored) {
+            disable();
         }
     }
 
     public static void show(BarTabs shown) {
-        if (!isEnabled()) {
-            return;
-        }
-        tabs = shown;
-        NavigationOverlay current = overlay.get();
-        if (current != null) {
-            current.show(shown);
+        try {
+            if (!isEnabled()) {
+                return;
+            }
+            tabs = shown;
+            NavigationOverlay current = overlay.get();
+            if (current != null) {
+                current.show(shown);
+            }
+        } catch (Throwable ignored) {
+            disable();
         }
     }
 
     public static float navigationInsetDp() {
-        NavigationOverlay current = overlay.get();
-        return (current != null) ? current.bottomInsetDp() : 0f;
+        try {
+            NavigationOverlay current = overlay.get();
+            return (!disabled && current != null) ? current.bottomInsetDp() : 0f;
+        } catch (Throwable ignored) {
+            disable();
+            return 0f;
+        }
     }
 
     public static void setSheetVisible(boolean visible) {
@@ -172,7 +239,12 @@ public final class FloatingNavigationBar {
     }
 
     public static Object placeholder(Object modifier, Object composer) {
-        return isEnabled() ? placeholderModifier(modifier, composer, placeholderHeightDp) : modifier;
+        try {
+            return isEnabled() ? placeholderModifier(modifier, composer, placeholderHeightDp) : modifier;
+        } catch (Throwable ignored) {
+            disable();
+            return modifier;
+        }
     }
 
     private static boolean enabledByDefault() {

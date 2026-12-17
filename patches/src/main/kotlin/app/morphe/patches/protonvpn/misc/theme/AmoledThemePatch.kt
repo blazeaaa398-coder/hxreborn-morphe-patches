@@ -79,6 +79,8 @@ private val amoledSplashBackgroundPatch = patch {
 @Suppress("unused")
 val amoledThemePatch: Patch = patch(
     name = "AMOLED dark theme",
+    // BOS fail-open: opt-in, a theme overlay must never block launch.
+    default = false,
     description = "Replaces the dark theme background with pure black and can dim menus, bars and buttons.",
 ) {
     compatibleWith(AppCompatibilities.PROTON_VPN, AppCompatibilities.PROTON_VPN_FDROID)

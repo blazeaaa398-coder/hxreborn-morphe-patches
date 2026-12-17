@@ -70,22 +70,62 @@ public final class CustomTheme {
 
     private static volatile int generation;
 
+    // BOS fail-open latch: a custom theme must never block launch.
+    private static volatile boolean disabled;
+
     private CustomTheme() {
     }
 
     public static Object colorIcon() {
+        try {
+            return disabled ? null : colorIconInternal();
+        } catch (Throwable ignored) {
+            disabled = true;
+            return null;
+        }
+    }
+
+    private static Object colorIconInternal() {
         return new ThemeIcon(colorIconId());
     }
 
     public static Object pictureIcon() {
+        try {
+            return disabled ? null : pictureIconInternal();
+        } catch (Throwable ignored) {
+            disabled = true;
+            return null;
+        }
+    }
+
+    private static Object pictureIconInternal() {
         return new ThemeIcon(pictureIconId());
     }
 
     public static boolean isCustomOption(Object option) {
+        try {
+            return !disabled && isCustomOptionInternal(option);
+        } catch (Throwable ignored) {
+            disabled = true;
+            return false;
+        }
+    }
+
+    private static boolean isCustomOptionInternal(Object option) {
         return option == colorOption() || option == pictureOption();
     }
 
     public static void applySavedTheme(Context context) {
+        try {
+            if (!disabled) {
+                applySavedThemeInternal(context);
+            }
+        } catch (Throwable ignored) {
+            disabled = true;
+        }
+    }
+
+    private static void applySavedThemeInternal(Context context) {
         SharedPreferences preferences = preferences(context);
         if (preferences.contains(COLOR_KEY)) {
             int color = preferences.getInt(COLOR_KEY, Color.BLACK);
@@ -110,11 +150,30 @@ public final class CustomTheme {
     }
 
     public static boolean isOutdated(Activity activity) {
+        try {
+            return !disabled && isOutdatedInternal(activity);
+        } catch (Throwable ignored) {
+            disabled = true;
+            return false;
+        }
+    }
+
+    private static boolean isOutdatedInternal(Activity activity) {
         Integer prepared = preparedGenerations.get(activity);
         return prepared != null && prepared != generation;
     }
 
     public static boolean openEditor(Object dynamicViewModel, Object appearanceViewModel, Object option,
+            Context context) {
+        try {
+            return !disabled && openEditorInternal(dynamicViewModel, appearanceViewModel, option, context);
+        } catch (Throwable ignored) {
+            disabled = true;
+            return false;
+        }
+    }
+
+    private static boolean openEditorInternal(Object dynamicViewModel, Object appearanceViewModel, Object option,
             Context context) {
         if (selecting || !isCustomOption(option)) {
             return false;
@@ -134,6 +193,15 @@ public final class CustomTheme {
     }
 
     public static Object palette(Object themeStyle) {
+        try {
+            return disabled ? null : paletteInternal(themeStyle);
+        } catch (Throwable ignored) {
+            disabled = true;
+            return null;
+        }
+    }
+
+    private static Object paletteInternal(Object themeStyle) {
         if (themeStyle != customThemeStyle() || composeRamp == null) {
             return null;
         }
@@ -144,10 +212,28 @@ public final class CustomTheme {
     }
 
     public static boolean isCustomPaletteInDarkMode(Object themePalette, boolean darkTheme) {
+        try {
+            return !disabled && isCustomPaletteInDarkModeInternal(themePalette, darkTheme);
+        } catch (Throwable ignored) {
+            disabled = true;
+            return false;
+        }
+    }
+
+    private static boolean isCustomPaletteInDarkModeInternal(Object themePalette, boolean darkTheme) {
         return darkTheme && themePalette != null && themePalette == palette;
     }
 
     public static int customSearchPillLayout(Context context) {
+        try {
+            return disabled ? 0 : customSearchPillLayoutInternal(context);
+        } catch (Throwable ignored) {
+            disabled = true;
+            return 0;
+        }
+    }
+
+    private static int customSearchPillLayoutInternal(Context context) {
         if (!isNightMode(context) || currentOption(context) != colorOption()) {
             return 0;
         }
@@ -155,6 +241,15 @@ public final class CustomTheme {
     }
 
     public static long transformPackedColor(long packed) {
+        try {
+            return disabled ? packed : transformPackedColorInternal(packed);
+        } catch (Throwable ignored) {
+            disabled = true;
+            return packed;
+        }
+    }
+
+    private static long transformPackedColorInternal(long packed) {
         if ((packed & COLOR_SPACE_MASK) != 0 || composeRamp == null) {
             return packed;
         }
@@ -163,6 +258,15 @@ public final class CustomTheme {
     }
 
     public static Context prominentDialogContext(Context context) {
+        try {
+            return disabled ? null : prominentDialogContextInternal(context);
+        } catch (Throwable ignored) {
+            disabled = true;
+            return null;
+        }
+    }
+
+    private static Context prominentDialogContextInternal(Context context) {
         if (themeStyle(currentOption(context)) != customThemeStyle()) {
             return null;
         }
@@ -170,6 +274,15 @@ public final class CustomTheme {
     }
 
     public static int immersiveThemeOverlay(Context context, int overlay) {
+        try {
+            return disabled ? overlay : immersiveThemeOverlayInternal(context, overlay);
+        } catch (Throwable ignored) {
+            disabled = true;
+            return overlay;
+        }
+    }
+
+    private static int immersiveThemeOverlayInternal(Context context, int overlay) {
         if (currentOption(context) != pictureOption()) {
             return overlay;
         }

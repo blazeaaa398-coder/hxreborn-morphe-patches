@@ -31,6 +31,9 @@ public final class AmoledBackgroundOverlay {
 
     private static final String STYLE = "ThemeOverlay.Patches.AmoledBackground";
 
+    // BOS fail-open latch.
+    private static volatile boolean disabled;
+
     private AmoledBackgroundOverlay() {
 
     }
@@ -42,6 +45,16 @@ public final class AmoledBackgroundOverlay {
     @SuppressLint("DiscouragedApi")
     @SuppressWarnings("resource")
     public static void apply(Activity activity) {
+        try {
+            if (!disabled) {
+                applyInternal(activity);
+            }
+        } catch (Throwable ignored) {
+            disabled = true;
+        }
+    }
+
+    private static void applyInternal(Activity activity) {
         if (!isPatched() || !AmoledTheme.isEnabled()) {
             return;
         }

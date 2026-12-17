@@ -45,10 +45,22 @@ public final class NavigationTabs {
     private static final Map<Object, Boolean> NAVIGATION_RAIL_BY_SUITE_STATE = Collections
         .synchronizedMap(new WeakHashMap<>());
 
+    // BOS fail-open latch: hiding must never block launch; stock tabs on error.
+    private static volatile boolean disabled;
+
     private NavigationTabs() {
     }
 
     public static List<Object> pinnedApps(Object appManager, List<Object> pinnedApps) {
+        try {
+            return disabled ? pinnedApps : pinnedAppsInternal(appManager, pinnedApps);
+        } catch (Throwable ignored) {
+            disabled = true;
+            return pinnedApps;
+        }
+    }
+
+    private static List<Object> pinnedAppsInternal(Object appManager, List<Object> pinnedApps) {
         CALENDAR_INDEX_BY_APP_MANAGER.put(appManager, indexOfCalendar(pinnedApps));
         int calendarIndex = hiddenCalendarIndex(pinnedApps);
         if (calendarIndex == NOT_FOUND) {
@@ -60,6 +72,15 @@ public final class NavigationTabs {
     }
 
     public static List<Object> moreApps(List<Object> pinnedApps, List<Object> moreApps) {
+        try {
+            return disabled ? moreApps : moreAppsInternal(pinnedApps, moreApps);
+        } catch (Throwable ignored) {
+            disabled = true;
+            return moreApps;
+        }
+    }
+
+    private static List<Object> moreAppsInternal(List<Object> pinnedApps, List<Object> moreApps) {
         int calendarIndex = hiddenCalendarIndex(pinnedApps);
         if (calendarIndex == NOT_FOUND) {
             return moreApps;
@@ -71,6 +92,15 @@ public final class NavigationTabs {
     }
 
     public static int calendarRestoreIndex(Object appManager, List<Object> pinnedApps, List<Object> moreApps) {
+        try {
+            return disabled ? NOT_FOUND : calendarRestoreIndexInternal(appManager, pinnedApps, moreApps);
+        } catch (Throwable ignored) {
+            disabled = true;
+            return NOT_FOUND;
+        }
+    }
+
+    private static int calendarRestoreIndexInternal(Object appManager, List<Object> pinnedApps, List<Object> moreApps) {
         int storedIndex = storedCalendarIndex(appManager);
         if (!PatchSettings.hideCalendarTab() || storedIndex == NOT_FOUND || indexOfCalendar(pinnedApps) != NOT_FOUND
                 || indexOfCalendar(moreApps) == NOT_FOUND) {
@@ -80,6 +110,15 @@ public final class NavigationTabs {
     }
 
     public static List<Object> savedPinnedApps(int restoreIndex, List<Object> pinnedApps, List<Object> moreApps) {
+        try {
+            return disabled ? pinnedApps : savedPinnedAppsInternal(restoreIndex, pinnedApps, moreApps);
+        } catch (Throwable ignored) {
+            disabled = true;
+            return pinnedApps;
+        }
+    }
+
+    private static List<Object> savedPinnedAppsInternal(int restoreIndex, List<Object> pinnedApps, List<Object> moreApps) {
         if (restoreIndex == NOT_FOUND) {
             return pinnedApps;
         }
@@ -89,6 +128,15 @@ public final class NavigationTabs {
     }
 
     public static List<Object> savedMoreApps(int restoreIndex, List<Object> moreApps) {
+        try {
+            return disabled ? moreApps : savedMoreAppsInternal(restoreIndex, moreApps);
+        } catch (Throwable ignored) {
+            disabled = true;
+            return moreApps;
+        }
+    }
+
+    private static List<Object> savedMoreAppsInternal(int restoreIndex, List<Object> moreApps) {
         if (restoreIndex == NOT_FOUND) {
             return moreApps;
         }
@@ -98,6 +146,16 @@ public final class NavigationTabs {
     }
 
     public static void hideAppsTab(Menu tabs) {
+        try {
+            if (!disabled) {
+                hideAppsTabInternal(tabs);
+            }
+        } catch (Throwable ignored) {
+            disabled = true;
+        }
+    }
+
+    private static void hideAppsTabInternal(Menu tabs) {
         if (!PatchSettings.hideAppsTab()) {
             return;
         }
@@ -111,19 +169,46 @@ public final class NavigationTabs {
     }
 
     public static boolean isAppsTabHidden(boolean noMoreApps) {
-        return noMoreApps || PatchSettings.hideAppsTab();
+        try {
+            return noMoreApps || (!disabled && PatchSettings.hideAppsTab());
+        } catch (Throwable ignored) {
+            disabled = true;
+            return noMoreApps;
+        }
     }
 
     public static void setNavigationRail(Object navigationSuiteState, boolean navigationRail) {
-        NAVIGATION_RAIL_BY_SUITE_STATE.put(navigationSuiteState, navigationRail);
+        try {
+            NAVIGATION_RAIL_BY_SUITE_STATE.put(navigationSuiteState, navigationRail);
+        } catch (Throwable ignored) {
+            disabled = true;
+        }
     }
 
     public static boolean navigationSuiteVisible(Object navigationSuiteState, boolean visible) {
+        try {
+            return disabled ? visible : navigationSuiteVisibleInternal(navigationSuiteState, visible);
+        } catch (Throwable ignored) {
+            disabled = true;
+            return visible;
+        }
+    }
+
+    private static boolean navigationSuiteVisibleInternal(Object navigationSuiteState, boolean visible) {
         return Boolean.TRUE.equals(NAVIGATION_RAIL_BY_SUITE_STATE.get(navigationSuiteState)) ? visible
                 : navigationBarVisible(visible);
     }
 
     public static boolean navigationBarVisible(boolean visible) {
+        try {
+            return disabled ? visible : navigationBarVisibleInternal(visible);
+        } catch (Throwable ignored) {
+            disabled = true;
+            return visible;
+        }
+    }
+
+    private static boolean navigationBarVisibleInternal(boolean visible) {
         // BOS fix: "Hide whole bar" + Floating bar left an empty pill with
         // no tabs. Floating bar wins; hide-whole-bar applies without it.
         final boolean floating = AppliedPatches.isApplied(AppliedPatches.FLOATING_NAVIGATION_BAR)
