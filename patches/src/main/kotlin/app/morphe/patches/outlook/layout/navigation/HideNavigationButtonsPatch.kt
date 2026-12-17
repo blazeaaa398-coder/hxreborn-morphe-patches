@@ -38,6 +38,7 @@ private const val NAVIGATION_TABS_CLASS = "Lapp/hxreborn/extension/outlook/navig
 @Suppress("unused")
 val hideNavigationButtonsPatch: Patch = patch(
     name = "Hide navigation buttons",
+    default = false,
     description = "Hides Calendar, Apps or the whole bottom bar. Choose which in the patches menu.",
 ) {
     compatibleWith(AppCompatibilities.OUTLOOK)
