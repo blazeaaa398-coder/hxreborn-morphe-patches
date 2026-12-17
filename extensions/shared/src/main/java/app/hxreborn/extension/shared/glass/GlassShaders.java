@@ -58,7 +58,7 @@ final class GlassShaders {
     static RuntimeShader compile(String program) {
         try {
             return new RuntimeShader(program);
-        } catch (Throwable ex) {
+        } catch (IllegalArgumentException ex) {
             Log.w(LOG_TAG, "Glass shader did not compile, drawing without it", ex);
             return null;
         }
