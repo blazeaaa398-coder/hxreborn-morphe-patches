@@ -39,8 +39,6 @@ public final class GlassBackground extends Drawable
 
     private View source;
 
-    private volatile boolean failed;
-
     private GlassBackground(View bar, Drawable fill, int blurStrengthDp, int tintAlpha) {
         final Context context = bar.getContext();
         this.bar = bar;
@@ -58,61 +56,34 @@ public final class GlassBackground extends Drawable
 
     @Override
     public void onViewAttachedToWindow(View view) {
-        try {
-            if (!this.failed) {
-                this.surface.resolveBackdropColor(view);
-                this.source = contentBehind(view);
-                view.getViewTreeObserver().addOnPreDrawListener(this);
-            }
-        } catch (Throwable ignored) {
-            this.failed = true;
-        }
+        this.surface.resolveBackdropColor(view);
+        this.source = contentBehind(view);
+        view.getViewTreeObserver().addOnPreDrawListener(this);
     }
 
     @Override
     public void onViewDetachedFromWindow(View view) {
-        try {
-            view.getViewTreeObserver().removeOnPreDrawListener(this);
-        } catch (Throwable ignored) {
-        }
+        view.getViewTreeObserver().removeOnPreDrawListener(this);
         this.source = null;
     }
 
     @Override
     public boolean onPreDraw() {
-        try {
-            if (!this.failed && this.surface.backdropNeedsRedraw(this.source, this.bar)) {
-                invalidateSelf();
-            }
-        } catch (Throwable ignored) {
-            this.failed = true;
-            try {
-                this.bar.getViewTreeObserver().removeOnPreDrawListener(this);
-            } catch (Throwable ignoredAgain) {
-            }
+        if (this.surface.backdropNeedsRedraw(this.source, this.bar)) {
+            invalidateSelf();
         }
         return true;
     }
 
     @Override
     protected void onBoundsChange(Rect bounds) {
-        try {
-            this.surface.setSize(bounds.width(), bounds.height());
-        } catch (Throwable ignored) {
-            this.failed = true;
-        }
+        this.surface.setSize(bounds.width(), bounds.height());
     }
 
     @Override
     public void draw(Canvas canvas) {
-        try {
-            if (!this.failed) {
-                this.surface.drawBehind(canvas, this.source, this.bar);
-                this.surface.drawEdge(canvas);
-            }
-        } catch (Throwable ignored) {
-            this.failed = true;
-        }
+        this.surface.drawBehind(canvas, this.source, this.bar);
+        this.surface.drawEdge(canvas);
     }
 
     private static View contentBehind(View bar) {
