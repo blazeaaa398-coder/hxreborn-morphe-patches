@@ -36,8 +36,15 @@ public final class PatchContext {
     }
 
     public static void attach(Application application) {
-        PatchSettings.initialize(application);
-        PatchSettings.updateUnreadShortcut(application);
+        // BOS: never let patch setup kill Outlook at launch.
+        try {
+            PatchSettings.initialize(application);
+        } catch (Throwable ignored) {
+        }
+        try {
+            PatchSettings.updateUnreadShortcut(application);
+        } catch (Throwable ignored) {
+        }
         application.registerActivityLifecycleCallbacks(new ActivityCallbacksAdapter() {
             @Override
             public void onActivityResumed(Activity activity) {
