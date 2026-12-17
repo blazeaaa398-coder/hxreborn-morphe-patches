@@ -36,37 +36,21 @@ public final class PatchContext {
     }
 
     public static void attach(Application application) {
-        // BOS: never let patch setup kill Outlook at launch.
-        try {
-            PatchSettings.initialize(application);
-        } catch (Throwable ignored) {
-        }
-        try {
-            PatchSettings.updateUnreadShortcut(application);
-        } catch (Throwable ignored) {
-        }
-        try {
-            application.registerActivityLifecycleCallbacks(new ActivityCallbacksAdapter() {
-                @Override
-                public void onActivityResumed(Activity activity) {
-                    try {
-                        resumedActivity = new WeakReference<>(activity);
-                    } catch (Throwable ignored) {
-                    }
-                }
+        PatchSettings.initialize(application);
+        PatchSettings.updateUnreadShortcut(application);
+        application.registerActivityLifecycleCallbacks(new ActivityCallbacksAdapter() {
+            @Override
+            public void onActivityResumed(Activity activity) {
+                resumedActivity = new WeakReference<>(activity);
+            }
 
-                @Override
-                public void onActivityPaused(Activity activity) {
-                    try {
-                        if (resumedActivity.get() == activity) {
-                            resumedActivity = new WeakReference<>(null);
-                        }
-                    } catch (Throwable ignored) {
-                    }
+            @Override
+            public void onActivityPaused(Activity activity) {
+                if (resumedActivity.get() == activity) {
+                    resumedActivity = new WeakReference<>(null);
                 }
-            });
-        } catch (Throwable ignored) {
-        }
+            }
+        });
     }
 
     static Activity resumedActivity() {
