@@ -21,6 +21,7 @@ import app.morphe.patches.shared.misc.extension.sharedSignatureExtensionPatch
 val spoofSignaturePatch: Patch = patch(
     name = "Spoof signature",
     description = "Restores product loading on patched installs.",
+    default = false,
 ) {
     dependsOn(aliexpressSettingsExtensionPatch, sharedSignatureExtensionPatch)
     compatibleWith(AppCompatibilities.ALIEXPRESS)

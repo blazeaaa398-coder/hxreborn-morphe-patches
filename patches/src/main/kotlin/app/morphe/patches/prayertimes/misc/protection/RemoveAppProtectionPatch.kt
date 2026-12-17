@@ -16,6 +16,7 @@ val removeAppProtectionPatch = patch(
     name = "Remove app protection",
     description = "Lets a patched build of the Wear OS app start. " +
         "Syncing with the phone app requires both apps patched with the same signing key.",
+    default = false,
 ) {
     compatibleWith(AppCompatibilities.PRAYER_TIMES_WEAR)
 

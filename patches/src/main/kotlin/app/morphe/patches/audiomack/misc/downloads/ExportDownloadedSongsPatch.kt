@@ -58,6 +58,7 @@ val exportDownloadedSongsPatch: Patch = patch(
     description = "Adds Save to device and Share file to the menu of downloaded songs. " +
         "Saves songs to Music/Audiomack as Artist - Title, with their tags and cover art. " +
         "Requires Android 10 or later.",
+    default = false,
 ) {
     compatibleWith(AppCompatibilities.AUDIOMACK)
     dependsOn(audiomackExportDownloadsExtensionPatch, exportRowLabelsPatch)

@@ -30,6 +30,7 @@ val visualTraceroutePatch: Patch = patch(
     name = "Visual traceroute",
     description = "Shows the hops of the current or last traceroute on an OpenStreetMap map. " +
         "Map tiles load from tile.openstreetmap.org.",
+    default = false,
 ) {
     dependsOn(netanalyzerVisualTracerouteExtensionPatch)
     compatibleWith(AppCompatibilities.NETWORK_ANALYZER)

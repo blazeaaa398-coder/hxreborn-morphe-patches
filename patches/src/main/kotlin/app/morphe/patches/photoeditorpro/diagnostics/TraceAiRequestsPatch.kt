@@ -36,6 +36,7 @@ val traceAiRequestsPatch: Patch = patch(
     name = "Inspect AI requests",
     description = "Shows the network calls an AI tool makes, such as HTTP requests and " +
         "Firebase uploads. Keeps a log of them.",
+    default = false,
 ) {
     dependsOn(photoeditorproInspectAiRequestsExtensionPatch)
     compatibleWith(AppCompatibilities.PHOTO_EDITOR_PRO)

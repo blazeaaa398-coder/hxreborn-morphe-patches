@@ -17,5 +17,5 @@ val gmsCoreSupportPatch = gmsCoreSupportPatchFor(
     AppCompatibilities.SHOTSY,
     removePairipProtectionPatch,
     playServicesCredentialProviderPatch,
-    default = true,
+    default = false,
 )

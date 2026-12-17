@@ -17,5 +17,5 @@ val gmsCoreSupportPatch = gmsCoreSupportPatchFor(
     AppCompatibilities.AIRBRUSH,
     spoofSignaturePatch,
     playServicesCredentialProviderPatch,
-    default = true,
+    default = false,
 )

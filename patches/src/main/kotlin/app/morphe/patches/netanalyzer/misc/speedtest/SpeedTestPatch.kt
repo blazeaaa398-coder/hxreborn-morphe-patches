@@ -25,6 +25,7 @@ import app.morphe.patches.shared.misc.extension.netanalyzerSpeedTestExtensionPat
 val speedTestPatch: Patch = patch(
     name = "Speed test",
     description = "Adds an internet speed test with download and upload charts and a test history.",
+    default = false,
 ) {
     dependsOn(netanalyzerChannelUsageActivityExtensionPatch, netanalyzerChartViewExtensionPatch, netanalyzerSpeedTestExtensionPatch)
     compatibleWith(AppCompatibilities.NETWORK_ANALYZER)

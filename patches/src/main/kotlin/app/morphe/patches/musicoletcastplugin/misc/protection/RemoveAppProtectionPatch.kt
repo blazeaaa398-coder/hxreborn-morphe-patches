@@ -17,6 +17,7 @@ val removeAppProtectionPatch = patch(
     name = "Remove app protection",
     description = "Lets a patched build start. " +
         "Cast in Musicolet requires both apps patched with the same signing key.",
+    default = false,
 ) {
     compatibleWith(AppCompatibilities.MUSICOLET_CAST_PLUGIN)
 

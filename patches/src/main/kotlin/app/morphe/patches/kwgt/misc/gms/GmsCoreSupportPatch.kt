@@ -17,5 +17,5 @@ val gmsCoreSupportPatch = gmsCoreSupportPatchFor(
     AppCompatibilities.KWGT,
     restoreVirtualizedMethodsPatch,
     removePairipProtectionPatch,
-    default = true,
+    default = false,
 )

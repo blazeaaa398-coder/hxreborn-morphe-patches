@@ -21,6 +21,7 @@ private const val APPLICATION_CLASS = "Lcom/tradingview/tradingviewapp/TradingVi
 val spoofSignaturePatch: Patch = patch(
     name = "Spoof signature",
     description = "Enables push notifications for alerts.",
+    default = false,
 ) {
     dependsOn(sharedSignatureExtensionPatch, patchesSettingsPatch)
     compatibleWith(AppCompatibilities.TRADINGVIEW)

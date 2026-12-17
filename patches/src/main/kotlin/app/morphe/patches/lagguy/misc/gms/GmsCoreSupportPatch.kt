@@ -15,5 +15,5 @@ import app.morphe.patches.shared.misc.gms.gmsCoreSupportPatchFor
 val gmsCoreSupportPatch = gmsCoreSupportPatchFor(
     AppCompatibilities.LAGGUY_WALLPAPERS,
     spoofSignaturePatch,
-    default = true,
+    default = false,
 )

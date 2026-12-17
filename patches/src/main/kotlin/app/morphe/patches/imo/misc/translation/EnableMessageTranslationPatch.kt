@@ -15,6 +15,7 @@ import app.morphe.patches.shared.compat.AppCompatibilities
 val enableMessageTranslationPatch = patch(
     name = "Enable message translation",
     description = "Enables translating received messages.",
+    default = false,
 ) {
     compatibleWith(AppCompatibilities.IMO, AppCompatibilities.IMO_HD)
 

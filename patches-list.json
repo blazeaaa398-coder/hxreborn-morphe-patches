@@ -4243,7 +4243,7 @@
     {
       "name": "Custom location",
       "description": "Sets the location shown on your BeReal to a place you choose on a map or by name.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -11003,7 +11003,7 @@
     {
       "name": "Enable message translation",
       "description": "Enables translating received messages.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -11546,7 +11546,7 @@
     {
       "name": "Export downloaded songs",
       "description": "Adds Save to device and Share file to the menu of downloaded songs. Saves songs to Music/Audiomack as Artist - Title, with their tags and cover art. Requires Android 10 or later.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -11604,7 +11604,7 @@
     {
       "name": "Export results",
       "description": "Adds an export menu to Ping, Traceroute, Port Scan, DNS, Whois, LAN Scan, Wi-Fi Signal and Information, with plain text and CSV output.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -11638,7 +11638,7 @@
     {
       "name": "External IP details",
       "description": "Adds a Details button to the External IP rows that shows the address's hostname, network operator and location.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -14012,7 +14012,7 @@
     {
       "name": "GmsCore support",
       "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -14080,7 +14080,7 @@
     {
       "name": "GmsCore support",
       "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -14126,7 +14126,7 @@
     {
       "name": "GmsCore support",
       "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -14264,7 +14264,7 @@
     {
       "name": "GmsCore support",
       "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -14298,7 +14298,7 @@
     {
       "name": "GmsCore support",
       "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -14356,7 +14356,7 @@
     {
       "name": "GmsCore support",
       "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -14414,7 +14414,7 @@
     {
       "name": "GmsCore support",
       "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -14460,7 +14460,7 @@
     {
       "name": "GmsCore support",
       "description": "Opens Chipolo with its map and Google sign-in on phones without Google Play Services. Requires GmsCore to be installed.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -14494,7 +14494,7 @@
     {
       "name": "GmsCore support",
       "description": "Opens DeepSeek on phones without Google Play Services and signs in with Google through GmsCore. Requires GmsCore to be installed.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -14558,7 +14558,7 @@
     {
       "name": "GmsCore support",
       "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -14650,7 +14650,7 @@
     {
       "name": "GmsCore support",
       "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -14708,7 +14708,7 @@
     {
       "name": "GmsCore support",
       "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -14800,7 +14800,7 @@
     {
       "name": "GmsCore support",
       "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -14929,7 +14929,7 @@
     {
       "name": "GmsCore support",
       "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -14963,7 +14963,7 @@
     {
       "name": "GmsCore support",
       "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -15043,7 +15043,7 @@
     {
       "name": "GmsCore support",
       "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -15135,7 +15135,7 @@
     {
       "name": "GmsCore support",
       "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -15249,7 +15249,7 @@
     {
       "name": "GmsCore support",
       "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -15354,7 +15354,7 @@
     {
       "name": "GmsCore support",
       "description": "Signs in to Google accounts through GmsCore instead of Google Play Services. Requires GmsCore.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -15514,7 +15514,7 @@
     {
       "name": "GmsCore support",
       "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -15560,7 +15560,7 @@
     {
       "name": "GmsCore support",
       "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -15606,7 +15606,7 @@
     {
       "name": "GmsCore support",
       "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -15739,7 +15739,7 @@
     {
       "name": "GmsCore support",
       "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -15807,7 +15807,7 @@
     {
       "name": "GmsCore support",
       "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -15887,7 +15887,7 @@
     {
       "name": "GmsCore support",
       "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -15991,7 +15991,7 @@
     {
       "name": "GmsCore support",
       "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -16071,7 +16071,7 @@
     {
       "name": "GmsCore support",
       "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -16115,7 +16115,7 @@
     {
       "name": "GmsCore support",
       "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -20957,7 +20957,7 @@
     {
       "name": "Inspect AI requests",
       "description": "Shows the network calls an AI tool makes, such as HTTP requests and Firebase uploads. Keeps a log of them.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -29303,7 +29303,7 @@
     {
       "name": "Remove app protection",
       "description": "Lets a patched build start.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -29349,7 +29349,7 @@
     {
       "name": "Remove app protection",
       "description": "Lets a patched build start. Cast in Musicolet requires both apps patched with the same signing key.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -29383,7 +29383,7 @@
     {
       "name": "Remove app protection",
       "description": "Lets a patched build of the Wear OS app start. Syncing with the phone app requires both apps patched with the same signing key.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -36888,7 +36888,7 @@
     {
       "name": "Speed test",
       "description": "Adds an internet speed test with download and upload charts and a test history.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -36922,7 +36922,7 @@
     {
       "name": "Speed up AI tools",
       "description": "Shortens the AI tool wait by polling for the result more often and uploading the photo in larger chunks.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -37154,7 +37154,7 @@
     {
       "name": "Spoof signature",
       "description": "Restores product loading on patched installs.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -37200,7 +37200,7 @@
     {
       "name": "Spoof signature",
       "description": "Lets a new phone number receive the verification code and sign in.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -37246,7 +37246,7 @@
     {
       "name": "Spoof signature",
       "description": "Removes the modified app warning that stops video playback.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -37299,7 +37299,7 @@
     {
       "name": "Spoof signature",
       "description": "Removes the modified app warning that stops video playback.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -37345,7 +37345,7 @@
     {
       "name": "Spoof signature",
       "description": "Enables sign-up and sign-in.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -37391,7 +37391,7 @@
     {
       "name": "Spoof signature",
       "description": "Restores phone verification by call when signing in and lets the app get its push token.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -37474,7 +37474,7 @@
     {
       "name": "Spoof signature",
       "description": "Enables push notifications.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -37508,7 +37508,7 @@
     {
       "name": "Spoof signature",
       "description": "Enables push notifications for alerts.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -37554,7 +37554,7 @@
     {
       "name": "Spoof signature",
       "description": "Lets the app send and receive messages and get its push token.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -47777,7 +47777,7 @@
     {
       "name": "Use Mapbox map",
       "description": "Draws the map with Mapbox instead of Google Maps.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -47857,7 +47857,7 @@
     {
       "name": "Visual traceroute",
       "description": "Shows the hops of the current or last traceroute on an OpenStreetMap map. Map tiles load from tile.openstreetmap.org.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {

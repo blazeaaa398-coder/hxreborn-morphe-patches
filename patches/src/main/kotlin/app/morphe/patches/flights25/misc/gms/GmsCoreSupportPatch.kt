@@ -15,5 +15,5 @@ import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
 val gmsCoreSupportPatch = gmsCoreSupportPatchFor(
     AppCompatibilities.FLIGHTS25,
     removePairipProtectionPatch,
-    default = true,
+    default = false,
 )

@@ -26,5 +26,5 @@ private val gmsCoreSupportMarkerPatch = patch {
 val gmsCoreSupportPatch: Patch = gmsCoreSupportPatchFor(
     AppCompatibilities.ALIEXPRESS,
     gmsCoreSupportMarkerPatch,
-    default = true,
+    default = false,
 )

@@ -27,6 +27,7 @@ internal const val DIGEST_ERROR = "error!"
 val spoofSignaturePatch = patch(
     name = "Spoof signature",
     description = "Removes the modified app warning that stops video playback.",
+    default = false,
 ) {
     compatibleWith(AppCompatibilities.CASTLE)
 

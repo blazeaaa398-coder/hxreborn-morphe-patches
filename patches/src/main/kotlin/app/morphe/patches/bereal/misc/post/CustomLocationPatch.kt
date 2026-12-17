@@ -20,6 +20,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 val customLocationPatch: Patch = patch(
     name = "Custom location",
     description = "Sets the location shown on your BeReal to a place you choose on a map or by name.",
+    default = false,
 ) {
     compatibleWith(AppCompatibilities.BEREAL)
     dependsOn(settingsPatch)

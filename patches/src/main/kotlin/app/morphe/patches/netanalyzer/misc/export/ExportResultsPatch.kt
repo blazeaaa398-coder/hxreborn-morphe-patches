@@ -63,6 +63,7 @@ val exportResultsPatch: Patch = patch(
     name = "Export results",
     description = "Adds an export menu to Ping, Traceroute, Port Scan, DNS, Whois, LAN Scan, Wi-Fi Signal and " +
         "Information, with plain text and CSV output.",
+    default = false,
 ) {
     compatibleWith(AppCompatibilities.NETWORK_ANALYZER)
     availability(requireArm64)

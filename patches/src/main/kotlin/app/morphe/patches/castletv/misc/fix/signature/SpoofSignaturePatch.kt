@@ -108,6 +108,7 @@ private fun MutableMethod.addSignedRequestRetry() {
 val spoofSignaturePatch = patch(
     name = "Spoof signature",
     description = "Removes the modified app warning that stops video playback.",
+    default = false,
 ) {
     dependsOn(castleDeviceGuidExtensionPatch)
     compatibleWith(AppCompatibilities.CASTLE_FOR_TV)

@@ -21,6 +21,7 @@ private const val APPLICATION_CLASS = "Lcom/pairip/application/Application;"
 val spoofSignaturePatch = patch(
     name = "Spoof signature",
     description = "Enables sign-up and sign-in.",
+    default = false,
 ) {
     dependsOn(sharedSignatureExtensionPatch)
     compatibleWith(AppCompatibilities.CONNECTED2)

@@ -98,7 +98,7 @@ internal fun familyScopes(family: String?) = listOfNotNull(SHARED_SCOPE, family)
 internal fun fillAboutInfo(
     compatibility: Compatibility,
     family: String? = null,
-    updateCheckEnabled: Boolean = true,
+    updateCheckEnabled: Boolean = false,
 ) {
     val name = compatibility.name.orEmpty()
     val packageName = compatibility.packageName
@@ -122,7 +122,7 @@ internal fun fillAboutInfo(
 internal fun addAboutRow(
     vararg compatibilities: Compatibility,
     family: String? = null,
-    updateCheckEnabled: Boolean = true,
+    updateCheckEnabled: Boolean = false,
 ) {
     val packageName = packageMetadata.packageName
     val compatibility = compatibilities.firstOrNull { it.packageName == packageName }

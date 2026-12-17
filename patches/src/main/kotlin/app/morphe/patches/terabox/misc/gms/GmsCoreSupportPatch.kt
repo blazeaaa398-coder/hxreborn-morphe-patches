@@ -28,6 +28,7 @@ private const val PATCH_SETTINGS_CLASS = "Lapp/hxreborn/extension/terabox/PatchS
 val gmsCoreSupportPatch: Patch = patch(
     name = "GmsCore support",
     description = "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
+    default = false,
 ) {
     compatibleWith(AppCompatibilities.TERABOX)
     dependsOn(teraboxGmsCoreSupportExtensionPatch, gmsCoreSpoofedSignaturePatch, patchesSettingsPatch, webLoginPagePatch)

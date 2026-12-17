@@ -105,6 +105,7 @@ val getCredentialGmsCoreSupportPatch = patch(
     name = "GmsCore support",
     description = "Signs in through GmsCore instead of Google Play Services. " +
         "Requires GmsCore to be installed.",
+    default = false,
 ) {
     compatibleWith(AppCompatibilities.JUJO, AppCompatibilities.MEMONEET, AppCompatibilities.STORYWISE)
 

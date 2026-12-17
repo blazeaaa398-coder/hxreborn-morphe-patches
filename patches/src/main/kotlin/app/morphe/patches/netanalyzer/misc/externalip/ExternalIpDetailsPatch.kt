@@ -33,6 +33,7 @@ val externalIpDetailsPatch: Patch = patch(
     name = "External IP details",
     description = "Adds a Details button to the External IP rows that shows the address's hostname, " +
         "network operator and location.",
+    default = false,
 ) {
     compatibleWith(AppCompatibilities.NETWORK_ANALYZER)
     availability(requireArm64)

@@ -27,5 +27,5 @@ val gmsCoreSupportPatch: Patch = gmsCoreSupportPatchFor(
     AppCompatibilities.VPN_SUPER,
     playServicesCredentialProviderPatch,
     gmsCoreSupportMarkerPatch,
-    default = true,
+    default = false,
 )

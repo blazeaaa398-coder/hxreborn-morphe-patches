@@ -27,5 +27,5 @@ private val gmsCoreSupportMarkerPatch = patch {
 val gmsCoreSupportPatch: Patch = gmsCoreSupportPatchFor(
     AppCompatibilities.HIDDEN_SETTINGS,
     gmsCoreSupportMarkerPatch,
-    default = true,
+    default = false,
 )

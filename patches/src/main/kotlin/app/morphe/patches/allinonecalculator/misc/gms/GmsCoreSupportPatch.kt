@@ -25,6 +25,7 @@ val gmsCoreSupportPatch = patch(
     name = "GmsCore support",
     description = "Signs in through GmsCore instead of Google Play Services. " +
         "Requires GmsCore to be installed.",
+    default = false,
 ) {
     dependsOn(sharedGmsSignInExtensionPatch)
     compatibleWith(AppCompatibilities.ALL_IN_ONE_CALCULATOR)

@@ -22,6 +22,7 @@ import app.morphe.patches.shared.misc.requireStandardInstall
 val gmsCoreSupportPatch: Patch = patch(
     name = "GmsCore support",
     description = "Signs in to Google accounts through GmsCore instead of Google Play Services. Requires GmsCore.",
+    default = false,
 ) {
     dependsOn(outlookAppliedPatchesExtensionPatch)
     compatibleWith(AppCompatibilities.OUTLOOK)

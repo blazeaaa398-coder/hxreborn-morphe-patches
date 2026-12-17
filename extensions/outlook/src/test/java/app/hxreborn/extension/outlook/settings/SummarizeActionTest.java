@@ -73,6 +73,20 @@ public final class SummarizeActionTest {
     }
 
     @Test
+    public void hidesTheItemByDefault() {
+        // given
+        PatchSettings.resetToDefaults();
+        RoboMenu menu = givenMenu();
+
+        // when
+        SummarizeAction.prepareMenuItem(menu);
+
+        // then
+        assertFalse(PatchSettings.summarizeMessagesWithAi());
+        assertFalse(menu.findItem(SUMMARIZE_ITEM_ID).isVisible());
+    }
+
+    @Test
     public void hidesTheItemWhenTheSwitchIsOff() {
         // given
         PatchSettings.setEnabled(PatchSettings.SUMMARIZE_MESSAGES_WITH_AI, false);

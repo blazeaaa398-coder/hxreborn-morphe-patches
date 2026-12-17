@@ -20,6 +20,7 @@ private const val MAPBOX = "MAPBOX"
 val useMapboxMapPatch = patch(
     name = "Use Mapbox map",
     description = "Draws the map with Mapbox instead of Google Maps.",
+    default = false,
 ) {
     compatibleWith(AppCompatibilities.WHAT3WORDS)
 

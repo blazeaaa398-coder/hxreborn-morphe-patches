@@ -17,6 +17,7 @@ import app.morphe.patches.shared.misc.requireArm64
 val removeAppProtectionPatch = patch(
     name = "Remove app protection",
     description = "Lets a patched build start.",
+    default = false,
 ) {
     compatibleWith(AppCompatibilities.CONNECTED2)
     availability(requireArm64)

@@ -18,6 +18,7 @@ private const val APPLICATION_CLASS = "Lim/thebot/messenger/bot/BotApplication;"
 val spoofSignaturePatch = patch(
     name = "Spoof signature",
     description = "Lets a new phone number receive the verification code and sign in.",
+    default = false,
 ) {
     dependsOn(sharedSignatureExtensionPatch)
     compatibleWith(AppCompatibilities.BOTIM)

@@ -75,6 +75,7 @@ private val spoofSecurityLibrarySignaturePatch = patch {
 val spoofSignaturePatch = patch(
     name = "Spoof signature",
     description = "Restores phone verification by call when signing in and lets the app get its push token.",
+    default = false,
 ) {
     dependsOn(sharedSignatureExtensionPatch)
     compatibleWith(AppCompatibilities.IMO, AppCompatibilities.IMO_HD)

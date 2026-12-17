@@ -19,5 +19,5 @@ val gmsCoreSupportPatch = gmsCoreSupportPatchFor(
     restoreVirtualizedMethodsPatch,
     removePairipProtectionPatch,
     spoofSignaturePatch,
-    default = true,
+    default = false,
 )

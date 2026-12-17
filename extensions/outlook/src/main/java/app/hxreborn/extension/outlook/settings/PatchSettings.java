@@ -113,7 +113,7 @@ public final class PatchSettings {
     }
 
     public static boolean summarizeMessagesWithAi() {
-        return isEnabled(SUMMARIZE_MESSAGES_WITH_AI);
+        return isEnabled(SUMMARIZE_MESSAGES_WITH_AI, false);
     }
 
     public static boolean setSummarizeMessagesWithAi(boolean enabled) {

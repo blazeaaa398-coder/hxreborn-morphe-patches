@@ -15,5 +15,5 @@ import app.morphe.patches.shared.misc.gms.playServicesCredentialProviderPatch
 val gmsCoreSupportPatch = gmsCoreSupportPatchFor(
     AppCompatibilities.ILOVEPDF,
     playServicesCredentialProviderPatch,
-    default = true,
+    default = false,
 )

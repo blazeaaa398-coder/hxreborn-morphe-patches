@@ -16,5 +16,5 @@ import app.morphe.patches.shared.misc.gms.playServicesCredentialProviderPatch
 val gmsCoreSupportPatch: Patch = gmsCoreSupportPatchFor(
     AppCompatibilities.AUDIOMACK,
     playServicesCredentialProviderPatch,
-    default = true,
+    default = false,
 )

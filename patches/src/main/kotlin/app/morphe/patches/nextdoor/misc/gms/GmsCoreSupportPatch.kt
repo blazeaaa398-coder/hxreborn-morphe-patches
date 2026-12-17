@@ -17,5 +17,5 @@ val gmsCoreSupportPatch = gmsCoreSupportPatchFor(
     AppCompatibilities.NEXTDOOR,
     playServicesCredentialProviderPatch,
     spoofSignaturePatch,
-    default = true,
+    default = false,
 )

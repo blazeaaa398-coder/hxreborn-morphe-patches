@@ -21,6 +21,7 @@ private const val APPLICATION_CLASS = "Lcom/viber/voip/ManifestViberApplication;
 val spoofSignaturePatch: Patch = patch(
     name = "Spoof signature",
     description = "Lets the app send and receive messages and get its push token.",
+    default = false,
 ) {
     dependsOn(sharedSignatureExtensionPatch)
     compatibleWith(AppCompatibilities.VIBER)

@@ -15,7 +15,7 @@ import app.morphe.patches.shared.misc.gms.playServicesCredentialProviderPatch
 val gmsCoreSupportPatch = gmsCoreSupportPatchFor(
     AppCompatibilities.CHIPOLO,
     playServicesCredentialProviderPatch,
-    default = true,
+    default = false,
     description = "Opens Chipolo with its map and Google sign-in on phones without Google Play Services. " +
         "Requires GmsCore to be installed.",
 )

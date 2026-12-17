@@ -15,5 +15,5 @@ import app.morphe.patches.shared.misc.gms.gmsCoreSupportPatchFor
 val gmsCoreSupportPatch = gmsCoreSupportPatchFor(
     AppCompatibilities.MUSCLEWIKI,
     getCredentialGmsCoreSignInPatch,
-    default = true,
+    default = false,
 )

@@ -44,6 +44,7 @@ val speedUpAiToolsPatch: Patch = patch(
     name = "Speed up AI tools",
     description = "Shortens the AI tool wait by polling for the result more often and " +
         "uploading the photo in larger chunks.",
+    default = false,
 ) {
     dependsOn(photoeditorproPatchGatesExtensionPatch)
     compatibleWith(AppCompatibilities.PHOTO_EDITOR_PRO)
