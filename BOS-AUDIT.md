@@ -98,3 +98,18 @@ locally; it is not refreshed or sent anywhere.
 `Spoof signature` and `Remove app protection` stay opt-in from the
 first pass; patches that require them still pull them in when selected.
 Counts after this pass: 823 entries, 663 on / 160 off.
+
+## Outlook rollback to working version (2026-12-17)
+
+Bos confirmed Outlook opened only in the early build (empty floating
+pill, bundle 1.0.4 era, hx commit 6989a0ff); every later build closes
+on launch on his Find X9 Pro / Android 17, including fail-open 1.0.27.
+Outlook extension and shared-glass extension files are therefore
+reverted byte-for-byte to 6989a0ff (upstream code + tracker patch),
+dropping the empty-pill fixes, launch hardening and fail-open latch
+changes. Kept, as they only deselect patches / default a switch off
+and cannot crash launch: GmsCore, Hide navigation buttons and Add
+custom themes default=false, Summarize AI switch default off, and
+the Remove Facebook and AdMob trackers patch default on. Proton
+extension and SpoofSignature fail-open changes are untouched. Do not
+re-apply Outlook/shared-glass changes without a device test.
