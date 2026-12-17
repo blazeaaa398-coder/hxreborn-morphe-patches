@@ -80,6 +80,7 @@ private const val TRANSFORM_PACKED_BRAND_COLOR = "$ACCENT_COLOR_CLASS->transform
 @Suppress("unused")
 val accentColorPatch: Patch = patch(
     name = "Custom accent color",
+    default = false,
     description = "Changes the accent color. Choose a color in the patches menu.",
 ) {
     compatibleWith(AppCompatibilities.PROTON_PASS, AppCompatibilities.PROTON_PASS_FDROID)
