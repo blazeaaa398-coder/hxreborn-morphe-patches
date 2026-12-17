@@ -29,6 +29,7 @@ import java.util.WeakHashMap;
 import android.view.Menu;
 import android.view.MenuItem;
 
+import app.hxreborn.extension.outlook.settings.AppliedPatches;
 import app.hxreborn.extension.outlook.settings.PatchSettings;
 
 @SuppressWarnings("unused")
@@ -123,7 +124,11 @@ public final class NavigationTabs {
     }
 
     public static boolean navigationBarVisible(boolean visible) {
-        return visible && !PatchSettings.hideNavigationBar();
+        // BOS fix: "Hide whole bar" + Floating bar left an empty pill with
+        // no tabs. Floating bar wins; hide-whole-bar applies without it.
+        final boolean floating = AppliedPatches.isApplied(AppliedPatches.FLOATING_NAVIGATION_BAR)
+                && PatchSettings.floatingNavigationBar();
+        return visible && (floating || !PatchSettings.hideNavigationBar());
     }
 
     private static int hiddenCalendarIndex(List<Object> pinnedApps) {
