@@ -41,18 +41,6 @@ public final class FloatingNavigationBar {
 
     private static volatile Boolean enabledAtLaunch;
 
-    // BOS fail-open latch: first failure disables the glass bar for the process.
-    private static volatile boolean disabled;
-
-    static void disable() {
-        disabled = true;
-        enabledAtLaunch = false;
-    }
-
-    static boolean isDisabled() {
-        return disabled;
-    }
-
     private FloatingNavigationBar() {
     }
 
@@ -140,22 +128,11 @@ public final class FloatingNavigationBar {
     }
 
     public static void menuElevation(View menu, float elevation) {
-        try {
-            if (!disabled) {
-                SheetPanel.setElevation(menu, elevation);
-            }
-        } catch (Throwable ignored) {
-            disable();
-        }
+        SheetPanel.setElevation(menu, elevation);
     }
 
     public static boolean isInSheet(View menu, int x, int y) {
-        try {
-            return !disabled && SheetPanel.contains(menu, x, y);
-        } catch (Throwable ignored) {
-            disable();
-            return false;
-        }
+        return SheetPanel.contains(menu, x, y);
     }
 
     static Object newSnapshotState(Object value) {
@@ -178,204 +155,102 @@ public final class FloatingNavigationBar {
     }
 
     public static boolean isEnabled() {
-        if (disabled) {
-            return false;
+        Boolean enabled = enabledAtLaunch;
+        if (enabled == null) {
+            enabled = PatchSettings.floatingNavigationBar();
+            enabledAtLaunch = enabled;
         }
-        try {
-            Boolean enabled = enabledAtLaunch;
-            if (enabled == null) {
-                enabled = PatchSettings.floatingNavigationBar();
-                enabledAtLaunch = enabled;
-            }
-            return enabled;
-        } catch (Throwable ignored) {
-            disable();
-            return false;
-        }
+        return enabled;
     }
 
     public static int blurStrengthDp(Context context) {
-        try {
-            return disabled ? 0 : GlassSetting.BLUR_RADIUS.read(context);
-        } catch (Throwable ignored) {
-            disable();
-            return 0;
-        }
+        return GlassSetting.BLUR_RADIUS.read(context);
     }
 
     public static int tintAlpha(Context context) {
-        try {
-            return disabled ? OPAQUE_ALPHA
-                    : Math.round(GlassSetting.OPACITY.read(context) * OPAQUE_ALPHA / (float) GlassSetting.OPACITY.max());
-        } catch (Throwable ignored) {
-            disable();
-            return OPAQUE_ALPHA;
-        }
+        return Math.round(GlassSetting.OPACITY.read(context) * OPAQUE_ALPHA / (float) GlassSetting.OPACITY.max());
     }
 
     public static int labelsMode(Context context) {
-        try {
-            return disabled ? 0 : LabelsSetting.mode(context).ordinal();
-        } catch (Throwable ignored) {
-            disable();
-            return 0;
-        }
+        return LabelsSetting.mode(context).ordinal();
     }
 
     public static SharedPreferences preferences(Context context) {
-        try {
-            return PatchSettings.preferences(context);
-        } catch (Throwable ignored) {
-            disable();
-            try {
-                return context.getSharedPreferences("hx_outlook_patches", Context.MODE_PRIVATE);
-            } catch (Throwable ignoredAgain) {
-                return null;
-            }
-        }
+        return PatchSettings.preferences(context);
     }
 
     public static int centralLayout(int stockLayout) {
-        try {
-            return isEnabled() ? glassLayout(stockLayout) : stockLayout;
-        } catch (Throwable ignored) {
-            disable();
-            return stockLayout;
-        }
+        return isEnabled() ? glassLayout(stockLayout) : stockLayout;
     }
 
     public static long dynamicBarColor(long color) {
-        try {
-            return disabled ? color : ComposeButtonGlass.surfaceColor(color);
-        } catch (Throwable ignored) {
-            disable();
-            return color;
-        }
+        return ComposeButtonGlass.surfaceColor(color);
     }
 
     public static Object dynamicBarBorder(Object border) {
-        try {
-            return disabled ? border : ComposeButtonGlass.surfaceBorder(border);
-        } catch (Throwable ignored) {
-            disable();
-            return border;
-        }
+        return ComposeButtonGlass.surfaceBorder(border);
     }
 
     public static float dynamicBarElevation(float elevation) {
-        try {
-            return disabled ? elevation : ComposeButtonGlass.surfaceElevation(elevation);
-        } catch (Throwable ignored) {
-            disable();
-            return elevation;
-        }
+        return ComposeButtonGlass.surfaceElevation(elevation);
     }
 
     public static float footerPaddingEnd(Object target, float stock) {
-        try {
-            return disabled ? stock : ComposeButtonGlass.footerEnd(footerGlyphId(target), stock);
-        } catch (Throwable ignored) {
-            disable();
-            return stock;
-        }
+        return ComposeButtonGlass.footerEnd(footerGlyphId(target), stock);
     }
 
     public static float footerPaddingBottom(Object target, float stock) {
-        try {
-            return disabled ? stock : ComposeButtonGlass.footerBottom(footerGlyphId(target), stock);
-        } catch (Throwable ignored) {
-            disable();
-            return stock;
-        }
+        return ComposeButtonGlass.footerBottom(footerGlyphId(target), stock);
     }
 
     public static Object dabIcon(Object image) {
-        try {
-            return (!disabled && ComposeButtonGlass.hidesFooterIcon(drawableImageId(image))) ? noImage() : image;
-        } catch (Throwable ignored) {
-            disable();
-            return image;
-        }
+        return ComposeButtonGlass.hidesFooterIcon(drawableImageId(image)) ? noImage() : image;
     }
 
     public static void menuAttached(View menu) {
-        if (disabled) {
+        if (!isBottomBar(menu)) {
             return;
         }
-        try {
-            if (!isBottomBar(menu)) {
-                return;
-            }
-            NavigationPreview.remember(menu);
-            if (menu.getParent() instanceof FloatingNavigationView bar) {
-                GlassBar.prepare(menu, bar);
-            }
-        } catch (Throwable ignored) {
-            // BOS: fall back to stock bar instead of crashing.
-            disable();
+        NavigationPreview.remember(menu);
+        if (menu.getParent() instanceof FloatingNavigationView bar) {
+            GlassBar.prepare(menu, bar);
         }
     }
 
     public static int labelVisibility(Object menu, int stockVisibility) {
-        try {
-            if (disabled || !isEnabled() || !(menu instanceof View view) || !isBottomBar(view)
-                    || LabelsSetting.isShown(view.getContext())) {
-                return stockVisibility;
-            }
-            return LABELS_HIDDEN;
-        } catch (Throwable ignored) {
-            disable();
+        if (!isEnabled() || !(menu instanceof View view) || !isBottomBar(view)
+                || LabelsSetting.isShown(view.getContext())) {
             return stockVisibility;
         }
+        return LABELS_HIDDEN;
     }
 
     public static View dependency(View dependency) {
-        try {
-            if (!disabled && dependency instanceof FloatingNavigationView bar && bar.getChildCount() > 0) {
-                return bar.getChildAt(0);
-            }
-            return dependency;
-        } catch (Throwable ignored) {
-            disable();
-            return dependency;
+        if (dependency instanceof FloatingNavigationView bar && bar.getChildCount() > 0) {
+            return bar.getChildAt(0);
         }
+        return dependency;
     }
 
     public static int rowWidth(View row) {
-        int width = 0;
-        try {
-            width = row.getWidth();
-            if (disabled || !(row instanceof LinearLayout linear) || linear.getOrientation() != LinearLayout.HORIZONTAL
-                    || !(row.getParent() instanceof View menu)
-                    || !(menu.getParent() instanceof FloatingNavigationView bar)) {
-                return width;
-            }
-            return Math.max(width, bar.getWidth());
-        } catch (Throwable ignored) {
-            disable();
+        int width = row.getWidth();
+        if (!(row instanceof LinearLayout linear) || linear.getOrientation() != LinearLayout.HORIZONTAL
+                || !(row.getParent() instanceof View menu)
+                || !(menu.getParent() instanceof FloatingNavigationView bar)) {
             return width;
         }
+        return Math.max(width, bar.getWidth());
     }
 
     public static int dependentOffset(View menu, int stockOffset) {
-        try {
-            if (disabled || stockOffset <= 0 || !(menu.getParent() instanceof FloatingNavigationView bar)) {
-                return stockOffset;
-            }
-            return bar.getMeasuredHeight() + GlassBar.bottomMargin(bar);
-        } catch (Throwable ignored) {
-            disable();
+        if (stockOffset <= 0 || !(menu.getParent() instanceof FloatingNavigationView bar)) {
             return stockOffset;
         }
+        return bar.getMeasuredHeight() + GlassBar.bottomMargin(bar);
     }
 
     public static int contentOffset(View content, int offset) {
-        try {
-            return disabled ? offset : ContentReserve.behindBar(content, offset);
-        } catch (Throwable ignored) {
-            disable();
-            return offset;
-        }
+        return ContentReserve.behindBar(content, offset);
     }
 
     static boolean isScrollingContainer(View view) {
