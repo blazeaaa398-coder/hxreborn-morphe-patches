@@ -20,6 +20,7 @@ import app.morphe.patches.shared.compat.AppCompatibilities
 val preventScreenshotDetectionPatch: Patch = patch(
     name = "Prevent screenshot detection",
     description = "Screenshots save to the gallery while the lesson keeps going, with no Share this sentence sheet or detected screenshot notice.",
+    default = false,
 ) {
     compatibleWith(AppCompatibilities.DUOLINGO)
 

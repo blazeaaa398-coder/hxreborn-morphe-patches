@@ -234,7 +234,7 @@ final class BookmarkIndex {
         }
         findDuplicates();
         if (!changedLinks.isEmpty()) {
-            LinkChecker.checkInBackground(changedLinks, false);
+            LinkChecker.checkInBackground(changedLinks, false, ProUnlock.automaticLinkChecksEnabled());
         }
     }
 
@@ -317,7 +317,7 @@ final class BookmarkIndex {
                 BookmarkIndex.class.notifyAll();
             }
             save(scannedAccount, published);
-            LinkChecker.checkInBackground(published, isWholeLibrary);
+            LinkChecker.checkInBackground(published, isWholeLibrary, ProUnlock.automaticLinkChecksEnabled());
         } catch (IOException | JSONException ex) {
             Log.w(TAG, "Bookmark scan failed", ex);
         }

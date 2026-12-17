@@ -50,6 +50,7 @@ val fixWeatherPatch = patch(
     name = "Fix weather",
     description = "Loads weather and finds the current city in the weather widgets. " +
         "Fetches weather from Open-Meteo and the current city from BigDataCloud.",
+    default = false,
 ) {
     dependsOn(muvizwidgetsFixWeatherExtensionPatch)
     compatibleWith(AppCompatibilities.MUVIZ_WIDGETS)

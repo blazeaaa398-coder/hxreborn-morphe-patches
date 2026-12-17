@@ -23,9 +23,9 @@ private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/raindrop/premium/Pr
 @Suppress("unused")
 val unlockProPatch = patch(
     name = "Unlock pro",
-    description = "Unlocks reminders and highlight notes. Adds duplicate and broken link filters, collection and tag " +
-        "suggestions, full-text search of saved pages, Wayback Machine copies and a weekly bookmark export to Downloads. " +
-        "Requires a signed-in account.",
+    description = "Unlocks reminders and highlight notes. Adds duplicate link filters, collection and tag " +
+        "suggestions and a weekly bookmark export to Downloads. Broken-link and full-text search and Wayback " +
+        "Machine copies need the Automatic link checks and Wayback copies patch. Requires a signed-in account.",
 ) {
     dependsOn(raindropUnlockProExtensionPatch, sharedStreamsExtensionPatch)
     compatibleWith(AppCompatibilities.RAINDROP)

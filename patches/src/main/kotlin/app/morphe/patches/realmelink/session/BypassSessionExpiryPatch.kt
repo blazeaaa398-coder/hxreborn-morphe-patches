@@ -16,6 +16,7 @@ import app.morphe.patches.shared.compat.AppCompatibilities
 val bypassSessionExpiryPatch = patch(
     name = "Bypass session expiry",
     description = "Stops the session expired prompt and toast.",
+    default = false,
 ) {
     compatibleWith(AppCompatibilities.REALME_LINK)
 

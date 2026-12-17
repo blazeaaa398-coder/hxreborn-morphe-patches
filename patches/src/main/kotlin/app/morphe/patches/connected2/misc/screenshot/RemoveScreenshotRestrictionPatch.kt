@@ -20,6 +20,7 @@ private val TIMED_MEDIA_EXTRAS = listOf("media_gallery_is_timed", "video_play_is
 val removeScreenshotRestrictionPatch = patch(
     name = "Remove screenshot restriction",
     description = "Allows screenshots of view-once photos and videos.",
+    default = false,
 ) {
     compatibleWith(AppCompatibilities.CONNECTED2)
     availability(requireArm64)

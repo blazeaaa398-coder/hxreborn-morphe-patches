@@ -15,6 +15,7 @@ import app.morphe.patches.shared.compat.AppCompatibilities
 val removeScreenshotRestrictionPatch = patch(
     name = "Remove screenshot restriction",
     description = "Allows screenshots and screen recording on every screen.",
+    default = false,
 ) {
     compatibleWith(AppCompatibilities.PUBLIC)
 

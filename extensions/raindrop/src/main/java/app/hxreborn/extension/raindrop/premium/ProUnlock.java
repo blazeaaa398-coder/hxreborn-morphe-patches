@@ -76,6 +76,17 @@ public final class ProUnlock {
     private ProUnlock() {
     }
 
+    // Rewritten to return true only when the opt-in Automatic link checks and
+    // Wayback copies patch is selected. Without it, saved pages are never
+    // fetched automatically and archive requests never reach web.archive.org.
+    public static boolean isAutomaticLinkChecksIncluded() {
+        return false;
+    }
+
+    static boolean automaticLinkChecksEnabled() {
+        return isAutomaticLinkChecksIncluded();
+    }
+
     public static void onResponse(Context context, Object response) {
         responseUrl.remove();
         try {
@@ -115,7 +126,8 @@ public final class ProUnlock {
     @SuppressWarnings("DataFlowIssue")
     public static String archiveUrl(String url) {
         try {
-            if (hasNativePro || url == null || !url.startsWith(RaindropApi.API_URL)) {
+            if (hasNativePro || !automaticLinkChecksEnabled() || url == null
+                    || !url.startsWith(RaindropApi.API_URL)) {
                 return url;
             }
             Matcher archive = ARCHIVE_PATH.matcher(url.substring(RaindropApi.API_URL.length()));

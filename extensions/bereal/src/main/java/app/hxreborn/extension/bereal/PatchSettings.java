@@ -51,10 +51,10 @@ public final class PatchSettings {
             "bereal_remove_friends_of_friends_tab", false);
 
     public static final BooleanSetting DISABLE_VIEW_RECEIPTS = new BooleanSetting("bereal_disable_view_receipts",
-            false);
+            true);
 
     public static final BooleanSetting DISABLE_TYPING_INDICATOR = new BooleanSetting("bereal_disable_typing_indicator",
-            false);
+            true);
 
     public static final BooleanSetting REMOVE_LATE_LABEL = new BooleanSetting("bereal_remove_late_label", true);
 

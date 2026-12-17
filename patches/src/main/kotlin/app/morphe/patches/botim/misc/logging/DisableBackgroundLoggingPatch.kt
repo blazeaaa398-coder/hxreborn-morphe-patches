@@ -22,7 +22,7 @@ private val loggingComponents = setOf(
 val disableBackgroundLoggingPatch = patch(
     name = "Disable background logging",
     description = "Stops the logging service and the extra background process the app starts at launch.",
-    default = false,
+    default = true,
 ) {
     compatibleWith(AppCompatibilities.BOTIM)
 

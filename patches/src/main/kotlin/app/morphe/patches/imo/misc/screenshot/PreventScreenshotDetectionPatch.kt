@@ -15,6 +15,7 @@ import app.morphe.patches.shared.compat.AppCompatibilities
 val preventScreenshotDetectionPatch = patch(
     name = "Prevent screenshot detection",
     description = "Stops chats and calls from reporting screenshots and screen recordings to the other person.",
+    default = false,
 ) {
     compatibleWith(AppCompatibilities.IMO, AppCompatibilities.IMO_HD)
 

@@ -29,6 +29,7 @@ private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/connected2/deleted/
 val keepDeletedMessagesPatch = patch(
     name = "Keep deleted messages",
     description = "Keeps messages the other person deletes and marks deleted text messages with 🗑.",
+    default = false,
 ) {
     dependsOn(connected2KeepDeletedMessagesExtensionPatch)
     compatibleWith(AppCompatibilities.CONNECTED2)

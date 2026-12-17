@@ -115,7 +115,7 @@ public final class LinkCheckerPageTextTest {
 
     private String storedText(String contentType, byte[] body) throws JSONException, InterruptedException {
         String link = server.publish(contentType, body);
-        LinkChecker.checkInBackground(Collections.singletonList(new JSONObject().put("link", link)), false);
+        LinkChecker.checkInBackground(Collections.singletonList(new JSONObject().put("link", link)), false, true);
         long deadline = System.nanoTime() + 10_000_000_000L;
         while (this.store.isHealthCheckDue(link)) {
             assertTrue("health check of " + link + " did not finish", System.nanoTime() < deadline);

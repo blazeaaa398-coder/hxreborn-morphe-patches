@@ -213,6 +213,7 @@ private fun MutableMethod.staticCall(index: Int, helper: String) = when (val inv
 val clipStudioPaintAndroid12SupportPatch = patch(
     name = "Lower Android requirement",
     description = "Lowers the minimum Android version to Android 12.",
+    default = false,
 ) {
     compatibleWith(AppCompatibilities.CLIP_STUDIO_PAINT)
     availability(requireStandardInstall)

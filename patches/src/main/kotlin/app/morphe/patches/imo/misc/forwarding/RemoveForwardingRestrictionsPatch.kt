@@ -23,6 +23,7 @@ private const val SHAREABLE_PARAMETER_INDEX = 2
 val removeForwardingRestrictionsPatch = patch(
     name = "Remove forwarding restrictions",
     description = "Allows forwarding disappearing and view-once text messages.",
+    default = false,
 ) {
     compatibleWith(AppCompatibilities.IMO, AppCompatibilities.IMO_HD)
 

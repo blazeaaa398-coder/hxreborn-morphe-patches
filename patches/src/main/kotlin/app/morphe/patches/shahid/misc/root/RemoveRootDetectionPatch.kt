@@ -15,6 +15,7 @@ import app.morphe.patches.shared.compat.AppCompatibilities
 val removeRootDetectionPatch = patch(
     name = "Remove root detection",
     description = "Opens the app and plays videos on rooted devices.",
+    default = false,
 ) {
     compatibleWith(AppCompatibilities.SHAHID)
 

@@ -23,6 +23,7 @@ private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/shared/screenshot/W
 val removeScreenshotRestrictionPatch = patch(
     name = "Remove screenshot restriction",
     description = "Allows screenshots and screen recording in chats, calls, media and profiles.",
+    default = false,
 ) {
     dependsOn(sharedRemoveScreenshotRestrictionExtensionPatch)
     compatibleWith(AppCompatibilities.IMO, AppCompatibilities.IMO_HD)

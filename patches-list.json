@@ -1972,7 +1972,7 @@
     {
       "name": "Allow sending APK files",
       "description": "Adds the Apps option to the chat file menu for sending installed apps as APK files.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -2572,7 +2572,7 @@
     {
       "name": "Bypass session expiry",
       "description": "Stops the session expired prompt and toast.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -5442,7 +5442,7 @@
     {
       "name": "Disable background logging",
       "description": "Stops the logging service and the extra background process the app starts at launch.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -12907,7 +12907,7 @@
     {
       "name": "Fix weather",
       "description": "Loads weather and finds the current city in the weather widgets. Fetches weather from Open-Meteo and the current city from BigDataCloud.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -21062,7 +21062,7 @@
     {
       "name": "Keep deleted messages",
       "description": "Keeps messages the other person deletes and marks deleted text messages with 🗑.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -21108,7 +21108,7 @@
     {
       "name": "Keep deleted messages",
       "description": "Keeps incoming messages the sender deleted for everyone and marks them as deleted. Wins over Remove deleted message notices for those messages.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -21800,7 +21800,7 @@
     {
       "name": "Keep timed media",
       "description": "Stops photos, videos and voice messages with a timer from self-destructing after you open them. Media Telegram's servers already deleted can't be restored.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -22633,7 +22633,7 @@
     {
       "name": "Lower Android requirement",
       "description": "Lowers the minimum Android version to Android 12.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -26044,7 +26044,7 @@
     {
       "name": "Prevent screenshot detection",
       "description": "Screenshots save to the gallery while the lesson keeps going, with no Share this sentence sheet or detected screenshot notice.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -26090,7 +26090,7 @@
     {
       "name": "Prevent screenshot detection",
       "description": "Stops chats and calls from reporting screenshots and screen recordings to the other person.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -26595,7 +26595,7 @@
     {
       "name": "Randomize hardware ID",
       "description": "Replaces the device-derived Pepper ID with one random ID per app installation.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -29796,7 +29796,7 @@
     {
       "name": "Remove chat protection",
       "description": "Allows copying, sharing, forwarding and downloading messages in chats with chat privacy or Time Machine turned on.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -30767,7 +30767,7 @@
     {
       "name": "Remove forwarding restrictions",
       "description": "Allows forwarding disappearing and view-once text messages.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -32353,7 +32353,7 @@
     {
       "name": "Remove root detection",
       "description": "Opens the app and plays videos on rooted devices.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -32399,7 +32399,7 @@
     {
       "name": "Remove screenshot restriction",
       "description": "Allows screenshots of view-once photos and videos.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -32445,7 +32445,7 @@
     {
       "name": "Remove screenshot restriction",
       "description": "Allows screenshots and screen recording in chats, calls, media and profiles.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -32528,7 +32528,7 @@
     {
       "name": "Remove screenshot restriction",
       "description": "Allows screenshots and screen recording on every screen.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -32562,7 +32562,7 @@
     {
       "name": "Remove screenshot restriction",
       "description": "Allows screenshots and screen recording on every screen.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -33527,7 +33527,7 @@
     {
       "name": "Save disappearing media",
       "description": "Shows Save to gallery for disappearing photos and videos.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -38220,7 +38220,7 @@
     {
       "name": "Store encryption key in TEE",
       "description": "Stores the local encryption key in the TEE instead of StrongBox. Prevents the Encryption error on devices whose StrongBox rejects the key.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -47046,8 +47046,54 @@
       "options": []
     },
     {
+      "name": "Automatic link checks and Wayback copies",
+      "description": "Automatically fetches every saved page to check for broken links and index its full text, and looks up and saves Wayback Machine copies. Sends saved URLs to the sites themselves and to web.archive.org. Requires Unlock pro.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "io.raindrop.raindropio",
+          "name": "Raindrop.io",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#1988E0",
+          "signatures": [
+            "ddd75c66578654d085424804cb27c7b6e04fd36616045bfee140d9756ffca563"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "4.8.1",
+              "versionCodes": {
+                "ARM64_V8A": 8699018,
+                "ARMEABI_V7A": 8699018,
+                "X86_64": 8699018,
+                "X86": 8699018
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            },
+            {
+              "version": "4.8.3",
+              "versionCodes": {
+                "ARM64_V8A": 8699020,
+                "ARMEABI_V7A": 8699020,
+                "X86_64": 8699020,
+                "X86": 8699020
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Unlock pro",
-      "description": "Unlocks reminders and highlight notes. Adds duplicate and broken link filters, collection and tag suggestions, full-text search of saved pages, Wayback Machine copies and a weekly bookmark export to Downloads. Requires a signed-in account.",
+      "description": "Unlocks reminders and highlight notes. Adds duplicate link filters, collection and tag suggestions and a weekly bookmark export to Downloads. Broken-link and full-text search and Wayback Machine copies need the Automatic link checks and Wayback copies patch. Requires a signed-in account.",
       "default": true,
       "category": null,
       "compatiblePackages": [

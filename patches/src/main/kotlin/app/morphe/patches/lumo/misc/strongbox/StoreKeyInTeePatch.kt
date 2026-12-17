@@ -22,6 +22,7 @@ val storeKeyInTeePatch = patch(
     name = "Store encryption key in TEE",
     description = "Stores the local encryption key in the TEE instead of StrongBox. " +
         "Prevents the Encryption error on devices whose StrongBox rejects the key.",
+    default = false,
 ) {
     compatibleWith(AppCompatibilities.LUMO)
     dependsOn(removePairipVirtualizationPatch, removePairipProtectionPatch, restoreVirtualizedMethodsPatch)

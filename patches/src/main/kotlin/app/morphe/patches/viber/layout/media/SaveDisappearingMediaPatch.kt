@@ -20,6 +20,7 @@ import app.morphe.patches.viber.shared.markPatchApplied
 val saveDisappearingMediaPatch: Patch = patch(
     name = "Save disappearing media",
     description = "Shows Save to gallery for disappearing photos and videos.",
+    default = false,
 ) {
     compatibleWith(AppCompatibilities.VIBER)
     dependsOn(spoofSignaturePatch, patchesSettingsPatch)

@@ -24,6 +24,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 val removeChatProtectionPatch = patch(
     name = "Remove chat protection",
     description = "Allows copying, sharing, forwarding and downloading messages in chats with chat privacy or Time Machine turned on.",
+    default = false,
 ) {
     compatibleWith(AppCompatibilities.IMO, AppCompatibilities.IMO_HD)
 

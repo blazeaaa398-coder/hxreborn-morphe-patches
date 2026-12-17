@@ -47,20 +47,20 @@ public final class ViewReceiptsTest {
     }
 
     @Test
-    public void keepsReportingByDefault() {
-        assertFalse(ViewReceipts.skipped());
+    public void skipsReportingByDefault() {
+        assertTrue(ViewReceipts.skipped());
     }
 
     @Test
-    public void skipsOnceTurnedOn() {
+    public void reportsOnceTurnedOff() {
         // given
-        PatchSettings.DISABLE_VIEW_RECEIPTS.save(true);
+        PatchSettings.DISABLE_VIEW_RECEIPTS.save(false);
 
         // when
         final boolean skipped = ViewReceipts.skipped();
 
         // then
-        assertTrue(skipped);
+        assertFalse(skipped);
     }
 
     @Test

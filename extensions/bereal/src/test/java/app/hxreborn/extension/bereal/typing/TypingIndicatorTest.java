@@ -47,8 +47,8 @@ public final class TypingIndicatorTest {
     }
 
     @Test
-    public void sendsTypingByDefault() {
-        assertTrue(TypingIndicator.shouldSend(true));
+    public void withholdsTypingByDefault() {
+        assertFalse(TypingIndicator.shouldSend(true));
     }
 
     @Test

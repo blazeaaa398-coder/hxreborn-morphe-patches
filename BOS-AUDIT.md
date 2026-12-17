@@ -56,3 +56,45 @@ Outlook floating navigation bar fix is unchanged.
 Note: turning GmsCore/spoof/protection patches off by default can break
 sign-in or startup on some patched apps until they are selected explicitly.
 That is the accepted trade-off for no third-party/bypass access by default.
+
+## Privacy defaults, second pass (2026-12-17)
+
+Security-weakening patches are now `default = false` (opt-in only, 18
+entries): `Fix weather` (Muviz Widgets; Open-Meteo/BigDataCloud),
+`Remove root detection` (MBC Shahid), `Remove screenshot restriction`
+(Connected2.me, imo/imo HD, NEETprep Essential, Public),
+`Prevent screenshot detection` (Duolingo, imo/imo HD),
+`Remove chat protection`, `Remove forwarding restrictions` and
+`Allow sending APK files` (imo/imo HD), `Keep timed media`
+(Graph Messenger), `Keep deleted messages` (Connected2.me, Viber),
+`Save disappearing media` (Viber), `Bypass session expiry`
+(Realme Link), `Lower Android requirement` (Clip Studio Paint) and
+`Store encryption key in TEE` (Proton Lumo; weaker than StrongBox).
+No other patch depends on these, so nothing pulls them in by default;
+selecting one explicitly still pulls its own dependencies (for example
+Viber/Graph patches pull `Spoof signature`).
+
+Privacy protections flipped to `default = true`: botim
+`Disable background logging` and Pepper-family `Randomize hardware ID`
+(one entry covering Pepper, Pepper NL/PL/SE, Mydealz, Dealabs,
+Chollometro, HotUKDeals, Preisjäger and PromoDescuentos; its in-app
+toggle already defaulted on).
+
+BeReal in-app settings now default ON: `Disable view receipts` and
+`Disable typing indicator` (both patches were already default-on; the
+switches inside the app defaulted off). Already-patched installs keep
+their saved switch values until re-patched or toggled.
+
+Raindrop.io: `Unlock pro` stays default-on, but its automatic network
+work is split into the new opt-in patch
+`Automatic link checks and Wayback copies` (`default = false`, depends
+on `Unlock pro`). Without it, saved pages are not fetched for
+broken-link/full-text indexing and no Wayback lookup, save or archive
+redirect reaches web.archive.org. Duplicate filters, suggestions and
+the weekly export still use only the Raindrop account API. A previously
+built local index can still surface old broken/cache/full-text results
+locally; it is not refreshed or sent anywhere.
+
+`Spoof signature` and `Remove app protection` stay opt-in from the
+first pass; patches that require them still pull them in when selected.
+Counts after this pass: 823 entries, 663 on / 160 off.

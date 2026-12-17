@@ -151,9 +151,10 @@ final class LinkChecker {
         return WAYBACK_URL + "web/2/" + link;
     }
 
-    static void checkInBackground(List<JSONObject> bookmarks, boolean isWholeLibrary) {
+    static void checkInBackground(List<JSONObject> bookmarks, boolean isWholeLibrary,
+            boolean isAutomaticChecksEnabled) {
         final LinkStore links = store;
-        if (links == null) {
+        if (links == null || !isAutomaticChecksEnabled) {
             return;
         }
         final List<String> all = new ArrayList<>();

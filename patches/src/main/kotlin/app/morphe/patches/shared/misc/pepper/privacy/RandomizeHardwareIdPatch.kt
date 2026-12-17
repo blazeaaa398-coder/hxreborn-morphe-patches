@@ -32,7 +32,7 @@ private const val HARDWARE_ID_EXTENSION = "Lapp/hxreborn/extension/pepper/privac
 val randomizeHardwareIdPatch: Patch = patch(
     name = "Randomize hardware ID",
     description = "Replaces the device-derived Pepper ID with one random ID per app installation.",
-    default = false,
+    default = true,
 ) {
     compatibleWith(*AppCompatibilities.PEPPER_APPS)
     dependsOn(patchesSettingsPatch, pepperPrivacyExtensionPatch)

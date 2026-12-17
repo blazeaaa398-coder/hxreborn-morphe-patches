@@ -26,6 +26,7 @@ val keepTimedMediaPatch = patch(
     name = "Keep timed media",
     description = "Stops photos, videos and voice messages with a timer from self-destructing after you open them. " +
         "Media Telegram's servers already deleted can't be restored.",
+    default = false,
 ) {
     compatibleWith(AppCompatibilities.GRAPH_MESSENGER)
     availability(requireArm64)

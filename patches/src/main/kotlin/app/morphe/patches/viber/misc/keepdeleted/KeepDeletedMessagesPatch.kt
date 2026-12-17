@@ -57,6 +57,7 @@ val keepDeletedMessagesPatch: Patch = patch(
     name = "Keep deleted messages",
     description = "Keeps incoming messages the sender deleted for everyone and marks them as deleted. " +
         "Wins over Remove deleted message notices for those messages.",
+    default = false,
 ) {
     compatibleWith(AppCompatibilities.VIBER)
     dependsOn(viberKeepDeletedMessagesExtensionPatch, spoofSignaturePatch, patchesSettingsPatch)

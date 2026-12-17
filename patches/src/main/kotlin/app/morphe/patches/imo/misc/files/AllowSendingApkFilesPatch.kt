@@ -15,6 +15,7 @@ import app.morphe.patches.shared.compat.AppCompatibilities
 val allowSendingApkFilesPatch = patch(
     name = "Allow sending APK files",
     description = "Adds the Apps option to the chat file menu for sending installed apps as APK files.",
+    default = false,
 ) {
     compatibleWith(AppCompatibilities.IMO, AppCompatibilities.IMO_HD)
 

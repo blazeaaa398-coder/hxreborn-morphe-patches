@@ -541,9 +541,12 @@ public final class ProUnlockTest {
     }
 
     @Test
-    public void pointsArchivedBookmarksToTheirArchivedCopy() throws JSONException, InterruptedException {
+    public void keepsArchiveRequestsUntilAutomaticLinkChecksAreOptedIn() throws JSONException, InterruptedException {
+        // The opt-in patch rewrites isAutomaticLinkChecksIncluded to return true;
+        // unpatched, archive requests must not reach web.archive.org.
+        assertFalse(ProUnlock.isAutomaticLinkChecksIncluded());
         ensureLibrary();
-        assertEquals("https://web.archive.org/web/2/" + ARCHIVED_LINK, ProUnlock.archiveUrl(api("raindrop/7/cache")));
+        assertEquals(api("raindrop/7/cache"), ProUnlock.archiveUrl(api("raindrop/7/cache")));
         assertEquals(api("raindrop/5/cache"), ProUnlock.archiveUrl(api("raindrop/5/cache")));
         assertEquals(api("raindrop/99/cache"), ProUnlock.archiveUrl(api("raindrop/99/cache")));
     }
@@ -573,11 +576,11 @@ public final class ProUnlockTest {
     }
 
     @Test
-    public void dropsArchiveHeadersWhenTheUrlPointsToTheArchivedCopy() throws JSONException, InterruptedException {
+    public void keepsArchiveHeadersUntilAutomaticLinkChecksAreOptedIn() throws JSONException, InterruptedException {
         ensureLibrary();
         Map<String, String> headers = new HashMap<>();
         headers.put("Cookie", "a=b");
-        assertEquals(Collections.emptyMap(), ProUnlock.archiveHeaders(api("raindrop/7/cache"), headers));
+        assertSame(headers, ProUnlock.archiveHeaders(api("raindrop/7/cache"), headers));
         assertSame(headers, ProUnlock.archiveHeaders(api("raindrop/5/cache"), headers));
     }
 
