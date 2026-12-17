@@ -94,49 +94,23 @@ final class ContentReserve
     @Override
     public void run() {
         this.applyPending = false;
-        try {
-            if (!FloatingNavigationBar.isDisabled()) {
-                apply();
-            }
-        } catch (Throwable ignored) {
-            FloatingNavigationBar.disable();
-        }
+        apply();
     }
 
     @Override
     public void onGlobalLayout() {
-        try {
-            if (FloatingNavigationBar.isDisabled()) {
-                View view = this.holder.get();
-                if (view != null) {
-                    view.getViewTreeObserver().removeOnGlobalLayoutListener(this);
-                }
-                return;
-            }
-            apply();
-        } catch (Throwable ignored) {
-            FloatingNavigationBar.disable();
-        }
+        apply();
     }
 
     @Override
     public void onViewAttachedToWindow(View view) {
-        try {
-            if (!FloatingNavigationBar.isDisabled()) {
-                view.getViewTreeObserver().addOnGlobalLayoutListener(this);
-                scheduleApply();
-            }
-        } catch (Throwable ignored) {
-            FloatingNavigationBar.disable();
-        }
+        view.getViewTreeObserver().addOnGlobalLayoutListener(this);
+        scheduleApply();
     }
 
     @Override
     public void onViewDetachedFromWindow(View view) {
-        try {
-            view.getViewTreeObserver().removeOnGlobalLayoutListener(this);
-        } catch (Throwable ignored) {
-        }
+        view.getViewTreeObserver().removeOnGlobalLayoutListener(this);
     }
 
     void apply() {
