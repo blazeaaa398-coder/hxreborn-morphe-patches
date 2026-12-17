@@ -110,36 +110,11 @@ final class SheetPanel extends ViewOutlineProvider implements ViewTreeObserver.O
 
     @Override
     public void getOutline(View view, Outline outline) {
-        try {
-            outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), this.radius);
-        } catch (Throwable ignored) {
-            FloatingNavigationBar.disable();
-        }
+        outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), this.radius);
     }
 
     @Override
     public boolean onPreDraw() {
-        try {
-            if (FloatingNavigationBar.isDisabled()) {
-                unregister();
-                return true;
-            }
-            return onPreDrawInternal();
-        } catch (Throwable ignored) {
-            FloatingNavigationBar.disable();
-            unregister();
-            return true;
-        }
-    }
-
-    private void unregister() {
-        try {
-            this.bar.getViewTreeObserver().removeOnPreDrawListener(this);
-        } catch (Throwable ignored) {
-        }
-    }
-
-    private boolean onPreDrawInternal() {
         float capsuleRadius = this.bar.capsuleRadius();
         if (capsuleRadius != this.radius) {
             this.radius = capsuleRadius;
