@@ -53,15 +53,7 @@ final class GlassBar implements View.OnApplyWindowInsetsListener {
             menu.setBackground(row.getBackground());
             row.setBackground(null);
             row.addOnLayoutChangeListener(
-                    (view, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
-                        try {
-                            if (!FloatingNavigationBar.isDisabled()) {
-                                markAppsTab(view);
-                            }
-                        } catch (Throwable ignored) {
-                            FloatingNavigationBar.disable();
-                        }
-                    });
+                    (view, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> markAppsTab(view));
         }
         bar.setOnApplyWindowInsetsListener(new GlassBar());
         bar.requestApplyInsets();
@@ -74,21 +66,11 @@ final class GlassBar implements View.OnApplyWindowInsetsListener {
 
     @Override
     public WindowInsets onApplyWindowInsets(View bar, WindowInsets insets) {
-        try {
-            if (!FloatingNavigationBar.isDisabled()) {
-                ViewGroup.MarginLayoutParams margins = marginsOf(bar);
-                int inset = systemBarsBottom(insets);
-                if (margins != null && margins.bottomMargin != inset) {
-                    margins.bottomMargin = inset;
-                    bar.setLayoutParams(margins);
-                }
-            }
-        } catch (Throwable ignored) {
-            FloatingNavigationBar.disable();
-            try {
-                bar.setOnApplyWindowInsetsListener(null);
-            } catch (Throwable ignoredAgain) {
-            }
+        ViewGroup.MarginLayoutParams margins = marginsOf(bar);
+        int inset = systemBarsBottom(insets);
+        if (margins != null && margins.bottomMargin != inset) {
+            margins.bottomMargin = inset;
+            bar.setLayoutParams(margins);
         }
         return insets;
     }
