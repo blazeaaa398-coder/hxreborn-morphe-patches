@@ -37,7 +37,11 @@ public class PatchApplication extends SpoofSignature {
     @Override
     public void onCreate() {
         super.onCreate();
-        PatchContext.attach(this);
+        try {
+            PatchContext.attach(this);
+        } catch (Throwable ignored) {
+            // BOS launch hardening: patch settings must never kill Proton at startup.
+        }
     }
 
 }
