@@ -46,21 +46,37 @@ public final class PatchContext {
 
     @SuppressWarnings("NullableProblems")
     public static void attach(Application application) {
-        Utils.setContext(application);
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-            AccentOverlay.install(application);
+        try {
+            Utils.setContext(application);
+        } catch (Throwable ignored) {
+            // BOS launch hardening: settings setup must never kill Proton at startup.
+        }
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                AccentOverlay.install(application);
+            }
+        } catch (Throwable ignored) {
+            // Fall back to the stock accent.
         }
         application.registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
             @Override
             public void onActivityPreCreated(Activity activity, Bundle bundle) {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-                    AccentOverlay.applyTo(activity);
+                try {
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                        AccentOverlay.applyTo(activity);
+                    }
+                } catch (Throwable ignored) {
+                    // Fall back to the stock accent.
                 }
             }
 
             @Override
             public void onActivityCreated(Activity activity, Bundle bundle) {
-                AmoledBackgroundOverlay.apply(activity);
+                try {
+                    AmoledBackgroundOverlay.apply(activity);
+                } catch (Throwable ignored) {
+                    // Fall back to the stock background.
+                }
             }
 
             @Override
