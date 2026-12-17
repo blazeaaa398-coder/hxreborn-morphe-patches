@@ -483,6 +483,11 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
         final int width = MeasureSpec.getSize(widthMeasureSpec);
         this.tabs.refresh(navigation);
         final int count = this.tabs.items().size();
+        if (count == 0) {
+            // BOS fix: never draw a wide empty pill; fall back to stock bar.
+            super.onMeasure(widthMeasureSpec, heightMeasureSpec);
+            return;
+        }
         final float roundPill = Math.round(baseHeight * this.heightFraction) - 2 * this.indicatorInset;
         final float narrowestTab = this.labelsMode.showsLabels() ? this.labelledTabWidth : this.minimumTouch;
         final int minimumWidth = (count == 0) ? width : Math.min(width,
@@ -624,7 +629,7 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
     protected void dispatchDraw(Canvas canvas) {
         final View navigation = getChildAt(0);
         if (!this.enabled || navigation == null || isExpanded(navigation) || navigation.getWidth() <= 0
-                || navigation.getHeight() <= 0) {
+                || navigation.getHeight() <= 0 || this.tabs.items().isEmpty()) {
             super.dispatchDraw(canvas);
             return;
         }
@@ -757,7 +762,26 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
         final View other = this.tabs.firstUnselected(selected);
         final int accent = (selected != null) ? this.tabs.labelColor(selected) : 0;
         final int neutral = (other != null) ? this.tabs.labelColor(other) : 0;
-        setTabColors(accent, neutral);
+        setTabColors(readableTabColor(accent, Color.WHITE, 0xFF212121),
+                readableTabColor(neutral, 0xFFBDBDBD, 0xFF616161));
+    }
+
+    // BOS fix: Outlook custom/dark themes can report near-black label
+    // colours, which tinted every tab black on the dark pill (invisible,
+    // both Liquid glass and Material 3). Force a readable tint.
+    private int readableTabColor(int color, int onDark, int onLight) {
+        if (color == 0) {
+            return 0;
+        }
+        final double luminance = (0.2126 * Color.red(color) + 0.7152 * Color.green(color)
+                + 0.0722 * Color.blue(color)) / 255.0;
+        if (this.surface.isDark() && luminance < 0.35) {
+            return onDark;
+        }
+        if (!this.surface.isDark() && luminance > 0.75) {
+            return onLight;
+        }
+        return color;
     }
 
     void setTabColors(int accent, int neutral) {
