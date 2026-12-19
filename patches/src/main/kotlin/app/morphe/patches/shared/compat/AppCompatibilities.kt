@@ -1497,6 +1497,20 @@ internal object AppCompatibilities {
         ),
     )
 
+    val MEETUP = Compatibility(
+        name = "Meetup",
+        packageName = "com.meetup",
+        apkFileType = ApkFileType.XAPK,
+        appIconColor = 0xF64060,
+        signatures = setOf(
+            "56a8d3def3e92b481a6d2c6473b8dabd95bc674358565f9af7b853840b41923f",
+        ),
+        targets = listOf(
+            AppTarget(version = "2026.12.09.3145", versionCode = 3145, minSdk = 24),
+            AppTarget(version = "2026.12.15.3151", versionCode = 3151, minSdk = 24),
+        ),
+    )
+
     val MEMONEET = Compatibility(
         name = "MemoNeet",
         packageName = "com.adithya.memoneet",
