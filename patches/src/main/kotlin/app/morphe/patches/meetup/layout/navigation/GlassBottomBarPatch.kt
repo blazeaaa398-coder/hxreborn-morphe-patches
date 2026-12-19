@@ -47,7 +47,7 @@ private fun org.w3c.dom.Document.declareGlassProvider(dump: Boolean) {
 
 @Suppress("unused")
 val glassBottomBarPatch = patch(
-    name = "Glass bottom bar",
+    name = "Frosted glass menu bar",
     description = "Shows the bottom menu bar as a frosted translucent floating capsule, " +
         "Telegram-style. Restart Meetup after patching.",
 ) {
