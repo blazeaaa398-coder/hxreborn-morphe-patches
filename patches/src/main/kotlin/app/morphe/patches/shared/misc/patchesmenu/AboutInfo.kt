@@ -12,7 +12,10 @@ import app.morphe.patcher.patch.Compatibility
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.packageMetadata
+import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.returnEarly
+import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.ijiami.ExtensionDex
 import app.morphe.patches.shared.misc.smali.forwardStub
 import com.android.tools.smali.util.StringUtils.escapeString
 
@@ -30,6 +33,9 @@ private const val NOT_SUPPORTED = "NOT_SUPPORTED"
 private const val LINE_SEPARATOR = "\n"
 private const val FIELD_SEPARATOR = "\t"
 internal const val PATCHES_MENU_SCOPE = "Patches menu"
+private const val PEPPER_SCOPE = "Pepper"
+internal const val PROTON_SCOPE = "Proton"
+private const val REDREADER_SCOPE = "RedReader"
 
 internal fun supportStateOf(versionName: String, targets: List<AppTarget>): String {
     val target = targets.firstOrNull { it.version == versionName } ?: return NOT_SUPPORTED
@@ -88,23 +94,35 @@ private val CHANGELOG_SCOPE_ALIASES = mapOf(
     "µTorrent" to listOf("Torrent menus"),
 )
 
-internal fun changelogScopes(compatibility: Compatibility): List<String> {
-    val appScope = compatibility.name?.replace(VARIANT_SUFFIX, "")?.takeIf { it.isNotBlank() } ?: return emptyList()
-    return listOf(appScope) + CHANGELOG_SCOPE_ALIASES[appScope].orEmpty()
-}
+private fun appScope(compatibility: Compatibility) =
+    compatibility.name?.replace(VARIANT_SUFFIX, "")?.takeIf { it.isNotBlank() }
+
+internal fun changelogAliases(compatibility: Compatibility): List<String> =
+    appScope(compatibility)?.let { CHANGELOG_SCOPE_ALIASES[it] }.orEmpty()
+
+internal fun changelogScopes(compatibility: Compatibility): List<String> =
+    appScope(compatibility)?.let { listOf(it) + changelogAliases(compatibility) }.orEmpty()
+
+internal val CHANGELOG_FAMILIES: Map<String, List<Compatibility>> = mapOf(
+    PEPPER_SCOPE to AppCompatibilities.PEPPER_APPS.toList(),
+    PROTON_SCOPE to AppCompatibilities.PROTON_APPS.toList(),
+    REDREADER_SCOPE to AppCompatibilities.REDREADER_APPS.toList(),
+)
+
+internal fun changelogFamily(packageName: String): String? =
+    CHANGELOG_FAMILIES.entries.firstOrNull { (_, members) -> members.any { it.packageName == packageName } }?.key
 
 internal fun familyScopes(family: String?) = listOfNotNull(SHARED_SCOPE, family)
 
 internal fun fillAboutInfo(
     compatibility: Compatibility,
-    family: String? = null,
     updateCheckEnabled: Boolean = false,
+    methods: List<MutableMethod> = mutableClassDefBy(ABOUT_INFO_CLASS).methods.toList(),
 ) {
     val name = compatibility.name.orEmpty()
     val packageName = compatibility.packageName
         ?: throw PatchException("Compatibility $name has no package name for its patch catalog")
     val entries = patchCatalog(packageName)
-    val methods = mutableClassDefBy(ABOUT_INFO_CLASS).methods
 
     fun fill(method: String, value: String) = methods.single { it.name == method }.returnEarly(escapeString(value))
 
@@ -114,19 +132,28 @@ internal fun fillAboutInfo(
     fill("targetVersion", newestSupportedVersion(compatibility.targets))
     fill("catalog", encodeCatalog(entries))
     fill("changelogScopes", encodeScopes(changelogScopes(compatibility)))
-    fill("familyScopes", encodeScopes(familyScopes(family)))
+    fill("familyScopes", encodeScopes(familyScopes(changelogFamily(packageName))))
     fill("familyPatchNames", encodeScopes(familyPatchNames(entries.map { it.first })))
     methods.single { it.name == "updateCheckEnabled" }.returnEarly(updateCheckEnabled)
 }
 
+private fun patchedCompatibility(compatibilities: Array<out Compatibility>): Compatibility {
+    val packageName = packageMetadata.packageName
+    return compatibilities.firstOrNull { it.packageName == packageName }
+        ?: throw PatchException("No compatibility of ${compatibilities.map { it.name }} has package $packageName")
+}
+
 internal fun addAboutRow(
     vararg compatibilities: Compatibility,
-    family: String? = null,
     updateCheckEnabled: Boolean = false,
 ) {
-    val packageName = packageMetadata.packageName
-    val compatibility = compatibilities.firstOrNull { it.packageName == packageName }
-        ?: throw PatchException("No compatibility of ${compatibilities.map { it.name }} has package $packageName")
+    val compatibility = patchedCompatibility(compatibilities)
     forwardStub(MENU_ABOUT_ROWS_CLASS, ABOUT_ROWS_STUB, MENU_ABOUT_HOST_CLASS)
-    fillAboutInfo(compatibility, family, updateCheckEnabled)
+    fillAboutInfo(compatibility, updateCheckEnabled)
+}
+
+internal fun addAboutRow(dex: ExtensionDex, vararg compatibilities: Compatibility) {
+    val compatibility = patchedCompatibility(compatibilities)
+    dex.classDef(MENU_ABOUT_ROWS_CLASS).forwardStub(ABOUT_ROWS_STUB, MENU_ABOUT_HOST_CLASS)
+    fillAboutInfo(compatibility, methods = dex.classDef(ABOUT_INFO_CLASS).methods.toList())
 }

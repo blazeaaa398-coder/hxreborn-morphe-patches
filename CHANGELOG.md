@@ -1,3 +1,743 @@
+## [1.111.0](https://github.com/hxreborn/morphe-patches/compare/v1.110.0...v1.111.0) (2026-12-25)
+
+### Bug Fixes
+
+* **clever-tanken - GmsCore support:** keep app open on map tab ([26246ae](https://github.com/hxreborn/morphe-patches/commit/26246ae1af704612800fad1cbdad2079d8df998d))
+* **clever-tanken - GmsCore support:** open map without GmsCore location ([e9385bc](https://github.com/hxreborn/morphe-patches/commit/e9385bc21419d5a0839121b47633a71bd215d96f))
+* **DeepSeek - Patches menu:** improve Simplified Chinese wording ([f5abf26](https://github.com/hxreborn/morphe-patches/commit/f5abf26340a1cc915fc62c49c54b226f7f20ca38))
+* **DeepSeek:** swipe up for new chat in short and streaming chats ([5748cb9](https://github.com/hxreborn/morphe-patches/commit/5748cb93564d1ae60afd2adac4a81566988afac1))
+* **ForusApp - Unlock premium:** patch full app bundle ([cc2f7d9](https://github.com/hxreborn/morphe-patches/commit/cc2f7d9ffe02c5d786c4cb89b15fa99b394fab99))
+* **GmsCore support:** open map screens on phones without GmsCore ([21db797](https://github.com/hxreborn/morphe-patches/commit/21db797e930be8a1294bce40c11e420c8b41a334))
+* **MovieBox - Unlock premium:** adapt to 24/12/2026 changes for 4K ([27f9b68](https://github.com/hxreborn/morphe-patches/commit/27f9b68a2214a69dfd48c4a222ea032d9ea68761))
+* **MovieBox - Unlock premium:** adapt to 24/12/2026 changes for accounts ([f9012ba](https://github.com/hxreborn/morphe-patches/commit/f9012ba2031b7112af06ae5cb72f06ee65ed78f7))
+* **MovieBox - Unlock premium:** adapt to 24/12/2026 film limit ([d45d329](https://github.com/hxreborn/morphe-patches/commit/d45d3290a2d6583d461337fd422fc704c987a35e))
+* **MovieBox TV - Fix quality selection:** adapt to 24/12/2026 film limit ([58b010b](https://github.com/hxreborn/morphe-patches/commit/58b010b88990d4e9a5cab29c70d45bbc5aa6cab6))
+* **MovieBox TV - Fix quality selection:** adapt to 24/12/2026 refusals ([f2c285b](https://github.com/hxreborn/morphe-patches/commit/f2c285bfda98d50708bbb3091cceac10610e6c66))
+* **MovieBox TV - Fix quality selection:** play full episodes and films ([197987a](https://github.com/hxreborn/morphe-patches/commit/197987a082e87bf4e16d331da493ecff08c778bb))
+* **Nextdoor - Sanitize sharing links:** remove account and share IDs ([3dee608](https://github.com/hxreborn/morphe-patches/commit/3dee6087182dad11e917c5462b88e7df3fc2fbaa))
+* **Proton VPN - Split tunneling rules:** detect banks and NFC wallets ([b4dccf3](https://github.com/hxreborn/morphe-patches/commit/b4dccf3d10dc55db9b485d1bda55ec01f1706ce7))
+* **Proton VPN - Split tunneling rules:** detect US banks and brokerages ([d35f5eb](https://github.com/hxreborn/morphe-patches/commit/d35f5eb443433369a5abebe9b08ae9e4ff9a28f3))
+* **Proton VPN - Split tunneling rules:** keep matches on partial scans ([9ea283a](https://github.com/hxreborn/morphe-patches/commit/9ea283aa0d09ef174caf917e64597f0e655af9ef))
+* **Proton VPN - Split tunneling rules:** retry failed app scans ([c60590e](https://github.com/hxreborn/morphe-patches/commit/c60590ec391389694f69a5e5e2f4fb9c93943671))
+* **Proton VPN - Split tunneling rules:** skip system apps in No category ([98161bb](https://github.com/hxreborn/morphe-patches/commit/98161bb08767c8ae9fd20f4d093138cd76d7a0ca))
+* **Proton VPN - Split tunneling rules:** skip unread uncategorized apps ([46fef3c](https://github.com/hxreborn/morphe-patches/commit/46fef3c2deaa6e6089706fdb9cd480b98f11bf76))
+* **TradingView - Unlock chart features:** show drawings in replay ([704f984](https://github.com/hxreborn/morphe-patches/commit/704f98433eb120383353e8987cbe0e6621714f5a))
+* **TradingView - Unlock chart features:** start replay at any chosen bar ([91a18e6](https://github.com/hxreborn/morphe-patches/commit/91a18e6f05fa6d698029d4301c8ffe9b82c24123))
+* **TradingView - Unlock chart features:** start replay at chosen date ([5c091cf](https://github.com/hxreborn/morphe-patches/commit/5c091cfe65b13cb0cfd6baa5135145fddbb2bc34)), closes [#1656](https://github.com/hxreborn/morphe-patches/issues/1656)
+* **Xtream Player - Full Android Auto screen:** support Video in motion ([eb28d51](https://github.com/hxreborn/morphe-patches/commit/eb28d51c7ab6f8d976049fdbc1172a5b3012375d))
+
+### New Features
+
+* **AliExpress - Clone app:** install separate app with its own account ([e8790c1](https://github.com/hxreborn/morphe-patches/commit/e8790c149ad16f8fd2e64fd9259098c19ca6c2cb))
+* **clever-tanken - Disable tracking:** block usage and network reports ([9988587](https://github.com/hxreborn/morphe-patches/commit/9988587e335732bf0331a1ccd62c8ac3152d32d0))
+* **clever-tanken - Disable tracking:** skip consent screen at launch ([396d1a1](https://github.com/hxreborn/morphe-patches/commit/396d1a1cab8ee028c8faea86b6c4e8500c0c77d1))
+* **clever-tanken - GmsCore support:** show map with price markers ([f6030a6](https://github.com/hxreborn/morphe-patches/commit/f6030a6e59c87d2763bc7a458cb74bcfa5fd02df))
+* **clever-tanken - Remove ads:** clear station lists and menu ([43ee19a](https://github.com/hxreborn/morphe-patches/commit/43ee19a06e636ac6ebca7bf07729706bafcbbd8a))
+* **DeepSeek:** swipe up at bottom of chat to start new one ([d8b532d](https://github.com/hxreborn/morphe-patches/commit/d8b532dc2ee7c2c717da746d2c2afa59a12fdaf8)), closes [#1655](https://github.com/hxreborn/morphe-patches/issues/1655)
+* **DeepSeek:** switch between saved accounts ([4469806](https://github.com/hxreborn/morphe-patches/commit/44698062a472dada01954b65cf0c0ee4b6ba3d0c))
+* **Keepa - Amazon wishlist sync:** pick public list by pasting its link ([cf84045](https://github.com/hxreborn/morphe-patches/commit/cf8404528e0f8e78b469a51f4d0f96b9865a0494))
+* **Margins - Hide home cards:** remove book suggestions and club prompt ([f787fbc](https://github.com/hxreborn/morphe-patches/commit/f787fbc807ccf4364d781f18ef31f15397a5aafb))
+* **MovieBox - Unlock premium:** set your own download connection limit ([b889d9d](https://github.com/hxreborn/morphe-patches/commit/b889d9de95ff08b4726af5325851c34b735fb35a))
+* **Nextdoor - Remove sponsored posts:** remove ads above comments ([59744dc](https://github.com/hxreborn/morphe-patches/commit/59744dcbd8b4786dfcf7d33c2381e2918b82166e))
+* **Pepper - Hide Club popups:** keep deals in view after voting ([3995ede](https://github.com/hxreborn/morphe-patches/commit/3995edeb4155e2e26eaf4c16c8e84af590d51991))
+  * Chollometro, Dealabs, HotUKDeals, Mydealz, Pepper NL, Pepper PL, Pepper SE, Preisjäger and PromoDescuentos
+* **Proton Mail - M3E loading indicator:** replace loading spinners ([c669e5b](https://github.com/hxreborn/morphe-patches/commit/c669e5b23208d17e0f80e337c1c49cdd7b7ec6fb))
+* **Proton VPN:** Add split tunneling rule categories ([dc10c14](https://github.com/hxreborn/morphe-patches/commit/dc10c1457be547069161bda7e5481ce6f668ca4c))
+* **Punto - Unlock premium:** remove ads and upgrade prompts ([6950d9f](https://github.com/hxreborn/morphe-patches/commit/6950d9f19891e1d827f2dfd7b191829f02516adb))
+* **TradingView:** show Ultimate badge next to your username ([2083935](https://github.com/hxreborn/morphe-patches/commit/2083935ac781d980416ee17a7596442ca3680a07))
+* **Weekly Calendar - Disable tracking:** stop Firebase and billing logs ([8cfc973](https://github.com/hxreborn/morphe-patches/commit/8cfc97302691b501501594b36d092fe2d35f6709))
+* **Weekly Calendar - Unlock premium:** use search and note export ([2f57e08](https://github.com/hxreborn/morphe-patches/commit/2f57e08f7eb65ccf0b37598471bfea49ed748cba))
+* **Word Finder - Disable tracking:** stop Firebase data ([03eed63](https://github.com/hxreborn/morphe-patches/commit/03eed63149ed9a338591ffdc3703b735358a4c1c))
+* **Word Finder - Remove ads:** open Ghost Mode without video or offers ([54caddd](https://github.com/hxreborn/morphe-patches/commit/54caddd1cc5442f85f6cf66c80344cb08415384a))
+
+## [1.111.0-dev.6](https://github.com/hxreborn/morphe-patches/compare/v1.111.0-dev.5...v1.111.0-dev.6) (2026-12-24)
+
+### Bug Fixes
+
+* **clever-tanken - GmsCore support:** open map without GmsCore location ([e9385bc](https://github.com/hxreborn/morphe-patches/commit/e9385bc21419d5a0839121b47633a71bd215d96f))
+
+### New Features
+
+* **Margins - Hide home cards:** remove book suggestions and club prompt ([f787fbc](https://github.com/hxreborn/morphe-patches/commit/f787fbc807ccf4364d781f18ef31f15397a5aafb))
+* **Proton Mail - M3E loading indicator:** replace loading spinners ([c669e5b](https://github.com/hxreborn/morphe-patches/commit/c669e5b23208d17e0f80e337c1c49cdd7b7ec6fb))
+
+## [1.111.0-dev.5](https://github.com/hxreborn/morphe-patches/compare/v1.111.0-dev.4...v1.111.0-dev.5) (2026-12-24)
+
+### Bug Fixes
+
+* **ForusApp - Unlock premium:** patch full app bundle ([cc2f7d9](https://github.com/hxreborn/morphe-patches/commit/cc2f7d9ffe02c5d786c4cb89b15fa99b394fab99))
+* **MovieBox - Unlock premium:** adapt to 24/12/2026 changes for 4K ([27f9b68](https://github.com/hxreborn/morphe-patches/commit/27f9b68a2214a69dfd48c4a222ea032d9ea68761))
+* **MovieBox - Unlock premium:** adapt to 24/12/2026 changes for accounts ([f9012ba](https://github.com/hxreborn/morphe-patches/commit/f9012ba2031b7112af06ae5cb72f06ee65ed78f7))
+* **MovieBox - Unlock premium:** adapt to 24/12/2026 film limit ([d45d329](https://github.com/hxreborn/morphe-patches/commit/d45d3290a2d6583d461337fd422fc704c987a35e))
+* **MovieBox TV - Fix quality selection:** adapt to 24/12/2026 film limit ([58b010b](https://github.com/hxreborn/morphe-patches/commit/58b010b88990d4e9a5cab29c70d45bbc5aa6cab6))
+* **MovieBox TV - Fix quality selection:** adapt to 24/12/2026 refusals ([f2c285b](https://github.com/hxreborn/morphe-patches/commit/f2c285bfda98d50708bbb3091cceac10610e6c66))
+* **Xtream Player - Full Android Auto screen:** support Video in motion ([eb28d51](https://github.com/hxreborn/morphe-patches/commit/eb28d51c7ab6f8d976049fdbc1172a5b3012375d))
+
+### New Features
+
+* **Nextdoor - Remove sponsored posts:** remove ads above comments ([59744dc](https://github.com/hxreborn/morphe-patches/commit/59744dcbd8b4786dfcf7d33c2381e2918b82166e))
+
+## [1.111.0-dev.4](https://github.com/hxreborn/morphe-patches/compare/v1.111.0-dev.3...v1.111.0-dev.4) (2026-12-24)
+
+### Bug Fixes
+
+* **clever-tanken - GmsCore support:** keep app open on map tab ([26246ae](https://github.com/hxreborn/morphe-patches/commit/26246ae1af704612800fad1cbdad2079d8df998d))
+* **TradingView - Unlock chart features:** show drawings in replay ([704f984](https://github.com/hxreborn/morphe-patches/commit/704f98433eb120383353e8987cbe0e6621714f5a))
+
+### New Features
+
+* **clever-tanken - Disable tracking:** skip consent screen at launch ([396d1a1](https://github.com/hxreborn/morphe-patches/commit/396d1a1cab8ee028c8faea86b6c4e8500c0c77d1))
+
+## [1.111.0-dev.3](https://github.com/hxreborn/morphe-patches/compare/v1.111.0-dev.2...v1.111.0-dev.3) (2026-12-24)
+
+### Bug Fixes
+
+* **GmsCore support:** open map screens on phones without GmsCore ([21db797](https://github.com/hxreborn/morphe-patches/commit/21db797e930be8a1294bce40c11e420c8b41a334))
+* **Nextdoor - Sanitize sharing links:** remove account and share IDs ([3dee608](https://github.com/hxreborn/morphe-patches/commit/3dee6087182dad11e917c5462b88e7df3fc2fbaa))
+* **TradingView - Unlock chart features:** start replay at any chosen bar ([91a18e6](https://github.com/hxreborn/morphe-patches/commit/91a18e6f05fa6d698029d4301c8ffe9b82c24123))
+
+### New Features
+
+* **clever-tanken - Disable tracking:** block usage and network reports ([9988587](https://github.com/hxreborn/morphe-patches/commit/9988587e335732bf0331a1ccd62c8ac3152d32d0))
+* **clever-tanken - GmsCore support:** show map with price markers ([f6030a6](https://github.com/hxreborn/morphe-patches/commit/f6030a6e59c87d2763bc7a458cb74bcfa5fd02df))
+* **clever-tanken - Remove ads:** clear station lists and menu ([43ee19a](https://github.com/hxreborn/morphe-patches/commit/43ee19a06e636ac6ebca7bf07729706bafcbbd8a))
+* **DeepSeek:** switch between saved accounts ([4469806](https://github.com/hxreborn/morphe-patches/commit/44698062a472dada01954b65cf0c0ee4b6ba3d0c))
+* **Punto - Unlock premium:** remove ads and upgrade prompts ([6950d9f](https://github.com/hxreborn/morphe-patches/commit/6950d9f19891e1d827f2dfd7b191829f02516adb))
+* **Weekly Calendar - Disable tracking:** stop Firebase and billing logs ([8cfc973](https://github.com/hxreborn/morphe-patches/commit/8cfc97302691b501501594b36d092fe2d35f6709))
+* **Weekly Calendar - Unlock premium:** use search and note export ([2f57e08](https://github.com/hxreborn/morphe-patches/commit/2f57e08f7eb65ccf0b37598471bfea49ed748cba))
+* **Word Finder - Disable tracking:** stop Firebase data ([03eed63](https://github.com/hxreborn/morphe-patches/commit/03eed63149ed9a338591ffdc3703b735358a4c1c))
+* **Word Finder - Remove ads:** open Ghost Mode without video or offers ([54caddd](https://github.com/hxreborn/morphe-patches/commit/54caddd1cc5442f85f6cf66c80344cb08415384a))
+
+## [1.111.0-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.111.0-dev.1...v1.111.0-dev.2) (2026-12-23)
+
+### Bug Fixes
+
+* **DeepSeek:** swipe up for new chat in short and streaming chats ([5748cb9](https://github.com/hxreborn/morphe-patches/commit/5748cb93564d1ae60afd2adac4a81566988afac1))
+* **Proton VPN - Split tunneling rules:** detect banks and NFC wallets ([b4dccf3](https://github.com/hxreborn/morphe-patches/commit/b4dccf3d10dc55db9b485d1bda55ec01f1706ce7))
+* **Proton VPN - Split tunneling rules:** detect US banks and brokerages ([d35f5eb](https://github.com/hxreborn/morphe-patches/commit/d35f5eb443433369a5abebe9b08ae9e4ff9a28f3))
+* **Proton VPN - Split tunneling rules:** keep matches on partial scans ([9ea283a](https://github.com/hxreborn/morphe-patches/commit/9ea283aa0d09ef174caf917e64597f0e655af9ef))
+* **Proton VPN - Split tunneling rules:** retry failed app scans ([c60590e](https://github.com/hxreborn/morphe-patches/commit/c60590ec391389694f69a5e5e2f4fb9c93943671))
+* **Proton VPN - Split tunneling rules:** skip system apps in No category ([98161bb](https://github.com/hxreborn/morphe-patches/commit/98161bb08767c8ae9fd20f4d093138cd76d7a0ca))
+* **Proton VPN - Split tunneling rules:** skip unread uncategorized apps ([46fef3c](https://github.com/hxreborn/morphe-patches/commit/46fef3c2deaa6e6089706fdb9cd480b98f11bf76))
+
+### New Features
+
+* **AliExpress - Clone app:** install separate app with its own account ([e8790c1](https://github.com/hxreborn/morphe-patches/commit/e8790c149ad16f8fd2e64fd9259098c19ca6c2cb))
+* **Keepa - Amazon wishlist sync:** pick public list by pasting its link ([cf84045](https://github.com/hxreborn/morphe-patches/commit/cf8404528e0f8e78b469a51f4d0f96b9865a0494))
+* **Proton VPN:** Add split tunneling rule categories ([dc10c14](https://github.com/hxreborn/morphe-patches/commit/dc10c1457be547069161bda7e5481ce6f668ca4c))
+
+## [1.111.0-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.110.0...v1.111.0-dev.1) (2026-12-23)
+
+### Bug Fixes
+
+* **DeepSeek - Patches menu:** improve Simplified Chinese wording ([f5abf26](https://github.com/hxreborn/morphe-patches/commit/f5abf26340a1cc915fc62c49c54b226f7f20ca38))
+* **MovieBox TV - Fix quality selection:** play full episodes and films ([197987a](https://github.com/hxreborn/morphe-patches/commit/197987a082e87bf4e16d331da493ecff08c778bb))
+* **TradingView - Unlock chart features:** start replay at chosen date ([5c091cf](https://github.com/hxreborn/morphe-patches/commit/5c091cfe65b13cb0cfd6baa5135145fddbb2bc34)), closes [#1656](https://github.com/hxreborn/morphe-patches/issues/1656)
+
+### New Features
+
+* **DeepSeek:** swipe up at bottom of chat to start new one ([d8b532d](https://github.com/hxreborn/morphe-patches/commit/d8b532dc2ee7c2c717da746d2c2afa59a12fdaf8)), closes [#1655](https://github.com/hxreborn/morphe-patches/issues/1655)
+* **MovieBox - Unlock premium:** set your own download connection limit ([b889d9d](https://github.com/hxreborn/morphe-patches/commit/b889d9de95ff08b4726af5325851c34b735fb35a))
+* **Pepper - Hide Club popups:** keep deals in view after voting ([3995ede](https://github.com/hxreborn/morphe-patches/commit/3995edeb4155e2e26eaf4c16c8e84af590d51991))
+  * Chollometro, Dealabs, HotUKDeals, Mydealz, Pepper NL, Pepper PL, Pepper SE, Preisjäger and PromoDescuentos
+* **TradingView:** show Ultimate badge next to your username ([2083935](https://github.com/hxreborn/morphe-patches/commit/2083935ac781d980416ee17a7596442ca3680a07))
+
+## [1.110.0](https://github.com/hxreborn/morphe-patches/compare/v1.109.0...v1.110.0) (2026-12-23)
+
+### Bug Fixes
+
+* **Airbrush:** report missing photo editor models when patching ([c1997e4](https://github.com/hxreborn/morphe-patches/commit/c1997e4e0f4d2fa6ccc485455a3231236d2e6be2)), closes [#1638](https://github.com/hxreborn/morphe-patches/issues/1638)
+* **AtloMaps:** remove `2.0.2` app target ([737261c](https://github.com/hxreborn/morphe-patches/commit/737261ced8b20e02f7b67de2d03da8195988e7cc))
+* **Audible:** remove `26.43.17` app target ([392e52f](https://github.com/hxreborn/morphe-patches/commit/392e52f923ff80de721505cb1ae06bff14471c3b))
+* **Audiomack:** remove `8.11.4` app target ([3e6bb29](https://github.com/hxreborn/morphe-patches/commit/3e6bb29fcc318844228e8bfcde0b3e25099e3343))
+* **BeReal - Remove update prompts:** hide Update BeReal notification ([6c6660f](https://github.com/hxreborn/morphe-patches/commit/6c6660f6743cd10bd9f603b975e4608a71e43c82))
+* **blockit:** remove `2.2.9` app target ([9d385cc](https://github.com/hxreborn/morphe-patches/commit/9d385ccd3d363068a600c169f4b0485ab82be1c8))
+* **Castle:** remove `2.1.1` app target ([cde38a7](https://github.com/hxreborn/morphe-patches/commit/cde38a7bf1f35b1d21e1ebd4facb15d967b1b2c1))
+* **ClassDojo:** remove `9.16.0` app target ([744e44d](https://github.com/hxreborn/morphe-patches/commit/744e44d43e5baabd0c190f24d11377a3f9e979bf))
+* **Clip Studio Paint:** remove `5.1.4` app target ([1df3264](https://github.com/hxreborn/morphe-patches/commit/1df3264e3fa6b94c9873709709e8753ceb7e5b36))
+* **Cx File Explorer:** remove `2.7.8` and `2.7.9` app targets ([4c4731e](https://github.com/hxreborn/morphe-patches/commit/4c4731e4175c03d2f18c2a60fd497f3ad052dd22))
+* **Desh Telugu Keyboard:** remove `17.7.3` app target ([9c8cba0](https://github.com/hxreborn/morphe-patches/commit/9c8cba0e176223036fbeb6ed68badd5a8e1e53a3))
+* **Duolingo:** remove `6.106.7` app target ([67eb2ab](https://github.com/hxreborn/morphe-patches/commit/67eb2ab19106381711fc8cedf3fad0c6163d333b))
+* **DWG FastView:** remove `5.19.4` and `5.19.6` app targets ([7f6ca38](https://github.com/hxreborn/morphe-patches/commit/7f6ca38da87de6467549e9ff77f555c1dd7a81a6))
+* **Echo Equalizer:** remove `10.2` app target ([8624686](https://github.com/hxreborn/morphe-patches/commit/862468635e14b376d33909122632e9588bcd7ca7))
+* **ExifTool:** remove `5.1.1-gms` app target ([ffbf12f](https://github.com/hxreborn/morphe-patches/commit/ffbf12f2ed0ae9fe8b41824326f7a6fcc60740e1))
+* **Fddb:** remove `v7.9.0-Build-1-gms-release` app target ([4fb4ace](https://github.com/hxreborn/morphe-patches/commit/4fb4ace6e9d793f360eea6464e6beb23652b2a07))
+* **Filmish:** remove `1.2.1` app target ([324b672](https://github.com/hxreborn/morphe-patches/commit/324b67278e415c92ce3ab8b7df947a9752713a33))
+* **ForusApp:** remove `3.0.15` app target ([adf065f](https://github.com/hxreborn/morphe-patches/commit/adf065f02c7216ae68ce3fa93a4574da6493ac65))
+* **Freedom:** remove `7.18.2` app target ([2fd440a](https://github.com/hxreborn/morphe-patches/commit/2fd440aeac2ec85a2c0fea52d76dc854e1474da5))
+* **Habitify:** remove `54.0.0` app target ([1025532](https://github.com/hxreborn/morphe-patches/commit/1025532fb72077abb046cedcb4afee2e92f070d8))
+* **Hypic:** remove `10.3.0` app target ([894ab6f](https://github.com/hxreborn/morphe-patches/commit/894ab6f206d9dda6cc9e6fd5a246a5899189f492))
+* **imo:** remove `2026.11.1021` app target ([066a117](https://github.com/hxreborn/morphe-patches/commit/066a117a80bbc88c9c01ff1fb687cc8e6864a84d))
+* **Jujo:** remove `1.2.5` app target ([d5f43a2](https://github.com/hxreborn/morphe-patches/commit/d5f43a2c1278c467501f8a32b81cd244c3295586))
+* **Keepa - Multiple accounts:** match AMOLED dark theme background ([701fd0a](https://github.com/hxreborn/morphe-patches/commit/701fd0a13df99116b81cf209e878b6b852dbc018))
+* **Liftoff:** remove `2.18.4` app target ([7d0f10b](https://github.com/hxreborn/morphe-patches/commit/7d0f10ba45dbcfe1a769d021aab0eb22b12f53cc))
+* **MangaTime:** remove `1.26.4` app target ([ce8ab6e](https://github.com/hxreborn/morphe-patches/commit/ce8ab6e2be709e24a167b8dc73717cfc6226a6b1))
+* **Medal:** remove `7.6.1` app target ([c86a199](https://github.com/hxreborn/morphe-patches/commit/c86a199281027f74f58104da77c4423b021b2f65))
+* **Monet Launcher:** remove `1.1.2` app target ([76ac3eb](https://github.com/hxreborn/morphe-patches/commit/76ac3eb5e1ab493e1a935b2dba3b6708fdfb0ee5))
+* **MovieBox - Unlock premium:** adapt to 21/12/2026 changes for 1080p ([f62c8bb](https://github.com/hxreborn/morphe-patches/commit/f62c8bbf5b0d22e42f0365388176cc68882eb9f8))
+* **MovieBox - Unlock premium:** download full episodes of preview titles ([0160d17](https://github.com/hxreborn/morphe-patches/commit/0160d17973e35b6865dec5d103503a8915a429d8))
+* **MovieBox - Unlock premium:** offer 1080p on networks with site blocks ([3a7ce46](https://github.com/hxreborn/morphe-patches/commit/3a7ce4696e0a221f1208cea51196b0b7e83117ac))
+* **MovieBox - Unlock premium:** show titles of chosen Laboratory country ([b04b463](https://github.com/hxreborn/morphe-patches/commit/b04b4637648585d476bcf8580e419344b897dba2))
+* **Nara Baby:** remove `2.8.3` app target ([d21ee32](https://github.com/hxreborn/morphe-patches/commit/d21ee329835dc72f0029d4cb4cb6201b6f515ce1))
+* **Notein:** remove `v2.1.56.0` app target ([392826c](https://github.com/hxreborn/morphe-patches/commit/392826c46d066ffa7ed20ff9649609c48d50e818))
+* **Pepper:** receive push notifications ([c4a30e8](https://github.com/hxreborn/morphe-patches/commit/c4a30e8dbf6a021825d1c2f6aa9aeda1ded9b116))
+  * Chollometro, Dealabs, HotUKDeals, Mydealz, Pepper NL, Pepper PL, Pepper SE, Preisjäger and PromoDescuentos
+* **Perplexity:** remove `2.106.0` app target ([09294ec](https://github.com/hxreborn/morphe-patches/commit/09294ece99c05452792e9e88f01310a4eddc162b))
+* **Photo Editor Pro:** remove `1.791.265` and `1.802.266` app targets ([97fe44a](https://github.com/hxreborn/morphe-patches/commit/97fe44a3efaaf53efb42064b05f0bdb24a999eba))
+* **Proton Mail:** remove `7.12.11` app target ([7ca1a2d](https://github.com/hxreborn/morphe-patches/commit/7ca1a2dac51114ff227e122786221791dca3d0e1))
+* **Proton Pass - Remove free accounts limit:** ask for extra password ([1580b5f](https://github.com/hxreborn/morphe-patches/commit/1580b5f34cf1dfe9a55a1491d1698a587b82a6ad))
+* **Proton Pass:** remove `1.41.5` app target ([bca9d52](https://github.com/hxreborn/morphe-patches/commit/bca9d526bff1b5d41fe4ddb1ee9751d0587456e9))
+* **Proton VPN:** remove `5.21.57.0` app target ([3adbdbf](https://github.com/hxreborn/morphe-patches/commit/3adbdbf0cef123a27dc05d8caefe7d6cfea59a1c))
+* **Public:** remove `3.4.2` app target ([a544c6b](https://github.com/hxreborn/morphe-patches/commit/a544c6bdcdfcbb110de4c02379646feac385926c))
+* **QR & Barcode Scanner:** remove `2.2.221` and `2.2.224` app targets ([cd38c09](https://github.com/hxreborn/morphe-patches/commit/cd38c09419860b025c79baaaf1c4d28dcb7b31b8))
+* **Radio Javan:** remove `11.20.1` and `11.23.0` app targets ([be64ed0](https://github.com/hxreborn/morphe-patches/commit/be64ed0dbf72a77efb2dcd649cbe3c02e7771bc1))
+* receive push notifications in apps with Firebase ([975cac0](https://github.com/hxreborn/morphe-patches/commit/975cac05c3a7fe7037542210eb6c2c1e5daa7537))
+* **TeraBox:** remove `4.30.0` app target ([550672d](https://github.com/hxreborn/morphe-patches/commit/550672db5cef4889d9849617f5fbce825a71cbb0))
+* **TradingView - Floating navigation bar:** show messages above bar ([e4e772f](https://github.com/hxreborn/morphe-patches/commit/e4e772f82cda50ed91f5943011724824029b32f0))
+* **Viber:** add names and descriptions of new patches ([088a48b](https://github.com/hxreborn/morphe-patches/commit/088a48b13dd60c1c2dbf6ab2233a3b6dab90bb26))
+* **Viber:** style patches menu dialogs like Viber's own ([d785210](https://github.com/hxreborn/morphe-patches/commit/d78521047494d473a5dfa98daee3f6b0d6c5be33))
+* **vpnify:** remove `2.3.0` app target ([a3bd50f](https://github.com/hxreborn/morphe-patches/commit/a3bd50fd2f4aac8d4a3664b095878519d24a7aad))
+
+### New Features
+
+* **AliExpress - Choose checkout currency:** add EUR and GBP to picker ([e8dcbc0](https://github.com/hxreborn/morphe-patches/commit/e8dcbc043e111ffb5bfd7ef146208de8b6dcadae))
+* **DeepSeek - Patches menu:** add Simplified and Traditional Chinese ([951326b](https://github.com/hxreborn/morphe-patches/commit/951326b05a4dfc8dac6be16aa82317828ac75b89)), closes [#1642](https://github.com/hxreborn/morphe-patches/issues/1642)
+* **Dokuen Japanese Reader - Unlock Pro:** add support for Dokuen ([baaa285](https://github.com/hxreborn/morphe-patches/commit/baaa285270e76db816144ceb3757ba659f7217ae))
+* **Duolingo - Disable tracking:** stop Adjust and Sentry reports ([93a7731](https://github.com/hxreborn/morphe-patches/commit/93a7731adb1820b1990f0e275871df5e5de55e34)), closes [#1616](https://github.com/hxreborn/morphe-patches/issues/1616)
+* **Extreme Car Driving Simulator - Remove ads:** pay ad rewards at once ([1301062](https://github.com/hxreborn/morphe-patches/commit/1301062996771e8eee900c5e166978d4f1332361))
+* **Extreme Car Driving Simulator - Unlimited currency:** spend for free ([16114da](https://github.com/hxreborn/morphe-patches/commit/16114da0297bd7b775c15f5d624519bf23274470))
+* **Extreme Car Driving Simulator - Unlock all cars:** claim for free ([74a6fae](https://github.com/hxreborn/morphe-patches/commit/74a6fae85a6f0ded86babe7ecfb39f3ab6fbd8f9))
+* **FPS Monitor - Unlock Ultra:** enable tile and home screen widget ([c950013](https://github.com/hxreborn/morphe-patches/commit/c95001337edcd33bee489734804114549ab2e6ae))
+* **Ink Craft - Remove ads and reel watermark:** export unmarked reels ([2476511](https://github.com/hxreborn/morphe-patches/commit/24765119f8d417406d3d80489f2b0e73f037a551))
+* **Keepa - Amazon wishlist sync:** track wishlist products in Keepa ([5c4910b](https://github.com/hxreborn/morphe-patches/commit/5c4910b9b91972676be12ce6556f835cbb1a73ae))
+* **Keepa:** add patches menu ([e8ef7e2](https://github.com/hxreborn/morphe-patches/commit/e8ef7e23efe26e100ae40acac5f91dca78c58ddc))
+* **Motu - Unlock Gold:** enable unlimited alerts and quick replies ([a5b08a9](https://github.com/hxreborn/morphe-patches/commit/a5b08a90da577b56ac2668be4daf828c28c5ea8c))
+* **MovieBox - Copy debug info:** explain missing download qualities ([7eaca5e](https://github.com/hxreborn/morphe-patches/commit/7eaca5e55950a99dccf5a79d92866a58d0ea2231))
+* **MovieBox - Hide Midnight tab:** add runtime toggle ([64ac650](https://github.com/hxreborn/morphe-patches/commit/64ac6509cfeb354c03c61f7491adcff20da013a3))
+* **MovieBox - Save downloads to phone:** add runtime toggle ([2b3b894](https://github.com/hxreborn/morphe-patches/commit/2b3b894e64eb6f584a671d3c7ceb6e25d6917b66))
+* **MovieBox - Spoof idle data sharing:** skip the proxy service ([5f10ff8](https://github.com/hxreborn/morphe-patches/commit/5f10ff836d9a5fb975d2307fbe17512ad9f1113a))
+* **MovieBox - Unlock premium:** choose website download connections ([1068d79](https://github.com/hxreborn/morphe-patches/commit/1068d7964cdfcac3d4edc742a5ce971ad6c79e2d))
+* **Perplexity - Hide assistant promotions:** keep Home to the ask box ([6a151ec](https://github.com/hxreborn/morphe-patches/commit/6a151ec79d978891da268b15bc6beb0992293c4b))
+* **Proton Mail - Hide upgrade promotions:** hide Gmail card and promo ([b7b3166](https://github.com/hxreborn/morphe-patches/commit/b7b31669cb85bfcf33ddd57766b4e4e6a7715b0d))
+* **Proton Mail - Keep list position:** show Select All in toolbar ([62a0470](https://github.com/hxreborn/morphe-patches/commit/62a047060a4eb066f4e421e2b1eb621c18380569)), closes [#1634](https://github.com/hxreborn/morphe-patches/issues/1634)
+* **Proton Mail - Patches menu:** open accounts on their own page ([a08f725](https://github.com/hxreborn/morphe-patches/commit/a08f72514f16ba5086b89cc92964ad8e502972d5))
+* **Proton VPN - AMOLED dark theme:** add support for Android TV ([b17b7f2](https://github.com/hxreborn/morphe-patches/commit/b17b7f2e84774e8c48240b937cc2ea18277edc46))
+* **Proton VPN - Enable guest mode:** add support for Android TV ([b670193](https://github.com/hxreborn/morphe-patches/commit/b670193542869aecb533cd596d49fda108c43e61)), closes [#1614](https://github.com/hxreborn/morphe-patches/issues/1614)
+* **Proton VPN - Hide upgrade promotions:** add support for Android TV ([da41add](https://github.com/hxreborn/morphe-patches/commit/da41add1008987cb104dd1f8abb7d2331f070269))
+* **Proton VPN - Unlock custom DNS:** add support for Android TV ([e1243c9](https://github.com/hxreborn/morphe-patches/commit/e1243c93ec21cec88a4669f3738c079934750d27))
+* **Proton VPN - Unlock LAN connections:** add support for Android TV ([dc7650c](https://github.com/hxreborn/morphe-patches/commit/dc7650cd30b275e5feaf0131e87b75ff5ac5a9e0))
+* **Proton VPN - Unlock NetShield:** add support for Android TV ([c61e53b](https://github.com/hxreborn/morphe-patches/commit/c61e53b95222ad089053d12bcadec154603417a2))
+* **Proton VPN - Unlock split tunneling:** add support for Android TV ([a4838c8](https://github.com/hxreborn/morphe-patches/commit/a4838c87011f9489347ab87160ac27d9dcf64249))
+* **Shared - Patches menu:** add link to improve translations ([4eed0da](https://github.com/hxreborn/morphe-patches/commit/4eed0daddf4b88b3a3f4b2cfeaf3d952611c7108))
+  * AliExpress, BeReal, BitTorrent, Chollometro, Dealabs, DeepSeek, DSeek, Duolingo, Hidden Settings, HotUKDeals, Keepa, Liftoff, LocalSend, Mydealz, Network Analyzer, Outlook, Patreon, Pepper, Pepper NL, Pepper PL, Pepper SE, Photo Editor Pro, Preisjäger, PromoDescuentos, Proton Authenticator, Proton Mail, Proton Pass, Proton Pass (F-Droid), Proton VPN, Proton VPN (F-Droid), ReadEra, RedReader, RedReader Alpha, Showly, TeraBox, TradingView, ULTIMEA, Viber, VPN Super Unlimited Proxy and µTorrent
+* **Siro - Unlock Pro:** unlock widget styles and app themes ([cb38869](https://github.com/hxreborn/morphe-patches/commit/cb388694c6830eedc28455fd65049950ded91c0a))
+* **Spike Stats - Remove full-screen ads:** open matches straight away ([f1a5b53](https://github.com/hxreborn/morphe-patches/commit/f1a5b535158cc1fd2550885a3e539ce300d08afb))
+* **TeraBox - Multi-line file names:** wrap names in Files and search ([fd93561](https://github.com/hxreborn/morphe-patches/commit/fd935614e400112add49742ef0fdb7b124b00f45)), closes [#1624](https://github.com/hxreborn/morphe-patches/issues/1624)
+* **TradingView - Material You colors:** add three styles from wallpaper ([0d4a549](https://github.com/hxreborn/morphe-patches/commit/0d4a549e9c2f88fa45d87514171e24ca53ce99fb)), closes [#1633](https://github.com/hxreborn/morphe-patches/issues/1633)
+* update to Patcher 2.9.1 ([15d4e39](https://github.com/hxreborn/morphe-patches/commit/15d4e395499b4d1d298204ea69be6cbe4fb75e23))
+* **Viber - Chat backup to file:** save to a folder on a schedule ([77513d2](https://github.com/hxreborn/morphe-patches/commit/77513d23b7e453a2b3bfaa2689e66e4523c54d65)), closes [#1603](https://github.com/hxreborn/morphe-patches/issues/1603)
+* **Viber - Clone app:** install as a separate app ([0b57ce1](https://github.com/hxreborn/morphe-patches/commit/0b57ce185449e16258fdea4c871d878ac6a6e152))
+* **Viber - Hide foldered groups:** list groups only in their folder ([72e52ca](https://github.com/hxreborn/morphe-patches/commit/72e52ca4346d087351f573931900262dcf557896)), closes [#1626](https://github.com/hxreborn/morphe-patches/issues/1626)
+* **Viber - Mute reaction sound:** keep message and call sounds on ([a89452e](https://github.com/hxreborn/morphe-patches/commit/a89452e541dbb74f9b0a8fa5ac7b0ee83a3b4ade))
+* **Viber - Send any file type:** unlock APK and other blocked files ([a613cd0](https://github.com/hxreborn/morphe-patches/commit/a613cd053a9eb1453839fbb85735d8939d332799)), closes [#1601](https://github.com/hxreborn/morphe-patches/issues/1601)
+
+### Updated App Support
+
+* **Airbrush:** add support for `8.23.0` ([423a377](https://github.com/hxreborn/morphe-patches/commit/423a377c1cdaca5240a57aa9c4772113faef2f46)), closes [#1562](https://github.com/hxreborn/morphe-patches/issues/1562)
+* **Duolingo:** add support for `6.109.5` ([b80310a](https://github.com/hxreborn/morphe-patches/commit/b80310aa68b0b95ca85e4027e0d66eb541249694)), closes [#1631](https://github.com/hxreborn/morphe-patches/issues/1631)
+* **MovieBox TV:** add support for `1.2.4.1214.03` ([39d1865](https://github.com/hxreborn/morphe-patches/commit/39d1865268f69fa7a944c7e793aff285581340b3)), closes [#1414](https://github.com/hxreborn/morphe-patches/issues/1414)
+* **Proton Lumo:** add support for `2.2.1-nogms` ([65ec26b](https://github.com/hxreborn/morphe-patches/commit/65ec26b8d6137ad4293da649b6c516c21eafe844)), closes [#1578](https://github.com/hxreborn/morphe-patches/issues/1578)
+* **Proton VPN:** add support for `5.22.38.0` ([271a55e](https://github.com/hxreborn/morphe-patches/commit/271a55edca904fd0ed469d40653891abe3437a01)), closes [#1560](https://github.com/hxreborn/morphe-patches/issues/1560)
+* **TeraBox:** add support for `4.31.0` ([c3376a3](https://github.com/hxreborn/morphe-patches/commit/c3376a360d46d942aa8f1784fee4c9d866239c18)), closes [#1547](https://github.com/hxreborn/morphe-patches/issues/1547)
+
+## [1.110.0-dev.7](https://github.com/hxreborn/morphe-patches/compare/v1.110.0-dev.6...v1.110.0-dev.7) (2026-12-22)
+
+### Bug Fixes
+
+* **Keepa - Multiple accounts:** match AMOLED dark theme background ([701fd0a](https://github.com/hxreborn/morphe-patches/commit/701fd0a13df99116b81cf209e878b6b852dbc018))
+
+### New Features
+
+* **Keepa - Amazon wishlist sync:** track wishlist products in Keepa ([5c4910b](https://github.com/hxreborn/morphe-patches/commit/5c4910b9b91972676be12ce6556f835cbb1a73ae))
+* **Keepa:** add patches menu ([e8ef7e2](https://github.com/hxreborn/morphe-patches/commit/e8ef7e23efe26e100ae40acac5f91dca78c58ddc))
+
+## [1.110.0-dev.6](https://github.com/hxreborn/morphe-patches/compare/v1.110.0-dev.5...v1.110.0-dev.6) (2026-12-22)
+
+### Bug Fixes
+
+* **TradingView - Floating navigation bar:** show messages above bar ([e4e772f](https://github.com/hxreborn/morphe-patches/commit/e4e772f82cda50ed91f5943011724824029b32f0))
+
+### New Features
+
+* **DeepSeek - Patches menu:** add Simplified and Traditional Chinese ([951326b](https://github.com/hxreborn/morphe-patches/commit/951326b05a4dfc8dac6be16aa82317828ac75b89)), closes [#1642](https://github.com/hxreborn/morphe-patches/issues/1642)
+* **Extreme Car Driving Simulator - Remove ads:** pay ad rewards at once ([1301062](https://github.com/hxreborn/morphe-patches/commit/1301062996771e8eee900c5e166978d4f1332361))
+* **Extreme Car Driving Simulator - Unlimited currency:** spend for free ([16114da](https://github.com/hxreborn/morphe-patches/commit/16114da0297bd7b775c15f5d624519bf23274470))
+* **Extreme Car Driving Simulator - Unlock all cars:** claim for free ([74a6fae](https://github.com/hxreborn/morphe-patches/commit/74a6fae85a6f0ded86babe7ecfb39f3ab6fbd8f9))
+* **MovieBox - Unlock premium:** choose website download connections ([1068d79](https://github.com/hxreborn/morphe-patches/commit/1068d7964cdfcac3d4edc742a5ce971ad6c79e2d))
+* **Proton Mail - Hide upgrade promotions:** hide Gmail card and promo ([b7b3166](https://github.com/hxreborn/morphe-patches/commit/b7b31669cb85bfcf33ddd57766b4e4e6a7715b0d))
+* **Proton Mail - Keep list position:** show Select All in toolbar ([62a0470](https://github.com/hxreborn/morphe-patches/commit/62a047060a4eb066f4e421e2b1eb621c18380569)), closes [#1634](https://github.com/hxreborn/morphe-patches/issues/1634)
+* **Proton Mail - Patches menu:** open accounts on their own page ([a08f725](https://github.com/hxreborn/morphe-patches/commit/a08f72514f16ba5086b89cc92964ad8e502972d5))
+* **Proton VPN - AMOLED dark theme:** add support for Android TV ([b17b7f2](https://github.com/hxreborn/morphe-patches/commit/b17b7f2e84774e8c48240b937cc2ea18277edc46))
+* **Proton VPN - Enable guest mode:** add support for Android TV ([b670193](https://github.com/hxreborn/morphe-patches/commit/b670193542869aecb533cd596d49fda108c43e61)), closes [#1614](https://github.com/hxreborn/morphe-patches/issues/1614)
+* **Proton VPN - Hide upgrade promotions:** add support for Android TV ([da41add](https://github.com/hxreborn/morphe-patches/commit/da41add1008987cb104dd1f8abb7d2331f070269))
+* **Proton VPN - Unlock custom DNS:** add support for Android TV ([e1243c9](https://github.com/hxreborn/morphe-patches/commit/e1243c93ec21cec88a4669f3738c079934750d27))
+* **Proton VPN - Unlock LAN connections:** add support for Android TV ([dc7650c](https://github.com/hxreborn/morphe-patches/commit/dc7650cd30b275e5feaf0131e87b75ff5ac5a9e0))
+* **Proton VPN - Unlock NetShield:** add support for Android TV ([c61e53b](https://github.com/hxreborn/morphe-patches/commit/c61e53b95222ad089053d12bcadec154603417a2))
+* **Proton VPN - Unlock split tunneling:** add support for Android TV ([a4838c8](https://github.com/hxreborn/morphe-patches/commit/a4838c87011f9489347ab87160ac27d9dcf64249))
+* **Shared - Patches menu:** add link to improve translations ([4eed0da](https://github.com/hxreborn/morphe-patches/commit/4eed0daddf4b88b3a3f4b2cfeaf3d952611c7108))
+  * AliExpress, BeReal, BitTorrent, Chollometro, Dealabs, DeepSeek, DSeek, Duolingo, Hidden Settings, HotUKDeals, Liftoff, LocalSend, Mydealz, Network Analyzer, Outlook, Patreon, Pepper, Pepper NL, Pepper PL, Pepper SE, Photo Editor Pro, Preisjäger, PromoDescuentos, Proton Authenticator, Proton Mail, Proton Pass, Proton Pass (F-Droid), Proton VPN, Proton VPN (F-Droid), ReadEra, RedReader, RedReader Alpha, Showly, TeraBox, TradingView, ULTIMEA, Viber, VPN Super Unlimited Proxy and µTorrent
+* **TradingView - Material You colors:** add three styles from wallpaper ([0d4a549](https://github.com/hxreborn/morphe-patches/commit/0d4a549e9c2f88fa45d87514171e24ca53ce99fb)), closes [#1633](https://github.com/hxreborn/morphe-patches/issues/1633)
+
+## [1.110.0-dev.5](https://github.com/hxreborn/morphe-patches/compare/v1.110.0-dev.4...v1.110.0-dev.5) (2026-12-22)
+
+### Bug Fixes
+
+* **Airbrush:** report missing photo editor models when patching ([c1997e4](https://github.com/hxreborn/morphe-patches/commit/c1997e4e0f4d2fa6ccc485455a3231236d2e6be2)), closes [#1638](https://github.com/hxreborn/morphe-patches/issues/1638)
+* **AtloMaps:** remove `2.0.2` app target ([737261c](https://github.com/hxreborn/morphe-patches/commit/737261ced8b20e02f7b67de2d03da8195988e7cc))
+* **Audible:** remove `26.43.17` app target ([392e52f](https://github.com/hxreborn/morphe-patches/commit/392e52f923ff80de721505cb1ae06bff14471c3b))
+* **Audiomack:** remove `8.11.4` app target ([3e6bb29](https://github.com/hxreborn/morphe-patches/commit/3e6bb29fcc318844228e8bfcde0b3e25099e3343))
+* **blockit:** remove `2.2.9` app target ([9d385cc](https://github.com/hxreborn/morphe-patches/commit/9d385ccd3d363068a600c169f4b0485ab82be1c8))
+* **Castle:** remove `2.1.1` app target ([cde38a7](https://github.com/hxreborn/morphe-patches/commit/cde38a7bf1f35b1d21e1ebd4facb15d967b1b2c1))
+* **ClassDojo:** remove `9.16.0` app target ([744e44d](https://github.com/hxreborn/morphe-patches/commit/744e44d43e5baabd0c190f24d11377a3f9e979bf))
+* **Clip Studio Paint:** remove `5.1.4` app target ([1df3264](https://github.com/hxreborn/morphe-patches/commit/1df3264e3fa6b94c9873709709e8753ceb7e5b36))
+* **Cx File Explorer:** remove `2.7.8` and `2.7.9` app targets ([4c4731e](https://github.com/hxreborn/morphe-patches/commit/4c4731e4175c03d2f18c2a60fd497f3ad052dd22))
+* **Desh Telugu Keyboard:** remove `17.7.3` app target ([9c8cba0](https://github.com/hxreborn/morphe-patches/commit/9c8cba0e176223036fbeb6ed68badd5a8e1e53a3))
+* **Duolingo:** remove `6.106.7` app target ([67eb2ab](https://github.com/hxreborn/morphe-patches/commit/67eb2ab19106381711fc8cedf3fad0c6163d333b))
+* **DWG FastView:** remove `5.19.4` and `5.19.6` app targets ([7f6ca38](https://github.com/hxreborn/morphe-patches/commit/7f6ca38da87de6467549e9ff77f555c1dd7a81a6))
+* **Echo Equalizer:** remove `10.2` app target ([8624686](https://github.com/hxreborn/morphe-patches/commit/862468635e14b376d33909122632e9588bcd7ca7))
+* **ExifTool:** remove `5.1.1-gms` app target ([ffbf12f](https://github.com/hxreborn/morphe-patches/commit/ffbf12f2ed0ae9fe8b41824326f7a6fcc60740e1))
+* **Fddb:** remove `v7.9.0-Build-1-gms-release` app target ([4fb4ace](https://github.com/hxreborn/morphe-patches/commit/4fb4ace6e9d793f360eea6464e6beb23652b2a07))
+* **Filmish:** remove `1.2.1` app target ([324b672](https://github.com/hxreborn/morphe-patches/commit/324b67278e415c92ce3ab8b7df947a9752713a33))
+* **ForusApp:** remove `3.0.15` app target ([adf065f](https://github.com/hxreborn/morphe-patches/commit/adf065f02c7216ae68ce3fa93a4574da6493ac65))
+* **Freedom:** remove `7.18.2` app target ([2fd440a](https://github.com/hxreborn/morphe-patches/commit/2fd440aeac2ec85a2c0fea52d76dc854e1474da5))
+* **Habitify:** remove `54.0.0` app target ([1025532](https://github.com/hxreborn/morphe-patches/commit/1025532fb72077abb046cedcb4afee2e92f070d8))
+* **Hypic:** remove `10.3.0` app target ([894ab6f](https://github.com/hxreborn/morphe-patches/commit/894ab6f206d9dda6cc9e6fd5a246a5899189f492))
+* **imo:** remove `2026.11.1021` app target ([066a117](https://github.com/hxreborn/morphe-patches/commit/066a117a80bbc88c9c01ff1fb687cc8e6864a84d))
+* **Jujo:** remove `1.2.5` app target ([d5f43a2](https://github.com/hxreborn/morphe-patches/commit/d5f43a2c1278c467501f8a32b81cd244c3295586))
+* **Liftoff:** remove `2.18.4` app target ([7d0f10b](https://github.com/hxreborn/morphe-patches/commit/7d0f10ba45dbcfe1a769d021aab0eb22b12f53cc))
+* **MangaTime:** remove `1.26.4` app target ([ce8ab6e](https://github.com/hxreborn/morphe-patches/commit/ce8ab6e2be709e24a167b8dc73717cfc6226a6b1))
+* **Medal:** remove `7.6.1` app target ([c86a199](https://github.com/hxreborn/morphe-patches/commit/c86a199281027f74f58104da77c4423b021b2f65))
+* **Monet Launcher:** remove `1.1.2` app target ([76ac3eb](https://github.com/hxreborn/morphe-patches/commit/76ac3eb5e1ab493e1a935b2dba3b6708fdfb0ee5))
+* **MovieBox - Unlock premium:** download full episodes of preview titles ([0160d17](https://github.com/hxreborn/morphe-patches/commit/0160d17973e35b6865dec5d103503a8915a429d8))
+* **MovieBox - Unlock premium:** offer 1080p on networks with site blocks ([3a7ce46](https://github.com/hxreborn/morphe-patches/commit/3a7ce4696e0a221f1208cea51196b0b7e83117ac))
+* **MovieBox - Unlock premium:** show titles of chosen Laboratory country ([b04b463](https://github.com/hxreborn/morphe-patches/commit/b04b4637648585d476bcf8580e419344b897dba2))
+* **Nara Baby:** remove `2.8.3` app target ([d21ee32](https://github.com/hxreborn/morphe-patches/commit/d21ee329835dc72f0029d4cb4cb6201b6f515ce1))
+* **Notein:** remove `v2.1.56.0` app target ([392826c](https://github.com/hxreborn/morphe-patches/commit/392826c46d066ffa7ed20ff9649609c48d50e818))
+* **Perplexity:** remove `2.106.0` app target ([09294ec](https://github.com/hxreborn/morphe-patches/commit/09294ece99c05452792e9e88f01310a4eddc162b))
+* **Photo Editor Pro:** remove `1.791.265` and `1.802.266` app targets ([97fe44a](https://github.com/hxreborn/morphe-patches/commit/97fe44a3efaaf53efb42064b05f0bdb24a999eba))
+* **Proton Mail:** remove `7.12.11` app target ([7ca1a2d](https://github.com/hxreborn/morphe-patches/commit/7ca1a2dac51114ff227e122786221791dca3d0e1))
+* **Proton Pass:** remove `1.41.5` app target ([bca9d52](https://github.com/hxreborn/morphe-patches/commit/bca9d526bff1b5d41fe4ddb1ee9751d0587456e9))
+* **Proton VPN:** remove `5.21.57.0` app target ([3adbdbf](https://github.com/hxreborn/morphe-patches/commit/3adbdbf0cef123a27dc05d8caefe7d6cfea59a1c))
+* **Public:** remove `3.4.2` app target ([a544c6b](https://github.com/hxreborn/morphe-patches/commit/a544c6bdcdfcbb110de4c02379646feac385926c))
+* **QR & Barcode Scanner:** remove `2.2.221` and `2.2.224` app targets ([cd38c09](https://github.com/hxreborn/morphe-patches/commit/cd38c09419860b025c79baaaf1c4d28dcb7b31b8))
+* **Radio Javan:** remove `11.20.1` and `11.23.0` app targets ([be64ed0](https://github.com/hxreborn/morphe-patches/commit/be64ed0dbf72a77efb2dcd649cbe3c02e7771bc1))
+* **TeraBox:** remove `4.30.0` app target ([550672d](https://github.com/hxreborn/morphe-patches/commit/550672db5cef4889d9849617f5fbce825a71cbb0))
+* **vpnify:** remove `2.3.0` app target ([a3bd50f](https://github.com/hxreborn/morphe-patches/commit/a3bd50fd2f4aac8d4a3664b095878519d24a7aad))
+
+### New Features
+
+* **AliExpress - Choose checkout currency:** add EUR and GBP to picker ([e8dcbc0](https://github.com/hxreborn/morphe-patches/commit/e8dcbc043e111ffb5bfd7ef146208de8b6dcadae))
+* **Dokuen Japanese Reader - Unlock Pro:** add support for Dokuen ([baaa285](https://github.com/hxreborn/morphe-patches/commit/baaa285270e76db816144ceb3757ba659f7217ae))
+* **FPS Monitor - Unlock Ultra:** enable tile and home screen widget ([c950013](https://github.com/hxreborn/morphe-patches/commit/c95001337edcd33bee489734804114549ab2e6ae))
+* **Ink Craft - Remove ads and reel watermark:** export unmarked reels ([2476511](https://github.com/hxreborn/morphe-patches/commit/24765119f8d417406d3d80489f2b0e73f037a551))
+* **Motu - Unlock Gold:** enable unlimited alerts and quick replies ([a5b08a9](https://github.com/hxreborn/morphe-patches/commit/a5b08a90da577b56ac2668be4daf828c28c5ea8c))
+* **Siro - Unlock Pro:** unlock widget styles and app themes ([cb38869](https://github.com/hxreborn/morphe-patches/commit/cb388694c6830eedc28455fd65049950ded91c0a))
+* **TeraBox - Multi-line file names:** wrap names in Files and search ([fd93561](https://github.com/hxreborn/morphe-patches/commit/fd935614e400112add49742ef0fdb7b124b00f45)), closes [#1624](https://github.com/hxreborn/morphe-patches/issues/1624)
+* **Viber - Mute reaction sound:** keep message and call sounds on ([a89452e](https://github.com/hxreborn/morphe-patches/commit/a89452e541dbb74f9b0a8fa5ac7b0ee83a3b4ade))
+
+### Updated App Support
+
+* **Airbrush:** add support for `8.23.0` ([423a377](https://github.com/hxreborn/morphe-patches/commit/423a377c1cdaca5240a57aa9c4772113faef2f46)), closes [#1562](https://github.com/hxreborn/morphe-patches/issues/1562)
+* **Duolingo:** add support for `6.109.5` ([b80310a](https://github.com/hxreborn/morphe-patches/commit/b80310aa68b0b95ca85e4027e0d66eb541249694)), closes [#1631](https://github.com/hxreborn/morphe-patches/issues/1631)
+* **MovieBox TV:** add support for `1.2.4.1214.03` ([39d1865](https://github.com/hxreborn/morphe-patches/commit/39d1865268f69fa7a944c7e793aff285581340b3)), closes [#1414](https://github.com/hxreborn/morphe-patches/issues/1414)
+* **Proton Lumo:** add support for `2.2.1-nogms` ([65ec26b](https://github.com/hxreborn/morphe-patches/commit/65ec26b8d6137ad4293da649b6c516c21eafe844)), closes [#1578](https://github.com/hxreborn/morphe-patches/issues/1578)
+* **Proton VPN:** add support for `5.22.38.0` ([271a55e](https://github.com/hxreborn/morphe-patches/commit/271a55edca904fd0ed469d40653891abe3437a01)), closes [#1560](https://github.com/hxreborn/morphe-patches/issues/1560)
+* **TeraBox:** add support for `4.31.0` ([c3376a3](https://github.com/hxreborn/morphe-patches/commit/c3376a360d46d942aa8f1784fee4c9d866239c18)), closes [#1547](https://github.com/hxreborn/morphe-patches/issues/1547)
+
+## [1.110.0-dev.4](https://github.com/hxreborn/morphe-patches/compare/v1.110.0-dev.3...v1.110.0-dev.4) (2026-12-22)
+
+### Bug Fixes
+
+* **BeReal - Remove update prompts:** hide Update BeReal notification ([6c6660f](https://github.com/hxreborn/morphe-patches/commit/6c6660f6743cd10bd9f603b975e4608a71e43c82))
+* **Viber:** add names and descriptions of new patches ([088a48b](https://github.com/hxreborn/morphe-patches/commit/088a48b13dd60c1c2dbf6ab2233a3b6dab90bb26))
+* **Viber:** style patches menu dialogs like Viber's own ([d785210](https://github.com/hxreborn/morphe-patches/commit/d78521047494d473a5dfa98daee3f6b0d6c5be33))
+
+### New Features
+
+* **MovieBox - Hide Midnight tab:** add runtime toggle ([64ac650](https://github.com/hxreborn/morphe-patches/commit/64ac6509cfeb354c03c61f7491adcff20da013a3))
+* **MovieBox - Save downloads to phone:** add runtime toggle ([2b3b894](https://github.com/hxreborn/morphe-patches/commit/2b3b894e64eb6f584a671d3c7ceb6e25d6917b66))
+* **MovieBox - Spoof idle data sharing:** skip the proxy service ([5f10ff8](https://github.com/hxreborn/morphe-patches/commit/5f10ff836d9a5fb975d2307fbe17512ad9f1113a))
+* **Perplexity - Hide assistant promotions:** keep Home to the ask box ([6a151ec](https://github.com/hxreborn/morphe-patches/commit/6a151ec79d978891da268b15bc6beb0992293c4b))
+* **Spike Stats - Remove full-screen ads:** open matches straight away ([f1a5b53](https://github.com/hxreborn/morphe-patches/commit/f1a5b535158cc1fd2550885a3e539ce300d08afb))
+* **Viber - Chat backup to file:** save to a folder on a schedule ([77513d2](https://github.com/hxreborn/morphe-patches/commit/77513d23b7e453a2b3bfaa2689e66e4523c54d65)), closes [#1603](https://github.com/hxreborn/morphe-patches/issues/1603)
+* **Viber - Clone app:** install as a separate app ([0b57ce1](https://github.com/hxreborn/morphe-patches/commit/0b57ce185449e16258fdea4c871d878ac6a6e152))
+* **Viber - Hide foldered groups:** list groups only in their folder ([72e52ca](https://github.com/hxreborn/morphe-patches/commit/72e52ca4346d087351f573931900262dcf557896)), closes [#1626](https://github.com/hxreborn/morphe-patches/issues/1626)
+* **Viber - Send any file type:** unlock APK and other blocked files ([a613cd0](https://github.com/hxreborn/morphe-patches/commit/a613cd053a9eb1453839fbb85735d8939d332799)), closes [#1601](https://github.com/hxreborn/morphe-patches/issues/1601)
+
+## [1.110.0-dev.3](https://github.com/hxreborn/morphe-patches/compare/v1.110.0-dev.2...v1.110.0-dev.3) (2026-12-21)
+
+### Bug Fixes
+
+* **Proton Pass - Remove free accounts limit:** ask for extra password ([1580b5f](https://github.com/hxreborn/morphe-patches/commit/1580b5f34cf1dfe9a55a1491d1698a587b82a6ad))
+
+## [1.110.0-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.110.0-dev.1...v1.110.0-dev.2) (2026-12-21)
+
+### Bug Fixes
+
+* **MovieBox - Unlock premium:** adapt to 21/12/2026 changes for 1080p ([f62c8bb](https://github.com/hxreborn/morphe-patches/commit/f62c8bbf5b0d22e42f0365388176cc68882eb9f8))
+
+### New Features
+
+* **MovieBox - Copy debug info:** explain missing download qualities ([7eaca5e](https://github.com/hxreborn/morphe-patches/commit/7eaca5e55950a99dccf5a79d92866a58d0ea2231))
+
+## [1.110.0-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.109.0...v1.110.0-dev.1) (2026-12-21)
+
+### Bug Fixes
+
+* **Pepper:** receive push notifications ([c4a30e8](https://github.com/hxreborn/morphe-patches/commit/c4a30e8dbf6a021825d1c2f6aa9aeda1ded9b116))
+  * Chollometro, Dealabs, HotUKDeals, Mydealz, Pepper NL, Pepper PL, Pepper SE, Preisjäger and PromoDescuentos
+* receive push notifications in apps with Firebase ([975cac0](https://github.com/hxreborn/morphe-patches/commit/975cac05c3a7fe7037542210eb6c2c1e5daa7537))
+
+### New Features
+
+* **Duolingo - Disable tracking:** stop Adjust and Sentry reports ([93a7731](https://github.com/hxreborn/morphe-patches/commit/93a7731adb1820b1990f0e275871df5e5de55e34)), closes [#1616](https://github.com/hxreborn/morphe-patches/issues/1616)
+* update to Patcher 2.9.1 ([15d4e39](https://github.com/hxreborn/morphe-patches/commit/15d4e395499b4d1d298204ea69be6cbe4fb75e23))
+
+## [1.109.0](https://github.com/hxreborn/morphe-patches/compare/v1.108.0...v1.109.0) (2026-12-21)
+
+### Bug Fixes
+
+* **Air Explorer - Remove Pro promotion:** open without Play licensing ([f48c2dc](https://github.com/hxreborn/morphe-patches/commit/f48c2dc0ce08a7cd63ae8f4070275a1819bfb11e))
+* **AliExpress - Fix dark mode:** brighten Profile name and back arrow ([84a6839](https://github.com/hxreborn/morphe-patches/commit/84a68398a62c9899f7dc7800d723d53f951c801f))
+* **AliExpress - Fix dark mode:** dim Account header on Play 8.180.1 ([93039b9](https://github.com/hxreborn/morphe-patches/commit/93039b9168099dd2c447dce2f9cdea7089e75b9e))
+* **AliExpress - Fix dark mode:** make Account name and icons readable ([5609453](https://github.com/hxreborn/morphe-patches/commit/56094538084465c6c0587d470177658cfc06a4e4)), closes [#1520](https://github.com/hxreborn/morphe-patches/issues/1520)
+* **Athan - Remove ads:** open Home reliably at cold start ([1b0a364](https://github.com/hxreborn/morphe-patches/commit/1b0a364f43a748b3111eb29d30b5ea5cf8150ab7))
+* **Audiomack - Disable tracking:** open Home when signed in ([dfb97c7](https://github.com/hxreborn/morphe-patches/commit/dfb97c7a18ce9ff05fc4c37a79f26515a9fa1c8c))
+* **Keepa - AMOLED dark theme:** make 6.9.0 pages pure black ([49544ab](https://github.com/hxreborn/morphe-patches/commit/49544abda35b4710bb0692d3442a3fb819d76dc0))
+* **MovieBox - Unlock premium:** download website files faster ([9527519](https://github.com/hxreborn/morphe-patches/commit/9527519d4df0210a28adfb562a9f3cf045f746f9))
+* **Pepper - Local keyword alerts:** open deal page from notifications ([8c5cb4d](https://github.com/hxreborn/morphe-patches/commit/8c5cb4d94cba9ea0235feeea7029c417e994232e))
+  * Chollometro, Dealabs, HotUKDeals, Mydealz, Pepper NL, Pepper PL, Pepper SE, Preisjäger and PromoDescuentos
+* **QR & Barcode Scanner - Hide ads:** hide Remove ads drawer row ([8dfad71](https://github.com/hxreborn/morphe-patches/commit/8dfad7183d4438e4fec59f87be225e2b85482290))
+* **TeraBox - Unlock Premium Plus:** download videos in original quality ([5ba97bc](https://github.com/hxreborn/morphe-patches/commit/5ba97bc3dc6b2c9dc2cf365feffbda22b6c38ea0)), closes [#1546](https://github.com/hxreborn/morphe-patches/issues/1546)
+
+### New Features
+
+* **1Weather - Hide sponsored stories and promos:** shorten Today screen ([4612cb9](https://github.com/hxreborn/morphe-patches/commit/4612cb98f815999110f975777c652252ee8c4e05))
+* **Air Explorer - Remove Pro promotion:** hide it on three more pages ([0fc17d3](https://github.com/hxreborn/morphe-patches/commit/0fc17d3ab35bd31747e9723bbcf083e8fc30b614))
+* **Airbrush - Disable tracking:** stop attribution collection ([1fc3ff3](https://github.com/hxreborn/morphe-patches/commit/1fc3ff3f6dbc2373bd619cb511b0082e9249788e))
+* **Aloa - Disable tracking:** stop Adjust and PostHog and Firebase data ([1b09b73](https://github.com/hxreborn/morphe-patches/commit/1b09b732ba2aec0c8e5138cd635b28554e3309a1))
+* **AnyTracker - Disable tracking:** stop Firebase usage and crash data ([33d835d](https://github.com/hxreborn/morphe-patches/commit/33d835d8c20c8bdb5681a47430124e02b5c549e0))
+* **Athan - Hide home promo cards:** drop sponsored and setup cards ([cdc1238](https://github.com/hxreborn/morphe-patches/commit/cdc1238c3235e528204a1304bdcec090f4cf44ee))
+* **AtloMaps - Remove rating prompt:** hide in-app rating dialog ([279e2b0](https://github.com/hxreborn/morphe-patches/commit/279e2b061c901a4a9365dd1b5175c10d7bfb6261))
+* **Audiomack - Disable tracking:** stop crash reports and attribution ([64ed358](https://github.com/hxreborn/morphe-patches/commit/64ed35811aa8c208b7add1bef6756aa73ecbcddf))
+* **BetterSleep - Skip rating screens:** go back to app after sessions ([adc2e65](https://github.com/hxreborn/morphe-patches/commit/adc2e65cf7021f28333b4d5aa2a2c46dfd9521d8))
+* **BitTorrent - Disable tracking:** stop usage analytics ([52d02cf](https://github.com/hxreborn/morphe-patches/commit/52d02cf5046f999dd95d3a30acaad24f9512c180))
+* **Brain Out - Disable tracking:** stop analytics and attribution ([aca27f7](https://github.com/hxreborn/morphe-patches/commit/aca27f76ce61b5b24e3ac27ec59bad50284e0bc9))
+* **Citra - Remove startup prompts:** open past lockout and popups ([95056eb](https://github.com/hxreborn/morphe-patches/commit/95056ebba013e45134e1ec56e497e84a196e1693))
+* **DataLake 3.0 - Allow mock locations:** run with developer mode on ([1858c97](https://github.com/hxreborn/morphe-patches/commit/1858c974e7273b7119b119e70f3e9a1709015cad))
+* **Duolingo - Skip lesson widget promos:** keep streak and XP screens ([7991ae7](https://github.com/hxreborn/morphe-patches/commit/7991ae7f4d9aa41643235203d7dae9a22ce24f69))
+* **Earbuds for Galaxy Buds - Disable tracking:** stop Mixpanel events ([681e7d5](https://github.com/hxreborn/morphe-patches/commit/681e7d58afd15563e60587ea523c6009a72dc0fc))
+* **Flipboard - AMOLED dark theme:** make dark mode pages pure black ([0277369](https://github.com/hxreborn/morphe-patches/commit/0277369a3bfb359883290594420a10b91cd8f4f3))
+* **Flipboard - Disable tracking:** stop analytics and attribution ([eaa05dd](https://github.com/hxreborn/morphe-patches/commit/eaa05dd2988768ac5453c36f5f1f1da53013a08a))
+* **Ground News - AMOLED dark theme:** make dark mode pages pure black ([d2a8d01](https://github.com/hxreborn/morphe-patches/commit/d2a8d01e19a88fc9d9811dcede811942aa60a72d))
+* **iLovePDF - Remove rating prompts:** open app without rate dialog ([268511f](https://github.com/hxreborn/morphe-patches/commit/268511fc7f1796f541b6633353d054fd4deacae1))
+* **Keepa - AMOLED dark theme:** make dark mode pages pure black ([efe0758](https://github.com/hxreborn/morphe-patches/commit/efe0758d9d9fd51e3b4c1b262c5f1bb39568bed3))
+* **Launchbox - Disable tracking:** stop Sentry and App Center ([59b886e](https://github.com/hxreborn/morphe-patches/commit/59b886e7480e1525a4692408e3391eb79795f676))
+* **LocalSend - Notify on received files:** add Share button ([7131792](https://github.com/hxreborn/morphe-patches/commit/7131792e7b09b38f6f0a69b9332482eae0043df0))
+* **LocalSend - Receive with screen off:** add shortcut and IP address ([80c5602](https://github.com/hxreborn/morphe-patches/commit/80c5602bf3e36a6940338b32e75d958e89a0470a))
+* **Medal - Remove watermark:** save clips without logo or closing card ([1f20add](https://github.com/hxreborn/morphe-patches/commit/1f20add9456ccc652bde0255e5fe7bb65ccc9d4d))
+* **MovieBox - Copy debug info:** share stream and network details ([552a900](https://github.com/hxreborn/morphe-patches/commit/552a9002814034a100a4962bb69add823d321d97))
+* **My APK - Remove rate prompt:** start without rating request ([b8b3e34](https://github.com/hxreborn/morphe-patches/commit/b8b3e345c5ae5bfe252432400d4be1cf2ad395e0))
+* **NEETprep - Disable tracking:** stop session recording and analytics ([74b4d12](https://github.com/hxreborn/morphe-patches/commit/74b4d12c73415b5359e174eb9bb7bb7199c922b0))
+* **Nextdoor - Disable tracking:** stop Sentry and Datadog data ([920cf4e](https://github.com/hxreborn/morphe-patches/commit/920cf4e6bcc7742a3b1006bc09a02f0515208514))
+* **Nextdoor - Remove utm tracking from shared links:** clean links ([b7c9991](https://github.com/hxreborn/morphe-patches/commit/b7c9991bbc68909f776760948bad5b632b4949bd)), closes [#1594](https://github.com/hxreborn/morphe-patches/issues/1594)
+* **Notein - Raise pen and color limits:** allow 100 pens and 50 colors ([6428497](https://github.com/hxreborn/morphe-patches/commit/6428497ca6b1b04fe29f1e8d2ee926c6dff56735))
+* **Pepper - Hide deal page prompts:** remove alert and vote cards ([7bb8525](https://github.com/hxreborn/morphe-patches/commit/7bb8525d80fc20c88dc5f393034606fae90d8428))
+* **Pepper - Hide deal suggestions:** remove recommended deals carousel ([2fe0933](https://github.com/hxreborn/morphe-patches/commit/2fe093310af0e9f174953c1e44edaa0bb02b2d31))
+* **Pepper - Mark alerts read on open:** clear unread Alerts badge ([6adf418](https://github.com/hxreborn/morphe-patches/commit/6adf418f35e23a6b50fbcd3c70f6332acf8ded81)), closes [#1591](https://github.com/hxreborn/morphe-patches/issues/1591)
+  * Chollometro, Dealabs, HotUKDeals, Mydealz, Pepper NL, Pepper PL, Pepper SE, Preisjäger and PromoDescuentos
+* **Proton Mail - GmsCore support:** receive notifications via MicroG RE ([8c04fef](https://github.com/hxreborn/morphe-patches/commit/8c04fef6bc722a2442b92817a2bb028977acef69)), closes [#1600](https://github.com/hxreborn/morphe-patches/issues/1600)
+* **QR & Barcode Scanner - Disable tracking:** stop usage analytics ([ae8dbbe](https://github.com/hxreborn/morphe-patches/commit/ae8dbbe4a1f7dafce456828a951b8c9f71b11a60))
+* **QR & Barcode Scanner - Remove rating prompt:** hide star dialog ([136a65e](https://github.com/hxreborn/morphe-patches/commit/136a65e9a1f0b62fc06d7998ec82967d40dbd244))
+* **Quitzilla - Disable tracking:** stop Firebase usage and crash data ([cc239c3](https://github.com/hxreborn/morphe-patches/commit/cc239c374f03d1ae86f857484f8cc14f8f54241a))
+* **RedReader - Filter posts:** add author and link domain rules ([78a789c](https://github.com/hxreborn/morphe-patches/commit/78a789ce22163bdffc5e9167b91d065317f11b1c))
+  * RedReader Alpha
+* **RPG Companion App - Remove ads:** hide ads and consent form ([9b2fea2](https://github.com/hxreborn/morphe-patches/commit/9b2fea2aab5ebfad745c939e388b3f7f145ca146))
+* **Shotsy - Disable tracking:** stop AppsFlyer and Firebase data ([0a1b881](https://github.com/hxreborn/morphe-patches/commit/0a1b881eae81fdd6a9a1b8ce6d89fe3354896529))
+* **Simkl Lists - Open IMDb and TMDB links:** search titles from links ([67af0a4](https://github.com/hxreborn/morphe-patches/commit/67af0a41e7baf3380ba555b4c05daa34d3e749d0))
+* **Trainline - Disable ad SDKs:** start without ad networks ([22869da](https://github.com/hxreborn/morphe-patches/commit/22869dac000ac310769adf0ccb709f65f537a140))
+* **Trainline - Disable tracking:** run without Branch and Crashlytics ([924f922](https://github.com/hxreborn/morphe-patches/commit/924f92249eacd4be0c82ad1e9250024a477df00c))
+* **U Dictionary - Disable tracking:** stop AppsFlyer and Firebase data ([695ba9c](https://github.com/hxreborn/morphe-patches/commit/695ba9c5ff952c14aab46f22d0128a4466949f63))
+* **Ultimate Guitar - Disable ad SDKs:** start without ad networks ([c127a53](https://github.com/hxreborn/morphe-patches/commit/c127a536a0bc7fe0c95b1b36deeb8d9939e66995))
+* **Viber - Compact ChatGPT replies:** fold replies into one line ([4553e72](https://github.com/hxreborn/morphe-patches/commit/4553e72ec802f27cb4f7acf64e6e7a3030d8776d)), closes [#1574](https://github.com/hxreborn/morphe-patches/issues/1574)
+* **Viber - Snooze chats forever:** keep chats snoozed past 30 days ([23fff2c](https://github.com/hxreborn/morphe-patches/commit/23fff2cce5422d4f28b576ada096621d467d0703)), closes [#1593](https://github.com/hxreborn/morphe-patches/issues/1593)
+* **Video MP3 Converter - Disable tracking:** stop usage analytics ([89e92d0](https://github.com/hxreborn/morphe-patches/commit/89e92d0bd53c7328021507df3467b1761737d021))
+* **VoCat - My Own Vocabulary - Disable tracking:** stop Firebase data ([486c190](https://github.com/hxreborn/morphe-patches/commit/486c1901b00632b94b2bc0c8e9d4d99f49384cee))
+* **Wattpad - AMOLED dark theme:** make dark mode pages pure black ([aac063e](https://github.com/hxreborn/morphe-patches/commit/aac063ee2f9873f2fc43daea78225106a8b689a8))
+* **Wattpad - Disable tracking:** stop crash reports and attribution ([5cd677c](https://github.com/hxreborn/morphe-patches/commit/5cd677c55e8e843c47da5ad551aceaad50ecc6f8))
+* **Write It! - Disable tracking:** turn off Firebase and Sentry reports ([2700aae](https://github.com/hxreborn/morphe-patches/commit/2700aae0fb115f36b3d2eb54c5b8fd763ee7cdb9))
+* **X-plore File Manager - Disable tracking:** stop Firebase data ([24840b7](https://github.com/hxreborn/morphe-patches/commit/24840b7baca629d22f1b88133c10791a62e72445))
+* **µTorrent - Disable tracking:** stop usage analytics ([fcc3d43](https://github.com/hxreborn/morphe-patches/commit/fcc3d43eb6cc042c4b62b67bb831559a3f2bc06c))
+
+## [1.109.0-dev.10](https://github.com/hxreborn/morphe-patches/compare/v1.109.0-dev.9...v1.109.0-dev.10) (2026-12-20)
+
+### Bug Fixes
+
+* **Keepa - AMOLED dark theme:** make 6.9.0 pages pure black ([49544ab](https://github.com/hxreborn/morphe-patches/commit/49544abda35b4710bb0692d3442a3fb819d76dc0))
+
+### New Features
+
+* **MovieBox - Copy debug info:** share stream and network details ([552a900](https://github.com/hxreborn/morphe-patches/commit/552a9002814034a100a4962bb69add823d321d97))
+
+## [1.109.0-dev.9](https://github.com/hxreborn/morphe-patches/compare/v1.109.0-dev.8...v1.109.0-dev.9) (2026-12-20)
+
+### Bug Fixes
+
+* **MovieBox - Unlock premium:** download website files faster ([9527519](https://github.com/hxreborn/morphe-patches/commit/9527519d4df0210a28adfb562a9f3cf045f746f9))
+
+### New Features
+
+* **Citra - Remove startup prompts:** open past lockout and popups ([95056eb](https://github.com/hxreborn/morphe-patches/commit/95056ebba013e45134e1ec56e497e84a196e1693))
+* **VoCat - My Own Vocabulary - Disable tracking:** stop Firebase data ([486c190](https://github.com/hxreborn/morphe-patches/commit/486c1901b00632b94b2bc0c8e9d4d99f49384cee))
+* **X-plore File Manager - Disable tracking:** stop Firebase data ([24840b7](https://github.com/hxreborn/morphe-patches/commit/24840b7baca629d22f1b88133c10791a62e72445))
+
+## [1.109.0-dev.8](https://github.com/hxreborn/morphe-patches/compare/v1.109.0-dev.7...v1.109.0-dev.8) (2026-12-20)
+
+### Bug Fixes
+
+* **AliExpress - Fix dark mode:** brighten Profile name and back arrow ([84a6839](https://github.com/hxreborn/morphe-patches/commit/84a68398a62c9899f7dc7800d723d53f951c801f)), refs [#1520](https://github.com/hxreborn/morphe-patches/issues/1520)
+* **AliExpress - Fix dark mode:** dim Account header on Play 8.180.1 ([93039b9](https://github.com/hxreborn/morphe-patches/commit/93039b9168099dd2c447dce2f9cdea7089e75b9e)), refs [#1520](https://github.com/hxreborn/morphe-patches/issues/1520)
+
+## [1.109.0-dev.7](https://github.com/hxreborn/morphe-patches/compare/v1.109.0-dev.6...v1.109.0-dev.7) (2026-12-20)
+
+### New Features
+
+* **Trainline - Disable tracking:** run without Branch and Crashlytics ([924f922](https://github.com/hxreborn/morphe-patches/commit/924f92249eacd4be0c82ad1e9250024a477df00c))
+
+## [1.109.0-dev.6](https://github.com/hxreborn/morphe-patches/compare/v1.109.0-dev.5...v1.109.0-dev.6) (2026-12-20)
+
+### New Features
+
+* **RPG Companion App - Remove ads:** hide ads and consent form ([9b2fea2](https://github.com/hxreborn/morphe-patches/commit/9b2fea2aab5ebfad745c939e388b3f7f145ca146))
+
+## [1.109.0-dev.5](https://github.com/hxreborn/morphe-patches/compare/v1.109.0-dev.4...v1.109.0-dev.5) (2026-12-20)
+
+### New Features
+
+* **DataLake 3.0 - Allow mock locations:** run with developer mode on ([1858c97](https://github.com/hxreborn/morphe-patches/commit/1858c974e7273b7119b119e70f3e9a1709015cad))
+* **Proton Mail - GmsCore support:** receive notifications via MicroG RE ([8c04fef](https://github.com/hxreborn/morphe-patches/commit/8c04fef6bc722a2442b92817a2bb028977acef69)), closes [#1600](https://github.com/hxreborn/morphe-patches/issues/1600)
+* **Simkl Lists - Open IMDb and TMDB links:** search titles from links ([67af0a4](https://github.com/hxreborn/morphe-patches/commit/67af0a41e7baf3380ba555b4c05daa34d3e749d0)), refs [#1610](https://github.com/hxreborn/morphe-patches/issues/1610)
+
+## [1.109.0-dev.4](https://github.com/hxreborn/morphe-patches/compare/v1.109.0-dev.3...v1.109.0-dev.4) (2026-12-20)
+
+### Bug Fixes
+
+* **Air Explorer - Remove Pro promotion:** open without Play licensing ([f48c2dc](https://github.com/hxreborn/morphe-patches/commit/f48c2dc0ce08a7cd63ae8f4070275a1819bfb11e))
+* **Athan - Remove ads:** open Home reliably at cold start ([1b0a364](https://github.com/hxreborn/morphe-patches/commit/1b0a364f43a748b3111eb29d30b5ea5cf8150ab7))
+
+### New Features
+
+* **1Weather - Hide sponsored stories and promos:** shorten Today screen ([4612cb9](https://github.com/hxreborn/morphe-patches/commit/4612cb98f815999110f975777c652252ee8c4e05))
+* **Air Explorer - Remove Pro promotion:** hide it on three more pages ([0fc17d3](https://github.com/hxreborn/morphe-patches/commit/0fc17d3ab35bd31747e9723bbcf083e8fc30b614))
+* **BetterSleep - Skip rating screens:** go back to app after sessions ([adc2e65](https://github.com/hxreborn/morphe-patches/commit/adc2e65cf7021f28333b4d5aa2a2c46dfd9521d8))
+* **Flipboard - AMOLED dark theme:** make dark mode pages pure black ([0277369](https://github.com/hxreborn/morphe-patches/commit/0277369a3bfb359883290594420a10b91cd8f4f3))
+* **Ground News - AMOLED dark theme:** make dark mode pages pure black ([d2a8d01](https://github.com/hxreborn/morphe-patches/commit/d2a8d01e19a88fc9d9811dcede811942aa60a72d))
+* **Keepa - AMOLED dark theme:** make dark mode pages pure black ([efe0758](https://github.com/hxreborn/morphe-patches/commit/efe0758d9d9fd51e3b4c1b262c5f1bb39568bed3))
+* **Medal - Remove watermark:** save clips without logo or closing card ([1f20add](https://github.com/hxreborn/morphe-patches/commit/1f20add9456ccc652bde0255e5fe7bb65ccc9d4d))
+* **Nextdoor - Remove utm tracking from shared links:** clean links ([b7c9991](https://github.com/hxreborn/morphe-patches/commit/b7c9991bbc68909f776760948bad5b632b4949bd)), closes [#1594](https://github.com/hxreborn/morphe-patches/issues/1594)
+* **Trainline - Disable ad SDKs:** start without ad networks ([22869da](https://github.com/hxreborn/morphe-patches/commit/22869dac000ac310769adf0ccb709f65f537a140))
+* **Viber - Compact ChatGPT replies:** fold replies into one line ([4553e72](https://github.com/hxreborn/morphe-patches/commit/4553e72ec802f27cb4f7acf64e6e7a3030d8776d)), closes [#1574](https://github.com/hxreborn/morphe-patches/issues/1574)
+* **Wattpad - AMOLED dark theme:** make dark mode pages pure black ([aac063e](https://github.com/hxreborn/morphe-patches/commit/aac063ee2f9873f2fc43daea78225106a8b689a8))
+
+## [1.109.0-dev.3](https://github.com/hxreborn/morphe-patches/compare/v1.109.0-dev.2...v1.109.0-dev.3) (2026-12-20)
+
+### Bug Fixes
+
+* **Audiomack - Disable tracking:** open Home when signed in ([dfb97c7](https://github.com/hxreborn/morphe-patches/commit/dfb97c7a18ce9ff05fc4c37a79f26515a9fa1c8c))
+
+## [1.109.0-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.109.0-dev.1...v1.109.0-dev.2) (2026-12-20)
+
+### Bug Fixes
+
+* **Pepper - Local keyword alerts:** open deal page from notifications ([8c5cb4d](https://github.com/hxreborn/morphe-patches/commit/8c5cb4d94cba9ea0235feeea7029c417e994232e))
+  * Chollometro, Dealabs, HotUKDeals, Mydealz, Pepper NL, Pepper PL, Pepper SE, Preisjäger and PromoDescuentos
+* **TeraBox - Unlock Premium Plus:** download videos in original quality ([5ba97bc](https://github.com/hxreborn/morphe-patches/commit/5ba97bc3dc6b2c9dc2cf365feffbda22b6c38ea0)), closes [#1546](https://github.com/hxreborn/morphe-patches/issues/1546)
+
+### New Features
+
+* **Aloa - Disable tracking:** stop Adjust and PostHog and Firebase data ([1b09b73](https://github.com/hxreborn/morphe-patches/commit/1b09b732ba2aec0c8e5138cd635b28554e3309a1))
+* **Audiomack - Disable tracking:** stop crash reports and attribution ([64ed358](https://github.com/hxreborn/morphe-patches/commit/64ed35811aa8c208b7add1bef6756aa73ecbcddf))
+* **Duolingo - Skip lesson widget promos:** keep streak and XP screens ([7991ae7](https://github.com/hxreborn/morphe-patches/commit/7991ae7f4d9aa41643235203d7dae9a22ce24f69))
+* **Flipboard - Disable tracking:** stop analytics and attribution ([eaa05dd](https://github.com/hxreborn/morphe-patches/commit/eaa05dd2988768ac5453c36f5f1f1da53013a08a))
+* **iLovePDF - Remove rating prompts:** open app without rate dialog ([268511f](https://github.com/hxreborn/morphe-patches/commit/268511fc7f1796f541b6633353d054fd4deacae1))
+* **Launchbox - Disable tracking:** stop Sentry and App Center ([59b886e](https://github.com/hxreborn/morphe-patches/commit/59b886e7480e1525a4692408e3391eb79795f676))
+* **NEETprep - Disable tracking:** stop session recording and analytics ([74b4d12](https://github.com/hxreborn/morphe-patches/commit/74b4d12c73415b5359e174eb9bb7bb7199c922b0))
+* **Nextdoor - Disable tracking:** stop Sentry and Datadog data ([920cf4e](https://github.com/hxreborn/morphe-patches/commit/920cf4e6bcc7742a3b1006bc09a02f0515208514))
+* **Notein - Raise pen and color limits:** allow 100 pens and 50 colors ([6428497](https://github.com/hxreborn/morphe-patches/commit/6428497ca6b1b04fe29f1e8d2ee926c6dff56735))
+* **Pepper - Hide deal page prompts:** remove alert and vote cards ([7bb8525](https://github.com/hxreborn/morphe-patches/commit/7bb8525d80fc20c88dc5f393034606fae90d8428))
+* **Pepper - Hide deal suggestions:** remove recommended deals carousel ([2fe0933](https://github.com/hxreborn/morphe-patches/commit/2fe093310af0e9f174953c1e44edaa0bb02b2d31))
+  * Chollometro, Dealabs, HotUKDeals, Mydealz, Pepper NL, Pepper PL, Pepper SE, Preisjäger and PromoDescuentos
+* **QR & Barcode Scanner - Remove rating prompt:** hide star dialog ([136a65e](https://github.com/hxreborn/morphe-patches/commit/136a65e9a1f0b62fc06d7998ec82967d40dbd244))
+* **Quitzilla - Disable tracking:** stop Firebase usage and crash data ([cc239c3](https://github.com/hxreborn/morphe-patches/commit/cc239c374f03d1ae86f857484f8cc14f8f54241a))
+* **Shotsy - Disable tracking:** stop AppsFlyer and Firebase data ([0a1b881](https://github.com/hxreborn/morphe-patches/commit/0a1b881eae81fdd6a9a1b8ce6d89fe3354896529))
+* **Ultimate Guitar - Disable ad SDKs:** start without ad networks ([c127a53](https://github.com/hxreborn/morphe-patches/commit/c127a536a0bc7fe0c95b1b36deeb8d9939e66995))
+* **Wattpad - Disable tracking:** stop crash reports and attribution ([5cd677c](https://github.com/hxreborn/morphe-patches/commit/5cd677c55e8e843c47da5ad551aceaad50ecc6f8))
+* **Write It! - Disable tracking:** turn off Firebase and Sentry reports ([2700aae](https://github.com/hxreborn/morphe-patches/commit/2700aae0fb115f36b3d2eb54c5b8fd763ee7cdb9))
+
+## [1.109.0-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.108.0...v1.109.0-dev.1) (2026-12-20)
+
+### Bug Fixes
+
+* **AliExpress - Fix dark mode:** make Account name and icons readable ([5609453](https://github.com/hxreborn/morphe-patches/commit/56094538084465c6c0587d470177658cfc06a4e4)), closes [#1520](https://github.com/hxreborn/morphe-patches/issues/1520)
+* **QR & Barcode Scanner - Hide ads:** hide Remove ads drawer row ([8dfad71](https://github.com/hxreborn/morphe-patches/commit/8dfad7183d4438e4fec59f87be225e2b85482290))
+
+### New Features
+
+* **Airbrush - Disable tracking:** stop attribution collection ([1fc3ff3](https://github.com/hxreborn/morphe-patches/commit/1fc3ff3f6dbc2373bd619cb511b0082e9249788e))
+* **AnyTracker - Disable tracking:** stop Firebase usage and crash data ([33d835d](https://github.com/hxreborn/morphe-patches/commit/33d835d8c20c8bdb5681a47430124e02b5c549e0))
+* **Athan - Hide home promo cards:** drop sponsored and setup cards ([cdc1238](https://github.com/hxreborn/morphe-patches/commit/cdc1238c3235e528204a1304bdcec090f4cf44ee))
+* **AtloMaps - Remove rating prompt:** hide in-app rating dialog ([279e2b0](https://github.com/hxreborn/morphe-patches/commit/279e2b061c901a4a9365dd1b5175c10d7bfb6261))
+* **BitTorrent - Disable tracking:** stop usage analytics ([52d02cf](https://github.com/hxreborn/morphe-patches/commit/52d02cf5046f999dd95d3a30acaad24f9512c180))
+* **Brain Out - Disable tracking:** stop analytics and attribution ([aca27f7](https://github.com/hxreborn/morphe-patches/commit/aca27f76ce61b5b24e3ac27ec59bad50284e0bc9))
+* **Earbuds for Galaxy Buds - Disable tracking:** stop Mixpanel events ([681e7d5](https://github.com/hxreborn/morphe-patches/commit/681e7d58afd15563e60587ea523c6009a72dc0fc))
+* **LocalSend - Notify on received files:** add Share button ([7131792](https://github.com/hxreborn/morphe-patches/commit/7131792e7b09b38f6f0a69b9332482eae0043df0))
+* **LocalSend - Receive with screen off:** add shortcut and IP address ([80c5602](https://github.com/hxreborn/morphe-patches/commit/80c5602bf3e36a6940338b32e75d958e89a0470a))
+* **My APK - Remove rate prompt:** start without rating request ([b8b3e34](https://github.com/hxreborn/morphe-patches/commit/b8b3e345c5ae5bfe252432400d4be1cf2ad395e0))
+* **Pepper - Mark alerts read on open:** clear unread Alerts badge ([6adf418](https://github.com/hxreborn/morphe-patches/commit/6adf418f35e23a6b50fbcd3c70f6332acf8ded81)), closes [#1591](https://github.com/hxreborn/morphe-patches/issues/1591)
+  * Chollometro, Dealabs, HotUKDeals, Mydealz, Pepper NL, Pepper PL, Pepper SE, Preisjäger and PromoDescuentos
+* **QR & Barcode Scanner - Disable tracking:** stop usage analytics ([ae8dbbe](https://github.com/hxreborn/morphe-patches/commit/ae8dbbe4a1f7dafce456828a951b8c9f71b11a60))
+* **RedReader - Filter posts:** add author and link domain rules ([78a789c](https://github.com/hxreborn/morphe-patches/commit/78a789ce22163bdffc5e9167b91d065317f11b1c))
+  * RedReader Alpha
+* **U Dictionary - Disable tracking:** stop AppsFlyer and Firebase data ([695ba9c](https://github.com/hxreborn/morphe-patches/commit/695ba9c5ff952c14aab46f22d0128a4466949f63))
+* **Viber - Snooze chats forever:** keep chats snoozed past 30 days ([23fff2c](https://github.com/hxreborn/morphe-patches/commit/23fff2cce5422d4f28b576ada096621d467d0703)), closes [#1593](https://github.com/hxreborn/morphe-patches/issues/1593)
+* **Video MP3 Converter - Disable tracking:** stop usage analytics ([89e92d0](https://github.com/hxreborn/morphe-patches/commit/89e92d0bd53c7328021507df3467b1761737d021))
+* **µTorrent - Disable tracking:** stop usage analytics ([fcc3d43](https://github.com/hxreborn/morphe-patches/commit/fcc3d43eb6cc042c4b62b67bb831559a3f2bc06c))
+
+## [1.108.0](https://github.com/hxreborn/morphe-patches/compare/v1.107.0...v1.108.0) (2026-12-19)
+
+### Bug Fixes
+
+* **AliExpress - Pay in USD at checkout:** remove experimental tag ([f940d7f](https://github.com/hxreborn/morphe-patches/commit/f940d7f86e3bf2f2dab573f705e1d06eb9d50dc4)), refs [#1392](https://github.com/hxreborn/morphe-patches/issues/1392)
+* **Candy Crush Saga - Remove offer pop-ups:** work with no pop-up offers ([9a9bd69](https://github.com/hxreborn/morphe-patches/commit/9a9bd69d78319c1fae8949d730fa4202f7afb882))
+* **Candy Crush Saga:** add support for 32-bit ARM APKs ([c4ce8cd](https://github.com/hxreborn/morphe-patches/commit/c4ce8cd35d8d5d0a373c04710e8daf873cf36ff5)), refs [#1573](https://github.com/hxreborn/morphe-patches/issues/1573)
+* **Clink - Unlock Pro:** open Pro tools on 2.1.4 ([7cb8adb](https://github.com/hxreborn/morphe-patches/commit/7cb8adb33e4a5e1e276e93f752f1386b0eac3e9e)), closes [#1571](https://github.com/hxreborn/morphe-patches/issues/1571)
+* **DeepSeek - Continue paused replies automatically:** resume replies ([515eefc](https://github.com/hxreborn/morphe-patches/commit/515eefc60db7e6664c75331458258dc6b5be423a))
+* **MovieBox - Unlock premium:** adapt to 18/12/2026 backend change ([93d23b3](https://github.com/hxreborn/morphe-patches/commit/93d23b397c356c72309bfe23c93173da70bf1abb)), closes [#1582](https://github.com/hxreborn/morphe-patches/issues/1582)
+* **MovieBox - Unlock premium:** adapt to 18/12/2026 changes for 1080p ([6593dd5](https://github.com/hxreborn/morphe-patches/commit/6593dd586fd38ea8ef641c3ae4fd3f9594033f73)), closes [#1582](https://github.com/hxreborn/morphe-patches/issues/1582)
+* **MovieBox - Unlock premium:** keep client details out of logs ([e0b8cc3](https://github.com/hxreborn/morphe-patches/commit/e0b8cc3b706c51f48c826cca960b9d049a205a91))
+* **MovieBox - Unlock premium:** offer every available download quality ([db4e4b0](https://github.com/hxreborn/morphe-patches/commit/db4e4b063ba6a2870b2feee005f1837755f4de15)), closes [#1582](https://github.com/hxreborn/morphe-patches/issues/1582)
+* **MovieBox TV - Fix quality selection:** play every available quality ([6d5cf70](https://github.com/hxreborn/morphe-patches/commit/6d5cf708190b014ef4230f1fb75982b302c4b1b6)), closes [#1597](https://github.com/hxreborn/morphe-patches/issues/1597)
+* **Viber - Disable analytics:** stop Viber's own usage events ([598b453](https://github.com/hxreborn/morphe-patches/commit/598b453c717eb43b0b1a15eb0c49d13b8471dbb7))
+
+### New Features
+
+* **AliExpress - Floating navigation bar:** fill system button area ([9cb21b7](https://github.com/hxreborn/morphe-patches/commit/9cb21b71c746151e33e30cce2e628d692f0513f7)), closes [#1533](https://github.com/hxreborn/morphe-patches/issues/1533)
+* **AliExpress - Floating navigation bar:** include by default ([063d84a](https://github.com/hxreborn/morphe-patches/commit/063d84a8e83abde743bfa15bc27b4ba012c2bfcb)), refs [#1536](https://github.com/hxreborn/morphe-patches/issues/1536)
+* **AliExpress - Pay in USD at checkout:** add experimental switch ([9a06b0a](https://github.com/hxreborn/morphe-patches/commit/9a06b0a30ea6cebda6794edaa617ddaff69bb59d)), refs [#1392](https://github.com/hxreborn/morphe-patches/issues/1392)
+* **Candy Crush Saga - Toggle events:** add Events switch to Settings ([4b5018a](https://github.com/hxreborn/morphe-patches/commit/4b5018a1c7f0504595c7fcf29a54a3497d683680)), closes [#1556](https://github.com/hxreborn/morphe-patches/issues/1556)
+* **DeepSeek - Chat wallpaper:** preview picture under visibility slider ([09d5673](https://github.com/hxreborn/morphe-patches/commit/09d567350469c926a697b14d7950522ed2301529))
+* **DeepSeek - Choose launcher icon:** preview icons in row and picker ([b233a7c](https://github.com/hxreborn/morphe-patches/commit/b233a7c41e8939736c76816dc82ccae61e5461b7))
+* **DeepSeek - Custom accent color:** preview colors in row and picker ([67a79e8](https://github.com/hxreborn/morphe-patches/commit/67a79e8b853222bca8329378ef62b07085a592db))
+* **DeepSeek - Finish replies in the background:** notify when finished ([35407c3](https://github.com/hxreborn/morphe-patches/commit/35407c356573dd7356fec79fd6007f79f70ac566))
+* **DeepSeek - Show standard home greeting:** hide if custom text is set ([70bd66f](https://github.com/hxreborn/morphe-patches/commit/70bd66f26f64d411ae6d185c0b4b4b9a0c6abaf8))
+* **DeepSeek:** add support for DSeek ([691eb98](https://github.com/hxreborn/morphe-patches/commit/691eb98fc8d60d2358f86d0b61e6f9a60a253ea2))
+* **Duolingo - Skip collected puzzle pieces:** lessons award new pieces ([b091668](https://github.com/hxreborn/morphe-patches/commit/b091668597691b8974f61848ae3d9318553961e0)), closes [#1570](https://github.com/hxreborn/morphe-patches/issues/1570)
+* **Shreddit - Unlock Pro:** enable 16 erase standards and dark theme ([c92c5c8](https://github.com/hxreborn/morphe-patches/commit/c92c5c8d60ea1d12e1cfceadd55f8b429572a3cb))
+* **Shreddit - Work offline:** open without contacting developer server ([7bf7b86](https://github.com/hxreborn/morphe-patches/commit/7bf7b86c82572483db9467ee05c09965e898da8d))
+* **TradingView - Floating navigation bar:** include by default ([5193149](https://github.com/hxreborn/morphe-patches/commit/5193149b7646745f2961001490a3cc3899143cbe)), refs [#1536](https://github.com/hxreborn/morphe-patches/issues/1536)
+* **TradingView - Hide Community tab:** include by default ([1fefe62](https://github.com/hxreborn/morphe-patches/commit/1fefe621cdffcb37c780549ac6a8f48fe8bff2da)), refs [#1536](https://github.com/hxreborn/morphe-patches/issues/1536)
+* **TradingView - Hide Minds and Ideas tabs:** include by default ([6057474](https://github.com/hxreborn/morphe-patches/commit/60574742d8a732cb7b5819e074e1585ceacbc787)), refs [#1536](https://github.com/hxreborn/morphe-patches/issues/1536)
+* **TradingView - Hide watchlist bar:** include by default with switch ([a106928](https://github.com/hxreborn/morphe-patches/commit/a1069281ec06be6c710c54515951fdb7beda2210)), closes [#1536](https://github.com/hxreborn/morphe-patches/issues/1536)
+* **Viber - Chat backup to file:** restore chats without Google Drive ([2a37e98](https://github.com/hxreborn/morphe-patches/commit/2a37e9840fe0c4ae8e83ce577a527f84415855d6)), closes [#1559](https://github.com/hxreborn/morphe-patches/issues/1559)
+
+### Updated App Support
+
+* **DeepSeek:** add support for `2.10.4` ([0251808](https://github.com/hxreborn/morphe-patches/commit/0251808c7cfa7990c53d2e1c00def60e3efae031))
+* **Viber:** add support for `29.9.0.0` and `29.10.1-b.0` ([e8bed0d](https://github.com/hxreborn/morphe-patches/commit/e8bed0d306e42eddaf048afc258aa69895e2df74))
+
+## [1.108.0-dev.8](https://github.com/hxreborn/morphe-patches/compare/v1.108.0-dev.7...v1.108.0-dev.8) (2026-12-19)
+
+## [1.108.0-dev.7](https://github.com/hxreborn/morphe-patches/compare/v1.108.0-dev.6...v1.108.0-dev.7) (2026-12-19)
+
+### Bug Fixes
+
+* **MovieBox - Unlock premium:** offer every available download quality ([db4e4b0](https://github.com/hxreborn/morphe-patches/commit/db4e4b063ba6a2870b2feee005f1837755f4de15)), closes [#1582](https://github.com/hxreborn/morphe-patches/issues/1582)
+* **MovieBox TV - Fix quality selection:** play every available quality ([6d5cf70](https://github.com/hxreborn/morphe-patches/commit/6d5cf708190b014ef4230f1fb75982b302c4b1b6)), closes [#1597](https://github.com/hxreborn/morphe-patches/issues/1597)
+
+## [1.108.0-dev.6](https://github.com/hxreborn/morphe-patches/compare/v1.108.0-dev.5...v1.108.0-dev.6) (2026-12-19)
+
+### Bug Fixes
+
+* **MovieBox - Unlock premium:** adapt to 18/12/2026 changes for 1080p ([6593dd5](https://github.com/hxreborn/morphe-patches/commit/6593dd586fd38ea8ef641c3ae4fd3f9594033f73)), closes [#1582](https://github.com/hxreborn/morphe-patches/issues/1582)
+
+## [1.108.0-dev.5](https://github.com/hxreborn/morphe-patches/compare/v1.108.0-dev.4...v1.108.0-dev.5) (2026-12-18)
+
+### Bug Fixes
+
+* **MovieBox - Unlock premium:** adapt to 18/12/2026 backend change ([93d23b3](https://github.com/hxreborn/morphe-patches/commit/93d23b397c356c72309bfe23c93173da70bf1abb)), closes [#1582](https://github.com/hxreborn/morphe-patches/issues/1582)
+* **MovieBox - Unlock premium:** keep client details out of logs ([e0b8cc3](https://github.com/hxreborn/morphe-patches/commit/e0b8cc3b706c51f48c826cca960b9d049a205a91))
+* **Viber - Disable analytics:** stop Viber's own usage events ([598b453](https://github.com/hxreborn/morphe-patches/commit/598b453c717eb43b0b1a15eb0c49d13b8471dbb7))
+
+### Updated App Support
+
+* **Viber:** add support for `29.9.0.0` and `29.10.1-b.0` ([e8bed0d](https://github.com/hxreborn/morphe-patches/commit/e8bed0d306e42eddaf048afc258aa69895e2df74))
+
+## [1.108.0-dev.4](https://github.com/hxreborn/morphe-patches/compare/v1.108.0-dev.3...v1.108.0-dev.4) (2026-12-18)
+
+### Bug Fixes
+
+* **AliExpress - Pay in USD at checkout:** remove experimental tag ([f940d7f](https://github.com/hxreborn/morphe-patches/commit/f940d7f86e3bf2f2dab573f705e1d06eb9d50dc4)), refs [#1392](https://github.com/hxreborn/morphe-patches/issues/1392)
+* **Clink - Unlock Pro:** open Pro tools on 2.1.4 ([7cb8adb](https://github.com/hxreborn/morphe-patches/commit/7cb8adb33e4a5e1e276e93f752f1386b0eac3e9e)), closes [#1571](https://github.com/hxreborn/morphe-patches/issues/1571)
+
+### New Features
+
+* **AliExpress - Floating navigation bar:** include by default ([063d84a](https://github.com/hxreborn/morphe-patches/commit/063d84a8e83abde743bfa15bc27b4ba012c2bfcb)), refs [#1536](https://github.com/hxreborn/morphe-patches/issues/1536)
+* **Duolingo - Skip collected puzzle pieces:** lessons award new pieces ([b091668](https://github.com/hxreborn/morphe-patches/commit/b091668597691b8974f61848ae3d9318553961e0)), closes [#1570](https://github.com/hxreborn/morphe-patches/issues/1570)
+* **TradingView - Floating navigation bar:** include by default ([5193149](https://github.com/hxreborn/morphe-patches/commit/5193149b7646745f2961001490a3cc3899143cbe)), refs [#1536](https://github.com/hxreborn/morphe-patches/issues/1536)
+* **TradingView - Hide Community tab:** include by default ([1fefe62](https://github.com/hxreborn/morphe-patches/commit/1fefe621cdffcb37c780549ac6a8f48fe8bff2da)), refs [#1536](https://github.com/hxreborn/morphe-patches/issues/1536)
+* **TradingView - Hide Minds and Ideas tabs:** include by default ([6057474](https://github.com/hxreborn/morphe-patches/commit/60574742d8a732cb7b5819e074e1585ceacbc787)), refs [#1536](https://github.com/hxreborn/morphe-patches/issues/1536)
+* **TradingView - Hide watchlist bar:** include by default with switch ([a106928](https://github.com/hxreborn/morphe-patches/commit/a1069281ec06be6c710c54515951fdb7beda2210)), closes [#1536](https://github.com/hxreborn/morphe-patches/issues/1536)
+* **Viber - Chat backup to file:** restore chats without Google Drive ([2a37e98](https://github.com/hxreborn/morphe-patches/commit/2a37e9840fe0c4ae8e83ce577a527f84415855d6)), closes [#1559](https://github.com/hxreborn/morphe-patches/issues/1559)
+
+## [1.108.0-dev.3](https://github.com/hxreborn/morphe-patches/compare/v1.108.0-dev.2...v1.108.0-dev.3) (2026-12-18)
+
+### Bug Fixes
+
+* **DeepSeek - Continue paused replies automatically:** resume replies ([515eefc](https://github.com/hxreborn/morphe-patches/commit/515eefc60db7e6664c75331458258dc6b5be423a))
+
+### New Features
+
+* **DeepSeek - Chat wallpaper:** preview picture under visibility slider ([09d5673](https://github.com/hxreborn/morphe-patches/commit/09d567350469c926a697b14d7950522ed2301529))
+* **DeepSeek - Choose launcher icon:** preview icons in row and picker ([b233a7c](https://github.com/hxreborn/morphe-patches/commit/b233a7c41e8939736c76816dc82ccae61e5461b7))
+* **DeepSeek - Custom accent color:** preview colors in row and picker ([67a79e8](https://github.com/hxreborn/morphe-patches/commit/67a79e8b853222bca8329378ef62b07085a592db))
+* **DeepSeek - Finish replies in the background:** notify when finished ([35407c3](https://github.com/hxreborn/morphe-patches/commit/35407c356573dd7356fec79fd6007f79f70ac566))
+* **DeepSeek - Show standard home greeting:** hide if custom text is set ([70bd66f](https://github.com/hxreborn/morphe-patches/commit/70bd66f26f64d411ae6d185c0b4b4b9a0c6abaf8))
+* **DeepSeek:** add support for DSeek ([691eb98](https://github.com/hxreborn/morphe-patches/commit/691eb98fc8d60d2358f86d0b61e6f9a60a253ea2))
+
+### Updated App Support
+
+* **DeepSeek:** add support for `2.10.4` ([0251808](https://github.com/hxreborn/morphe-patches/commit/0251808c7cfa7990c53d2e1c00def60e3efae031))
+
+## [1.108.0-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.108.0-dev.1...v1.108.0-dev.2) (2026-12-17)
+
+### Bug Fixes
+
+* **Candy Crush Saga:** add support for 32-bit ARM APKs ([c4ce8cd](https://github.com/hxreborn/morphe-patches/commit/c4ce8cd35d8d5d0a373c04710e8daf873cf36ff5)), closes [#1573](https://github.com/hxreborn/morphe-patches/issues/1573)
+
+## [1.108.0-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.107.0...v1.108.0-dev.1) (2026-12-17)
+
+### Bug Fixes
+
+* **Candy Crush Saga - Remove offer pop-ups:** work with no pop-up offers ([9a9bd69](https://github.com/hxreborn/morphe-patches/commit/9a9bd69d78319c1fae8949d730fa4202f7afb882))
+
+### New Features
+
+* **AliExpress - Floating navigation bar:** fill system button area ([9cb21b7](https://github.com/hxreborn/morphe-patches/commit/9cb21b71c746151e33e30cce2e628d692f0513f7)), closes [#1533](https://github.com/hxreborn/morphe-patches/issues/1533)
+* **AliExpress - Pay in USD at checkout:** add experimental switch ([9a06b0a](https://github.com/hxreborn/morphe-patches/commit/9a06b0a30ea6cebda6794edaa617ddaff69bb59d)), closes [#1392](https://github.com/hxreborn/morphe-patches/issues/1392)
+* **Candy Crush Saga - Toggle events:** add Events switch to Settings ([4b5018a](https://github.com/hxreborn/morphe-patches/commit/4b5018a1c7f0504595c7fcf29a54a3497d683680)), closes [#1556](https://github.com/hxreborn/morphe-patches/issues/1556)
+* **Shreddit - Unlock Pro:** enable 16 erase standards and dark theme ([c92c5c8](https://github.com/hxreborn/morphe-patches/commit/c92c5c8d60ea1d12e1cfceadd55f8b429572a3cb))
+* **Shreddit - Work offline:** open without contacting developer server ([7bf7b86](https://github.com/hxreborn/morphe-patches/commit/7bf7b86c82572483db9467ee05c09965e898da8d))
+
 ## [1.107.0](https://github.com/hxreborn/morphe-patches/compare/v1.106.0...v1.107.0) (2026-12-17)
 
 ### Bug Fixes

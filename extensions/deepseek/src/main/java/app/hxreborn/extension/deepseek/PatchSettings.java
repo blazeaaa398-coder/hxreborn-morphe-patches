@@ -20,6 +20,8 @@
  */
 package app.hxreborn.extension.deepseek;
 
+import java.io.File;
+
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -64,6 +66,10 @@ public final class PatchSettings {
 
     public static final String ACCENT_COLOR = "accent_color";
     public static final String AUTO_CONTINUE = "auto_continue";
+
+    public static final String BACKGROUND_REPLIES = "background_replies";
+
+    public static final String BACKGROUND_REPLIES_ASKED = "background_replies_notifications_asked";
     public static final String LOGIN_SCREEN_BUTTON = "login_screen_button";
     public static final String ATTACH_LONG_PASTED_TEXT = "attach_long_pasted_text";
     public static final String COPY_REPLY_AS_MARKDOWN = "copy_reply_as_markdown";
@@ -73,6 +79,8 @@ public final class PatchSettings {
     public static final String PAUSE_PATCHES_AFTER_CRASH = "pause_patches_after_crash";
 
     public static final String SWIPE_TO_SETTINGS = "swipe_to_settings";
+
+    public static final String SWIPE_UP_FOR_NEW_CHAT = "swipe_up_for_new_chat";
 
     public static final String SPIN_HOME_WHALE = "spin_home_whale";
 
@@ -109,6 +117,16 @@ public final class PatchSettings {
 
     public static final String ATTACHMENT_SIZE = "attachment_size";
 
+    public static final String PERSONAL_SETTINGS_OWNER = "personal_settings_owner";
+
+    public static final String PERSONAL_FILES_FOLDER = "personal_files_folder";
+
+    public static final String WALLPAPER_FILE = "hx_chat_wallpaper.jpg";
+
+    public static final String AVATAR_DIRECTORY = "hx_deepseek";
+
+    private static final String PERSONAL_FILES_DIRECTORY = "hx_deepseek_accounts";
+
     private static volatile SharedPreferences preferences;
 
     private static volatile Context applicationContext;
@@ -139,9 +157,22 @@ public final class PatchSettings {
         return applicationContext;
     }
 
+    public static File personalFiles(Context context) {
+        return personalFiles(context, text(PERSONAL_FILES_FOLDER));
+    }
+
+    public static File personalFiles(Context context, String folder) {
+        return folder.isEmpty() ? context.getFilesDir()
+                : new File(new File(context.getFilesDir(), PERSONAL_FILES_DIRECTORY), folder);
+    }
+
     public static boolean isEnabled(String key) {
+        return isEnabled(key, true);
+    }
+
+    public static boolean isEnabled(String key, boolean fallback) {
         SharedPreferences saved = preferences;
-        return (saved == null) || saved.getBoolean(key, true);
+        return (saved != null) ? saved.getBoolean(key, fallback) : fallback;
     }
 
     @SuppressLint("ApplySharedPref")
@@ -190,7 +221,17 @@ public final class PatchSettings {
     @SuppressLint("ApplySharedPref")
     public static boolean resetToDefaults() {
         SharedPreferences saved = preferences;
-        return (saved != null) && saved.edit().clear().commit();
+        if (saved == null) {
+            return false;
+        }
+        SharedPreferences.Editor editor = saved.edit().clear();
+        for (String key : new String[] { PERSONAL_SETTINGS_OWNER, PERSONAL_FILES_FOLDER }) {
+            String value = saved.getString(key, null);
+            if (value != null) {
+                editor.putString(key, value);
+            }
+        }
+        return editor.commit();
     }
 
     public static boolean disableRootChecks() {
@@ -210,8 +251,7 @@ public final class PatchSettings {
     }
 
     public static boolean removeModelSwitchSuggestions() {
-        return AppliedPatches.removeModelSwitchSuggestions()
-                && active(REMOVE_MODEL_SWITCH_SUGGESTIONS);
+        return AppliedPatches.removeModelSwitchSuggestions() && active(REMOVE_MODEL_SWITCH_SUGGESTIONS);
     }
 
     public static boolean thinkingCodeCopy() {
@@ -238,6 +278,10 @@ public final class PatchSettings {
         return AppliedPatches.autoContinue() && active(AUTO_CONTINUE);
     }
 
+    public static boolean backgroundReplies() {
+        return AppliedPatches.backgroundReplies() && active(BACKGROUND_REPLIES);
+    }
+
     public static boolean loginScreenButton() {
         return AppliedPatches.loginScreenPatchesButton() && active(LOGIN_SCREEN_BUTTON);
     }
@@ -252,6 +296,10 @@ public final class PatchSettings {
 
     public static boolean swipeToSettings() {
         return AppliedPatches.swipeToOpenSettings() && active(SWIPE_TO_SETTINGS);
+    }
+
+    public static boolean swipeUpForNewChat() {
+        return AppliedPatches.swipeUpForNewChat() && active(SWIPE_UP_FOR_NEW_CHAT);
     }
 
     public static boolean showExpertAndVisionModels() {

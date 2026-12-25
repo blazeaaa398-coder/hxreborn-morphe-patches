@@ -193,10 +193,6 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
                 dp(SCREEN_BOTTOM_PADDING_DP));
 
         final AppSettings appSettings = AppSettingsBinding.current();
-        final List<View> accountRows = new ArrayList<>();
-        appSettings.accountRows(this, accountRows);
-        addSection(column, "Accounts", accountRows);
-
         final List<View> generalRows = new ArrayList<>();
         appSettings.generalRows(this, generalRows);
         addUpgradePromotionRows(this, generalRows);
@@ -335,6 +331,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
         return this;
     }
 
+    @Override
     public View pageRow(String iconName, String title, String summary, Runnable open) {
         final LinearLayout scratch = rows().card();
         rows().pageRow(scratch, iconName, title, summary, open);
@@ -360,7 +357,8 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
         return row;
     }
 
-    private void addSection(LinearLayout column, String title, List<View> sectionRows) {
+    @Override
+    public void addSection(LinearLayout column, String title, List<View> sectionRows) {
         if (sectionRows.isEmpty()) {
             return;
         }

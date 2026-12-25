@@ -13,6 +13,7 @@ import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.analytics.BillingLoggerSendFingerprint
 import app.morphe.patches.shared.misc.analytics.deactivateFirebaseAnalyticsPatch
 import app.morphe.patches.shared.misc.analytics.disableAnalyticsCollectionPatch
 import app.morphe.patches.shared.misc.analytics.disableCrashlyticsCollectionPatch
@@ -35,7 +36,8 @@ val disableAnalyticsPatch: Patch = patch(
     name = "Disable analytics",
     description = "Stops Firebase Analytics, Crashlytics and Sessions, Play Billing diagnostics, " +
         "Qonversion crash reports and Facebook attribution, advertising ID and install referrer " +
-        "collection, and Play Store update checks. Drops the permission to change network state.",
+        "collection, and Play Store update checks. Drops the permission to change network state. " +
+        "Qonversion, Firebase Remote Config and push messaging still connect.",
 ) {
     compatibleWith(AppCompatibilities.SHOWLY)
     dependsOn(

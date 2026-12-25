@@ -138,6 +138,18 @@ public final class AppliedPatches {
         return metadata("exportChatBackup", true);
     }
 
+    public static boolean accountSwitcher() {
+        return metadata("accountSwitcher", false) != null;
+    }
+
+    public static String accountSwitcherName() {
+        return metadata("accountSwitcher", false);
+    }
+
+    public static String accountSwitcherDescription() {
+        return metadata("accountSwitcher", true);
+    }
+
     public static boolean customAssistantAvatar() {
         return metadata("customAssistantAvatar", false) != null;
     }
@@ -208,6 +220,18 @@ public final class AppliedPatches {
 
     public static String autoContinueDescription() {
         return metadata("autoContinue", true);
+    }
+
+    public static boolean backgroundReplies() {
+        return metadata("backgroundReplies", false) != null;
+    }
+
+    public static String backgroundRepliesName() {
+        return metadata("backgroundReplies", false);
+    }
+
+    public static String backgroundRepliesDescription() {
+        return metadata("backgroundReplies", true);
     }
 
     public static boolean loginScreenPatchesButton() {
@@ -304,6 +328,18 @@ public final class AppliedPatches {
 
     public static String swipeToOpenSettingsDescription() {
         return metadata("swipeToOpenSettings", true);
+    }
+
+    public static boolean swipeUpForNewChat() {
+        return metadata("swipeUpForNewChat", false) != null;
+    }
+
+    public static String swipeUpForNewChatName() {
+        return metadata("swipeUpForNewChat", false);
+    }
+
+    public static String swipeUpForNewChatDescription() {
+        return metadata("swipeUpForNewChat", true);
     }
 
     public static boolean chooseLauncherIcon() {

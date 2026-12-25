@@ -20,10 +20,14 @@
  */
 package app.hxreborn.extension.tradingview;
 
+import java.util.Set;
+
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.util.Log;
+
+import app.hxreborn.extension.tradingview.theme.ColorStyle;
 
 public final class PatchSettings {
 
@@ -41,18 +45,40 @@ public final class PatchSettings {
 
     public static final String FLOATING_NAVIGATION_BAR = "floating_navigation_bar";
 
+    public static final String HIDE_WATCHLIST_BAR = "hide_watchlist_bar";
+
+    public static final String SHOW_ULTIMATE_BADGE = "show_ultimate_badge";
+
+    public static final String MATERIAL_YOU_COLORS = "material_you_colors";
+
     static final String PREFERENCES_NAME = "hx_tradingview_patches";
+
+    private static final Set<String> OFF_BY_DEFAULT = Set.of(HIDE_COMMUNITY_TAB, HIDE_MINDS_IDEAS_TABS,
+            FLOATING_NAVIGATION_BAR, HIDE_WATCHLIST_BAR, SHOW_ULTIMATE_BADGE);
 
     private PatchSettings() {
     }
 
     public static boolean isEnabled(Context context, String key) {
-        return preferences(context).getBoolean(key, true);
+        return preferences(context).getBoolean(key, isEnabledByDefault(key));
+    }
+
+    public static boolean isEnabledByDefault(String key) {
+        return !OFF_BY_DEFAULT.contains(key);
     }
 
     @SuppressLint("ApplySharedPref")
     public static void setEnabled(Context context, String key, boolean enabled) {
         preferences(context).edit().putBoolean(key, enabled).commit();
+    }
+
+    public static ColorStyle colorStyle(Context context) {
+        return ColorStyle.fromName(preferences(context).getString(MATERIAL_YOU_COLORS, ColorStyle.OFF.name()));
+    }
+
+    @SuppressLint("ApplySharedPref")
+    public static void setColorStyle(Context context, ColorStyle style) {
+        preferences(context).edit().putString(MATERIAL_YOU_COLORS, style.name()).commit();
     }
 
     @SuppressLint("ApplySharedPref")

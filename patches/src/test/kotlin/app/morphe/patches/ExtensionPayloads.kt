@@ -23,7 +23,7 @@ internal object ExtensionPayloads {
         }.toURI(),
     )
 
-    val separatelyBuiltResources = setOf("moviebox/dashhook.dex")
+    val separatelyBuiltResources = emptySet()
 
     val resourceNames: List<String> by lazy {
         directory.walkTopDown()

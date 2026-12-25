@@ -44,11 +44,6 @@ patches/src/main/kotlin/app/morphe/patches/forus/misc/premium/UnlockPremiumPatch
 patches/src/main/kotlin/app/morphe/patches/iiec/misc/fix/signature/BypassSignatureCheckPatch.kt
 patches/src/main/kotlin/app/morphe/patches/ilovepdf/misc/premium/Fingerprints.kt
 patches/src/main/kotlin/app/morphe/patches/ilovepdf/misc/premium/UnlockPremiumPatch.kt
-patches/src/main/kotlin/app/morphe/patches/moviebox/ads/RemoveAdsPatch.kt
-patches/src/main/kotlin/app/morphe/patches/moviebox/misc/playback/PlaybackPatch.kt
-patches/src/main/kotlin/app/morphe/patches/moviebox/misc/premium/UnlockPremiumPatch.kt
-patches/src/main/kotlin/app/morphe/patches/moviebox/misc/update/DisableUpdatePromptsPatch.kt
-patches/src/main/kotlin/app/morphe/patches/moviebox/shared/PayloadMembers.kt
 patches/src/main/kotlin/app/morphe/patches/pocketwhip/ads/Fingerprints.kt
 patches/src/main/kotlin/app/morphe/patches/pocketwhip/ads/HideAdsPatch.kt
 patches/src/main/kotlin/app/morphe/patches/pocketwhip/misc/premium/Fingerprints.kt

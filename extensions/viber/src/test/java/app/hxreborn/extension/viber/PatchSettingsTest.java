@@ -45,6 +45,8 @@ public class PatchSettingsTest {
 
     private static final long LAST_CHANGE_TIME = 1_793_917_000_000L;
 
+    private static final long SNOOZE_END_TIME = 1_796_509_000_000L;
+
     private static final int SERVER_FOLDER_LIMIT = 5;
 
     private static final int RAISED_FOLDER_LIMIT = 10;
@@ -150,12 +152,70 @@ public class PatchSettingsTest {
         Assert.assertEquals(LAST_CHANGE_TIME, PatchSettings.lastOnlineChangeTime(LAST_CHANGE_TIME));
     }
 
+    @Test
+    public void keepSnoozeEndTimeWithoutAppliedPatch() {
+        Assert.assertEquals(SNOOZE_END_TIME, PatchSettings.snoozeEndTime(SNOOZE_END_TIME));
+    }
+
+    @Test
+    @Config(shadows = AppliedSnoozeChatsForever.class)
+    public void removeSnoozeEndTimeWithAppliedPatch() {
+        Assert.assertEquals(-1L, PatchSettings.snoozeEndTime(SNOOZE_END_TIME));
+    }
+
+    @Test
+    @Config(shadows = AppliedSnoozeChatsForever.class)
+    public void keepSnoozeEndTimeWithDisabledPatch() {
+        PatchSettings.setEnabled(PatchSetting.SNOOZE_CHATS_FOREVER.key, false);
+        Assert.assertEquals(SNOOZE_END_TIME, PatchSettings.snoozeEndTime(SNOOZE_END_TIME));
+    }
+
+    @Test
+    public void playReactionSoundWithoutAppliedPatch() {
+        Assert.assertFalse(PatchSettings.muteReactionSound());
+    }
+
+    @Test
+    @Config(shadows = AppliedMuteReactionSound.class)
+    public void muteReactionSoundWithAppliedPatch() {
+        Assert.assertTrue(PatchSettings.muteReactionSound());
+    }
+
+    @Test
+    @Config(shadows = AppliedMuteReactionSound.class)
+    public void playReactionSoundWithDisabledPatch() {
+        PatchSettings.setEnabled(PatchSetting.MUTE_REACTION_SOUND.key, false);
+        Assert.assertFalse(PatchSettings.muteReactionSound());
+    }
+
     @Implements(AppliedPatches.class)
     @SuppressWarnings("unused")
     public static class AppliedTypingBanner {
 
         @Implementation
         protected static boolean removeTypingPrivacyBanner() {
+            return true;
+        }
+
+    }
+
+    @Implements(AppliedPatches.class)
+    @SuppressWarnings("unused")
+    public static class AppliedSnoozeChatsForever {
+
+        @Implementation
+        protected static boolean snoozeChatsForever() {
+            return true;
+        }
+
+    }
+
+    @Implements(AppliedPatches.class)
+    @SuppressWarnings("unused")
+    public static class AppliedMuteReactionSound {
+
+        @Implementation
+        protected static boolean muteReactionSound() {
             return true;
         }
 

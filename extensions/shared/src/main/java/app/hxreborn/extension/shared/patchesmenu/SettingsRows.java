@@ -66,6 +66,8 @@ public abstract class SettingsRows {
 
     private static final int TRAILING_START_MARGIN_DP = 16;
 
+    private static final int LEADING_VALUE_START_MARGIN_DP = 12;
+
     private static final int CHEVRON_STROKE_DP = 2;
 
     private static final int SLIDER_TOP_MARGIN_DP = 12;
@@ -89,6 +91,10 @@ public abstract class SettingsRows {
     private static final int NOTE_ICON_DP = 20;
 
     private static final int NOTE_ICON_GAP_DP = 12;
+
+    private static final int FOOTER_NOTE_TOP_MARGIN_DP = 16;
+
+    private static final int FOOTER_NOTE_HORIZONTAL_PADDING_DP = 16;
 
     private static final int BUTTON_MIN_HEIGHT_DP = 48;
 
@@ -295,9 +301,24 @@ public abstract class SettingsRows {
     }
 
     public TextView valueActionRow(LinearLayout card, int iconId, String title, String description, Runnable action) {
+        return valueActionRow(card, iconId, title, description, null, action);
+    }
+
+    public TextView valueActionRow(LinearLayout card, String iconName, String title, String description,
+            View leadingValueView, Runnable action) {
+        return valueActionRow(card, this.style.iconResource(iconName), title, description, leadingValueView, action);
+    }
+
+    public TextView valueActionRow(LinearLayout card, int iconId, String title, String description,
+            View leadingValueView, Runnable action) {
         LinearLayout row = baseRow(card, iconId);
         addTitleAndDescription(row, title, description);
         TextView value = addTrailingValue(row);
+        if (leadingValueView != null) {
+            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(leadingValueView.getLayoutParams());
+            params.setMarginStart(this.style.dp(LEADING_VALUE_START_MARGIN_DP));
+            row.addView(leadingValueView, row.indexOfChild(value), params);
+        }
         row.setOnClickListener((view) -> action.run());
         return value;
     }
@@ -414,6 +435,17 @@ public abstract class SettingsRows {
         control.setEnabled(false);
         row.setEnabled(false);
         row.setAlpha(UNSUPPORTED_ROW_ALPHA);
+    }
+
+    public View footerNote(LinearLayout column, String text) {
+        View note = this.style.text(text, SettingsStyle.BODY_SP, this.style.secondaryText, null);
+        note.setPadding(this.style.dp(FOOTER_NOTE_HORIZONTAL_PADDING_DP), 0,
+                this.style.dp(FOOTER_NOTE_HORIZONTAL_PADDING_DP), 0);
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT);
+        params.topMargin = this.style.dp(FOOTER_NOTE_TOP_MARGIN_DP);
+        column.addView(note, params);
+        return note;
     }
 
     public View note(String text) {

@@ -10,11 +10,13 @@ package app.morphe.patches.shared.misc.pairip
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.matchSingle
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
 
 val removePairipProtectionPatch: Patch = patch {
     compatibleWith(
+        AppCompatibilities.AIR_EXPLORER,
         AppCompatibilities.ALBO,
         AppCompatibilities.ALOA,
         AppCompatibilities.ANYTRACKER,
@@ -36,21 +38,27 @@ val removePairipProtectionPatch: Patch = patch {
         AppCompatibilities.CLINK,
         AppCompatibilities.CODDY,
         AppCompatibilities.CONNECTED2,
+        AppCompatibilities.DATALAKE,
         AppCompatibilities.DEEPSEEK,
         AppCompatibilities.DEEPSEEK_ANY_VERSION,
+        AppCompatibilities.DSEEK,
+        AppCompatibilities.DSEEK_ANY_VERSION,
         AppCompatibilities.DEPTHPIX,
+        AppCompatibilities.DOKUEN_JAPANESE_READER,
         AppCompatibilities.ECHO_EQUALIZER,
         AppCompatibilities.ECHOGRAM,
         AppCompatibilities.EXIFTOOL,
         AppCompatibilities.FILMISH,
         AppCompatibilities.FLIPACLIP,
         AppCompatibilities.FLIGHTS25,
+        AppCompatibilities.FPS_OVERLAY,
         AppCompatibilities.GLASS_WIDGETS,
         AppCompatibilities.GLASSIFY,
         AppCompatibilities.HABITIFY,
         AppCompatibilities.HINDU_CALENDAR,
         AppCompatibilities.HOURLY_CHIME,
         AppCompatibilities.INFINITE_PAINTER,
+        AppCompatibilities.INK_CRAFT,
         AppCompatibilities.INTERNET_SPEED_METER_LITE,
         AppCompatibilities.IOTOTOY,
         AppCompatibilities.JUJO,
@@ -62,6 +70,7 @@ val removePairipProtectionPatch: Patch = patch {
         AppCompatibilities.LUMO,
         AppCompatibilities.MANGATIME,
         AppCompatibilities.MEDICNEET,
+        AppCompatibilities.MOTU,
         AppCompatibilities.MUSICOLET,
         AppCompatibilities.MUSICOLET_CAST_PLUGIN,
         AppCompatibilities.MUVIZ_WIDGETS,
@@ -76,10 +85,13 @@ val removePairipProtectionPatch: Patch = patch {
         AppCompatibilities.POE,
         AppCompatibilities.PRAYER_TIMES,
         AppCompatibilities.PRAYER_TIMES_WEAR,
+        AppCompatibilities.PUNTO,
         AppCompatibilities.QURANIFY,
         AppCompatibilities.RATEGLANCE,
+        AppCompatibilities.RPG_COMPANION,
         AppCompatibilities.RUBBER_BANDS,
         AppCompatibilities.SHOTSY,
+        AppCompatibilities.SIRO,
         AppCompatibilities.STORYWISE,
         AppCompatibilities.TUNNELDOOM_VPN,
         AppCompatibilities.ULTIMATE_GUITAR,
@@ -88,6 +100,7 @@ val removePairipProtectionPatch: Patch = patch {
         AppCompatibilities.VLLO,
         AppCompatibilities.VPN_INDIA,
         AppCompatibilities.WALP,
+        AppCompatibilities.WORD_FINDER,
         AppCompatibilities.WRITE_IT,
         AppCompatibilities.YUKA,
         AppCompatibilities.ZERO_CLEANER,
@@ -96,6 +109,6 @@ val removePairipProtectionPatch: Patch = patch {
     execute {
         if (classDefByOrNull(LICENSE_CLIENT_CLASS) == null) return@execute
 
-        InitializeLicenseCheckFingerprint.method.returnEarly()
+        InitializeLicenseCheckFingerprint.matchSingle().method.returnEarly()
     }
 }

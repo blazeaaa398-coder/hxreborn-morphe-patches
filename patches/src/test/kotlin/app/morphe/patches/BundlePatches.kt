@@ -52,6 +52,11 @@ internal object BundlePatches {
         restoreStartupPatch,
     )
 
+    private val payloadsAssembledAtPatchTime = mapOf<Patch, Set<String>>(
+    )
+
+    fun payloadsAssembledBy(patch: Patch): Set<String> = payloadsAssembledAtPatchTime[patch].orEmpty()
+
     fun addsDex(patch: Patch): Boolean = (extensionStreamProviders.get(patch) as List<*>).isNotEmpty()
 
     fun payloadsLoadedDirectlyBy(patch: Patch): Set<String> {
@@ -70,7 +75,7 @@ internal object BundlePatches {
 
     fun payloadsLoadedBy(patch: Patch, visited: MutableSet<Patch> = mutableSetOf()): Set<String> {
         if (!visited.add(patch)) return emptySet()
-        val own = payloadsLoadedDirectlyBy(patch)
+        val own = payloadsLoadedDirectlyBy(patch) + payloadsAssembledBy(patch)
         return own + patch.dependencies.flatMap { payloadsLoadedBy(it, visited) }
     }
 }

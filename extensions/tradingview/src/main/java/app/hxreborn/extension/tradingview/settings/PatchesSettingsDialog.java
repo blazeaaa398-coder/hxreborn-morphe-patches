@@ -41,6 +41,7 @@ import android.widget.TextView;
 import app.hxreborn.extension.shared.glass.NavigationBarPage;
 import app.hxreborn.extension.shared.patchesmenu.AppliedPatchNames;
 import app.hxreborn.extension.shared.patchesmenu.MenuRestart;
+import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsDialogBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
@@ -48,6 +49,7 @@ import app.hxreborn.extension.shared.patchesmenu.SwitchChangeListener;
 import app.hxreborn.extension.tradingview.PatchSettings;
 import app.hxreborn.extension.tradingview.navigation.NavigationBarSetting;
 import app.hxreborn.extension.tradingview.navigation.NavigationPreview;
+import app.hxreborn.extension.tradingview.theme.ColorStyle;
 
 final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
 
@@ -59,9 +61,15 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
 
     private static final String IDEAS_ICON = "hx_tradingview_ic_ideas";
 
+    private static final String WATCHLIST_ICON = "hx_tradingview_ic_watchlist";
+
     private static final String FLOATING_NAVIGATION_BAR_ICON = "hx_tradingview_ic_navigation";
 
     private static final String NAVIGATION_BAR_ICON = "hx_tradingview_ic_tune";
+
+    private static final String COLOR_STYLE_ICON = "hx_tradingview_ic_colors";
+
+    private static final String BADGE_ICON = "hx_tradingview_ic_badge";
 
     private static final String REFER_ICON = "hx_tradingview_ic_refer";
 
@@ -123,10 +131,14 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         column.setOrientation(LinearLayout.VERTICAL);
         int inset = this.style.dp(SettingsStyle.SCREEN_INSET_DP);
         column.setPadding(inset, 0, inset, this.style.dp(CONTENT_BOTTOM_PADDING_DP));
+        LinearLayout appearanceCard = this.rows.card();
+        addColorStyleRow(appearanceCard);
+        addSection(column, "Appearance", appearanceCard);
         LinearLayout interfaceCard = this.rows.card();
         addSwitch(interfaceCard, COMMUNITY_ICON, AppliedPatches.HIDE_COMMUNITY_TAB, PatchSettings.HIDE_COMMUNITY_TAB);
         addSwitch(interfaceCard, BROKERS_ICON, AppliedPatches.HIDE_BROKER_UI, PatchSettings.HIDE_BROKER_UI);
         addSwitch(interfaceCard, IDEAS_ICON, AppliedPatches.HIDE_MINDS_IDEAS_TABS, PatchSettings.HIDE_MINDS_IDEAS_TABS);
+        addSwitch(interfaceCard, WATCHLIST_ICON, AppliedPatches.HIDE_WATCHLIST_BAR, PatchSettings.HIDE_WATCHLIST_BAR);
         addSwitch(interfaceCard, FLOATING_NAVIGATION_BAR_ICON, AppliedPatches.FLOATING_NAVIGATION_BAR,
                 PatchSettings.FLOATING_NAVIGATION_BAR);
         if (AppliedPatches.isApplied(AppliedPatches.FLOATING_NAVIGATION_BAR)
@@ -136,6 +148,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         }
         addSection(column, "Interface", interfaceCard);
         LinearLayout menuCard = this.rows.card();
+        addSwitch(menuCard, BADGE_ICON, AppliedPatches.SHOW_ULTIMATE_BADGE, PatchSettings.SHOW_ULTIMATE_BADGE);
         if (AppliedPatches.isApplied(AppliedPatches.HIDE_MENU_ROWS)) {
             addMenuRowSwitch(menuCard, REFER_ICON, "Hide Refer a friend", "Removes the Refer a friend row",
                     PatchSettings.HIDE_REFER_FRIEND);
@@ -163,6 +176,42 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
     @Override
     protected Collection<String> extraAppliedPatchNames() {
         return AppliedPatchNames.of(AppliedPatches.keys(), AppliedPatches::name);
+    }
+
+    private void addColorStyleRow(LinearLayout card) {
+        String patchName = AppliedPatches.name(AppliedPatches.MATERIAL_YOU_COLORS);
+        if (patchName == null) {
+            return;
+        }
+        ColorStyle style = PatchSettings.colorStyle(this.activity);
+        boolean supported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S;
+        this.rows.patchStates().report(patchName, supported && style != ColorStyle.OFF);
+        if (supported) {
+            this.rows.choiceRow(card, COLOR_STYLE_ICON, patchName, "Follows your wallpaper palette", style.label(),
+                    setting(PatchSettings.MATERIAL_YOU_COLORS, RestartPolicy.REQUIRED,
+                            () -> PatchSettings.colorStyle(this.activity)),
+                    this::showColorStylePicker);
+        }
+    }
+
+    private void showColorStylePicker(RestartSetting setting) {
+        ColorStyle[] styles = ColorStyle.values();
+        String[] labels = new String[styles.length];
+        for (int index = 0; index < styles.length; index++) {
+            labels[index] = styles[index].label();
+        }
+        AlertDialog picker = new AlertDialog.Builder(this.activity)
+            .setTitle(AppliedPatches.name(AppliedPatches.MATERIAL_YOU_COLORS))
+            .setSingleChoiceItems(labels, PatchSettings.colorStyle(this.activity).ordinal(), (dialog, index) -> {
+                PatchSettings.setColorStyle(this.activity, styles[index]);
+                dialog.dismiss();
+                refreshContent(this.scroll);
+                setting.changed();
+            })
+            .setNegativeButton(MenuStrings.text(this.activity, "hx_menu_cancel", "Cancel"), null)
+            .create();
+        picker.show();
+        styleConfirmation(picker);
     }
 
     private void openNavigationBar() {

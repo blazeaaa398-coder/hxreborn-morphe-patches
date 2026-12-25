@@ -26,12 +26,13 @@ import java.util.List;
 import java.util.Set;
 
 import android.annotation.SuppressLint;
+import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.Context;
 import android.os.Bundle;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowInsets;
-import android.widget.Button;
 import android.widget.LinearLayout;
 
 import app.hxreborn.extension.shared.glass.NavigationBarPage;
@@ -41,6 +42,7 @@ import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
 import app.hxreborn.extension.viber.PatchSettings;
+import app.hxreborn.extension.viber.chatbackup.BackupFolderUsage;
 import app.hxreborn.extension.viber.folders.StartFolder;
 
 @SuppressLint("SetTextI18n")
@@ -164,6 +166,14 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
                     () -> openEditHistory(this));
             return;
         }
+        if (setting == PatchSetting.CHAT_BACKUP_TO_FILE) {
+            this.rows.pageRow(card, setting.icon(),
+                    MenuStrings.text(this, "hx_viber_chat_backups_title", "Chat backups"),
+                    MenuStrings.text(this, "hx_viber_chat_backups_summary",
+                            "Back up and restore chats, scheduled backups"),
+                    () -> new ChatBackupsPage(this, this.style, this.rows).open());
+            return;
+        }
         if (setting == PatchSetting.HIDE_NAVIGATION_BUTTONS) {
             this.rows.choiceRow(card, setting.icon(), setting.title(this), setting.description(this),
                     setting(setting.key, setting.restartPolicy, PatchSettings::hiddenTabs),
@@ -182,8 +192,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
                 (enabled) -> {
                     PatchSettings.setEnabled(setting.key, enabled);
                     if (setting == PatchSetting.FLOATING_NAVIGATION_BAR) {
-                        card.removeAllViews();
-                        addSectionSettings(card, setting.section);
+                        refreshSection(card, setting);
                     }
                 });
         if (setting == PatchSetting.FLOATING_NAVIGATION_BAR && PatchSettings.isEnabled(setting.key)) {
@@ -202,12 +211,30 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         }
     }
 
+    private void refreshSection(LinearLayout card, PatchSetting setting) {
+        card.removeAllViews();
+        addSectionSettings(card, setting.section);
+    }
+
+    static void chooseBackupFolder(Activity activity, Runnable chosen) {
+    }
+
     private static void openNavigationBar(PatchesSettingsActivityBase menu,
             app.hxreborn.extension.shared.patchesmenu.SettingsStyle style,
             app.hxreborn.extension.shared.patchesmenu.SettingsRows rows) {
     }
 
     private static void openEditHistory(PatchesSettingsActivityBase menu) {
+    }
+
+    static BackupFolderUsage backupFolderUsage(Context context, String tree) {
+        return null;
+    }
+
+    static void backUpChats(Activity activity) {
+    }
+
+    static void restoreChats(Activity activity) {
     }
 
     @Override
@@ -284,11 +311,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     @Override
     protected AlertDialog showDialog(AlertDialog.Builder builder) {
         AlertDialog dialog = builder.show();
-        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setAllCaps(false);
-        Button negative = dialog.getButton(AlertDialog.BUTTON_NEGATIVE);
-        if (negative != null) {
-            negative.setAllCaps(false);
-        }
+        this.style.styleDialog(dialog);
         return dialog;
     }
 

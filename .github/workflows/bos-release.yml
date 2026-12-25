@@ -19,6 +19,68 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew :patches:buildAndroid generatePatchesList --no-daemon
+      - name: Verify BOS defaults
+        run: |
+          python3 - <<'PY'
+          import json, zipfile
+          d = json.load(open("patches-list.json"))
+          def pkgs(p):
+              return [c["packageName"] for c in p.get("compatiblePackages") or []]
+          allpkgs = {x for p in d["patches"] for x in pkgs(p)}
+          print("version", d.get("version"), "patches", len(d["patches"]), "packages", len(allpkgs))
+          assert d.get("version") == "1.111.1"
+          assert "com.community.oneroom" not in allpkgs
+          assert "com.community.mbox.tv" not in allpkgs
+          checks = [
+              ("Amazon wishlist sync", "com.keepa.mobile", False),
+              ("Multiple accounts", "com.keepa.mobile", False),
+              ("GmsCore support", "com.deepseek.chat", False),
+              ("Switch between saved accounts", "com.deepseek.chat", False),
+              ("GmsCore support", "de.mobilesoftwareag.clevertanken", False),
+              ("Disable tracking", "de.mobilesoftwareag.clevertanken", True),
+              ("Allow mock locations", "com.digitalindiacorporation.datalake", False),
+              ("Enable guest mode", "ch.protonvpn.android", False),
+              ("Split tunneling rules", "ch.protonvpn.android", True),
+              ("Unlock split tunneling", "ch.protonvpn.android", True),
+              ("Disable telemetry", "ch.protonvpn.android", True),
+              ("AMOLED dark theme", "ch.protonvpn.android", False),
+              ("Hide Club popups", "com.tippingcanoe.peppernl", True),
+              ("Hide deal page prompts", "com.tippingcanoe.peppernl", True),
+              ("Hide deal suggestions", "com.tippingcanoe.peppernl", True),
+              ("Randomize hardware ID", "com.tippingcanoe.peppernl", True),
+              ("Mark alerts read on open", "com.tippingcanoe.peppernl", False),
+              ("Floating navigation bar", "com.tradingview.tradingviewapp", False),
+              ("Floating navigation bar", "com.alibaba.aliexpresshd", False),
+              ("Material You colors", "com.tradingview.tradingviewapp", True),
+              ("Show Ultimate badge", "com.tradingview.tradingviewapp", True),
+              ("Disable background logging", "im.thebot.messenger", True),
+              ("Automatic link checks and Wayback copies", "io.raindrop.raindropio", False),
+              ("Remove Facebook and AdMob trackers", "com.microsoft.office.outlook", True),
+              ("GmsCore support", "com.microsoft.office.outlook", False),
+              ("Disable tracking", "com.meetup", True),
+          ]
+          for name, pkg, want in checks:
+              got = [p["default"] for p in d["patches"] if p["name"] == name and pkg in pkgs(p)]
+              assert got == [want], (name, pkg, got, want)
+          def targets(pkg):
+              out = set()
+              for p in d["patches"]:
+                  for c in p.get("compatiblePackages") or []:
+                      if c["packageName"] == pkg:
+                          out |= {t["version"] for t in c.get("targets") or []}
+              return out
+          assert {"8.22.05", "8.23.02"} <= targets("com.tippingcanoe.peppernl"), targets("com.tippingcanoe.peppernl")
+          assert {"5.22.3.0", "5.22.38.0"} <= targets("ch.protonvpn.android"), targets("ch.protonvpn.android")
+          import glob
+          mpp = [x for x in glob.glob("patches/build/libs/patches-*.mpp") if "sources" not in x and "javadoc" not in x]
+          assert len(mpp) == 1, mpp
+          z = zipfile.ZipFile(mpp[0])
+          for term in (b"aoneroom", b"dashhook", b"oneroom", b"mbox.tv"):
+              hits = [n for n in z.namelist() if term in z.read(n).lower()]
+              assert not hits, (term, hits)
+          print("BOS defaults ok, no MovieBox strings in", mpp[0])
+          PY
+          ls -l patches/build/libs/*.mpp
       - name: Create release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -29,5 +91,5 @@ jobs:
           test -n "$MPP"
           gh release create "v$VERSION" "$MPP" patches-list.json \
             --title "BOS v$VERSION" \
-            --notes "BOS fork build of v$VERSION with security/privacy fixes. See BOS-AUDIT.md / BOS-SECURITY.md if present." \
+            --notes "BOS fork build of upstream hxreborn v1.111.0 as v$VERSION. MovieBox removed entirely (16 patches and dashhook.dex). BOS privacy defaults preserved; Keepa Amazon wishlist sync and Multiple accounts, CleverTanken and DeepSeek GmsCore, DataLake Allow mock locations, Proton VPN Enable guest mode, Pepper Mark alerts read on open and TradingView/AliExpress Floating navigation bar default off. Outlook/Meetup/shared-glass unchanged from v1.108.2. See BOS-AUDIT.md. Not device-tested." \
             || gh release upload "v$VERSION" "$MPP" patches-list.json --clobber

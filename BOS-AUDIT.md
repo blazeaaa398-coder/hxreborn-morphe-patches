@@ -113,3 +113,40 @@ custom themes default=false, Summarize AI switch default off, and
 the Remove Facebook and AdMob trackers patch default on. Proton
 extension and SpoofSignature fail-open changes are untouched. Do not
 re-apply Outlook/shared-glass changes without a device test.
+
+## Update to upstream v1.111.0 as BOS v1.111.1 (2026-12-25)
+
+Tree = upstream v1.111.0 (203ab4056175) merged with the BOS delta from
+v1.108.2 (merge base 512fa07a; 119 BOS files, 12 overlapping files merged).
+Outlook extension, Meetup and shared-glass paths are byte-identical to
+v1.108.2; upstream did not change them. Shared patches-menu upstream
+changes were taken, with the BOS update-checker default kept off
+(`updateCheckEnabled = false`).
+
+MovieBox is removed entirely: `extensions/moviebox`,
+`patches/.../moviebox` and `movieboxtv` (16 patches for
+`com.community.oneroom` / `com.community.mbox.tv`), the
+`moviebox/dashhook.dex` binary and resources, and the MOVIEBOX /
+MOVIEBOX_TV compatibility entries. Historical mentions remain in
+CHANGELOG/README/NOTICE and .github triage scripts only.
+
+New default-off (opt-in) on top of all preserved BOS defaults:
+Keepa `Amazon wishlist sync` and `Multiple accounts`, CleverTanken
+`GmsCore support`, DataLake `Allow mock locations`, Proton VPN
+`Enable guest mode`, Pepper `Mark alerts read on open` (state-changing
+network action), and TradingView/AliExpress `Floating navigation bar`
+(upstream flipped them on; BOS keeps floating bars opt-in).
+DeepSeek `GmsCore support` stays off and account switching was already
+off. TradingView `Material You colors`, `Show Ultimate badge` and the
+Hide Community/Minds/watchlist patches stay on: local UI only, the
+first two start only after an in-app switch. New `Disable tracking`
+patches stay on. Pepper `Hide Club popups` / `Hide deal page prompts`
+/ `Hide deal suggestions` and Proton VPN `Split tunneling rules` /
+`Unlock split tunneling` / `Disable telemetry` are on.
+
+Host audit: the only new http(s) hosts in upstream v1.111.0 versus BOS
+v1.108.2 were inside the removed `dashhook.dex`
+(tv/h5-api.aoneroom.com, moviebox01.com, ipinfo.io) and Amazon in the
+Keepa wishlist-sync payload, which is now default-off. CandyCrush
+native libraries were reorganised per ABI by upstream; no new hosts.
+Not device-tested.

@@ -20,6 +20,11 @@ internal val viberDisableAiFeaturesExtensionPatch = patch {
     extendWithLicensed("extensions/hxreborn/viber-disable-ai-features.mpe")
 }
 
+internal val viberCompactChatGptRepliesExtensionPatch = patch {
+    dependsOn(viberSettingsExtensionPatch)
+    extendWithLicensed("extensions/hxreborn/viber-compact-chatgpt-replies.mpe")
+}
+
 internal val viberFilterBusinessChatsExtensionPatch = patch {
     dependsOn(viberSettingsExtensionPatch)
     extendWithLicensed("extensions/hxreborn/viber-filter-business-chats.mpe")
@@ -67,6 +72,11 @@ internal val viberUnfiledChatsExtensionPatch = patch {
     extendWithLicensed("extensions/hxreborn/viber-unfiled-chats.mpe")
 }
 
+internal val viberHideFolderedGroupsExtensionPatch = patch {
+    dependsOn(viberSettingsExtensionPatch)
+    extendWithLicensed("extensions/hxreborn/viber-hide-foldered-groups.mpe")
+}
+
 internal val viberIgnoreAccentsInContactSearchExtensionPatch = patch {
     dependsOn(viberSettingsExtensionPatch)
     extendWithLicensed("extensions/hxreborn/viber-ignore-accents-in-contact-search.mpe")
@@ -75,4 +85,9 @@ internal val viberIgnoreAccentsInContactSearchExtensionPatch = patch {
 internal val viberFloatingNavigationBarExtensionPatch = patch {
     dependsOn(viberSettingsExtensionPatch, sharedGlassNavigationExtensionPatch)
     extendWithLicensed("extensions/hxreborn/viber-floating-navigation-bar.mpe")
+}
+
+internal val viberChatBackupToFileExtensionPatch = patch {
+    dependsOn(viberSettingsExtensionPatch, sharedDocumentPickerExtensionPatch)
+    extendWithLicensed("extensions/hxreborn/viber-chat-backup-to-file.mpe")
 }

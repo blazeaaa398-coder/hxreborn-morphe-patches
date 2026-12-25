@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.107.0** (`main`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**822 patches** across **248 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.111.0** (`main`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**913 patches** across **263 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -18,6 +18,7 @@
 | <a id="1weather-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/oneweather/misc/telemetry/DisableTrackingPatch.kt) | Stops installs, sessions and in-app events from reaching AppsFlyer. |
 | <a id="1weather-hide-shorts"></a>[**Hide Shorts**](patches/src/main/kotlin/app/morphe/patches/oneweather/misc/shorts/HideShortsPatch.kt) | Hides the 1Weather Shorts card from the Today screen. |
 | <a id="1weather-hide-skyla"></a>[**Hide Skyla**](patches/src/main/kotlin/app/morphe/patches/oneweather/misc/skyla/HideSkylaPatch.kt) | Hides the Skyla AI assistant, its prompts and the Summarize buttons. |
+| <a id="1weather-hide-sponsored-stories-and-promos"></a>[**Hide sponsored stories and promos**](patches/src/main/kotlin/app/morphe/patches/oneweather/misc/sponsored/HideSponsoredStoriesPatch.kt) | Hides the sponsored stories feed and the promo card carousel from the Today screen. |
 | <a id="1weather-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/oneweather/misc/premium/UnlockPremiumPatch.kt) | Unlocks premium and removes ads. |
 
 ---
@@ -79,7 +80,7 @@
 
 | Patch | Details |
 |---|---|
-| <a id="air-explorer-remove-pro-promotion"></a>[**Remove Pro promotion**](patches/src/main/kotlin/app/morphe/patches/airexplorer/misc/ads/RemoveProPromotionPatch.kt) | Removes the Pro promotion from the file browser. |
+| <a id="air-explorer-remove-pro-promotion"></a>[**Remove Pro promotion**](patches/src/main/kotlin/app/morphe/patches/airexplorer/misc/ads/RemoveProPromotionPatch.kt) | Removes the Pro promotion from the file browser, accounts, transfers and sync pages. |
 
 ---
 
@@ -89,11 +90,12 @@
 
 **Supported versions:**
 
-| 8.22.0 |
-| :---: |
+| 8.22.0 | 8.23.0 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
+| <a id="airbrush-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/airbrush/misc/tracking/DisableTrackingPatch.kt) | Stops Adjust from collecting attribution data. |
 | <a id="airbrush-gmscore-support"></a>**GmsCore support** | Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed. |
 | <a id="airbrush-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/airbrush/misc/premium/UnlockPremiumPatch.kt) | Unlocks Premium video filters and removes ads, upgrade prompts and the ad consent form. |
 
@@ -128,13 +130,15 @@
 
 | Patch | Details |
 |---|---|
+| <a id="aliexpress-choose-checkout-currency"></a>[**Choose checkout currency**](patches/src/main/kotlin/app/morphe/patches/aliexpress/misc/checkout/ChooseCheckoutCurrencyPatch.kt) | Sends checkout and payment requests in the currency you pick and keeps the rest of the app in yours. Starts after you pick one in the Patches menu. |
 | <a id="aliexpress-claim-gogo-match-check-in"></a>[**Claim GoGo Match check-in**](patches/src/main/kotlin/app/morphe/patches/aliexpress/misc/gogomatch/ClaimGoGoMatchCheckInPatch.kt) | Claims the GoGo Match daily check-in reward when the app opens. Starts after you turn it on in the Patches menu. |
+| <a id="aliexpress-clone-app"></a>[**Clone app**](patches/src/main/kotlin/app/morphe/patches/aliexpress/misc/clone/CloneAppPatch.kt) | Changes the app package name to allow installing AliExpress multiple times. By default ".clone1" is appended to the package name. Each cloned install must use a unique package name.<br><sub>Options: Package name, App name</sub> |
 | <a id="aliexpress-collect-daily-coins"></a>[**Collect daily coins**](patches/src/main/kotlin/app/morphe/patches/aliexpress/misc/coins/CollectDailyCoinsPatch.kt) | Checks in for Daily coins and completes browse tasks when the app opens. Browse tasks pause when you leave the app and resume when you return. Starts after you turn it on in the Patches menu. |
 | <a id="aliexpress-disable-analytics"></a>[**Disable analytics**](patches/src/main/kotlin/app/morphe/patches/aliexpress/misc/analytics/DisableAnalyticsPatch.kt) | Stops usage statistics and affiliate link reports. |
 | <a id="aliexpress-disable-update-prompts"></a>[**Disable update prompts**](patches/src/main/kotlin/app/morphe/patches/aliexpress/misc/updates/DisableUpdatePromptsPatch.kt) | Removes automatic update dialogs. The Version row in Settings still checks manually. |
 | <a id="aliexpress-enable-image-saving"></a>[**Enable image saving**](patches/src/main/kotlin/app/morphe/patches/aliexpress/misc/images/EnableImageSavingPatch.kt) | Shows a save button on full-screen product and review photos. |
 | <a id="aliexpress-fix-dark-mode"></a>[**Fix dark mode**](patches/src/main/kotlin/app/morphe/patches/aliexpress/misc/theme/DarkThemePatch.kt) | Fixes the screens and web pages the built-in Dark mode leaves white. Requires Android 10 or later. |
-| <a id="aliexpress-floating-navigation-bar"></a>[**Floating navigation bar**](patches/src/main/kotlin/app/morphe/patches/aliexpress/layout/navigation/FloatingNavigationBarPatch.kt) | Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
+| <a id="aliexpress-floating-navigation-bar"></a>[**Floating navigation bar**](patches/src/main/kotlin/app/morphe/patches/aliexpress/layout/navigation/FloatingNavigationBarPatch.kt) | Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later. Starts after you turn it on in the Patches menu. |
 | <a id="aliexpress-gmscore-support"></a>**GmsCore support** | Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed. |
 | <a id="aliexpress-hide-navigation-buttons"></a>[**Hide navigation buttons**](patches/src/main/kotlin/app/morphe/patches/aliexpress/layout/navigation/HideNavigationButtonsPatch.kt) | Hides the chosen tabs from the bottom bar. |
 | <a id="aliexpress-remove-bundle-deals"></a>[**Remove bundle deals**](patches/src/main/kotlin/app/morphe/patches/aliexpress/search/RemoveBundleDealsPatch.kt) | Removes Bundle deals listings from search results and product feeds, plus the Bundle deals box and tile on Home, and the SuperDeals tile, which has its own switch. |
@@ -195,6 +199,7 @@
 
 | Patch | Details |
 |---|---|
+| <a id="aloa-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/aloa/misc/tracking/DisableTrackingPatch.kt) | Stops Adjust, PostHog and Firebase from collecting usage data. |
 | <a id="aloa-gmscore-support"></a>**GmsCore support** | Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed. |
 | <a id="aloa-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/aloa/misc/premium/UnlockPremiumPatch.kt) | Unlocks conversations, tutor lessons and roadmaps. |
 
@@ -226,6 +231,7 @@
 
 | Patch | Details |
 |---|---|
+| <a id="anytracker-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/anytracker/misc/tracking/DisableTrackingPatch.kt) | Stops Firebase Analytics and Crashlytics from collecting usage data and crash reports. |
 | <a id="anytracker-unlock-platinum"></a>[**Unlock Platinum**](patches/src/main/kotlin/app/morphe/patches/anytracker/misc/premium/UnlockPlatinumPatch.kt) | Unlocks the Platinum plan with unlimited tracked items, every-minute updates, widgets, watchlists and backups. |
 
 ---
@@ -340,6 +346,7 @@
 | <a id="athan-dark-theme"></a>[**Dark theme**](patches/src/main/kotlin/app/morphe/patches/athan/misc/theme/DarkThemePatch.kt) | Shows the app in dark colors when the system dark theme is on. |
 | <a id="athan-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/athan/misc/tracking/DisableTrackingPatch.kt) | Stops usage events from reaching Firebase and Facebook, and disables Crashlytics and Firebase performance monitoring. |
 | <a id="athan-gmscore-support"></a>**GmsCore support** | Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed. |
+| <a id="athan-hide-home-promo-cards"></a>[**Hide home promo cards**](patches/src/main/kotlin/app/morphe/patches/athan/misc/home/HideHomePromoCardsPatch.kt) | Hides the sponsored card, the Remove ads banner, and the Google Calendar and notification settings prompts on the home screen. |
 | <a id="athan-remove-ads"></a>[**Remove ads**](patches/src/main/kotlin/app/morphe/patches/athan/ads/RemoveAdsPatch.kt) | Removes banner, native, app open and interstitial ads, including the ad shown before sharing. |
 | <a id="athan-remove-promotions"></a>[**Remove promotions**](patches/src/main/kotlin/app/morphe/patches/athan/misc/promotion/RemovePromotionsPatch.kt) | Removes the Athan Academy banner in the Quran tab, and the Academy popup and teacher feedback bar in the chapter reader. |
 | <a id="athan-save-images-to-gallery"></a>[**Save images to gallery**](patches/src/main/kotlin/app/morphe/patches/athan/misc/share/SaveImagesToGalleryPatch.kt) | Adds a Save to gallery option to the share sheet of verse, dua and greeting card images. Requires Android 10 or newer. |
@@ -353,11 +360,12 @@
 
 **Supported versions:**
 
-| 2.0.2 | 2.0.3 | 2.0.4 |
-| :---: | :---: | :---: |
+| 2.0.3 | 2.0.4 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
+| <a id="atlomaps-remove-rating-prompt"></a>[**Remove rating prompt**](patches/src/main/kotlin/app/morphe/patches/atlomaps/misc/rating/RemoveRatingPromptPatch.kt) | Removes the "Rate AtloMaps" dialog the app opens after a few starts. |
 | <a id="atlomaps-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/atlomaps/misc/premium/UnlockPremiumPatch.kt) | Unlocks the custom map sources, navigation settings and backup restore. Premium map packages are not included. |
 
 ---
@@ -398,8 +406,8 @@
 
 **Supported versions:**
 
-| 26.43.17 | 26.45.08 | 26.49.03 |
-| :---: | :---: | :---: |
+| 26.45.08 | 26.49.03 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -445,11 +453,12 @@
 
 **Supported versions:**
 
-| 8.11.4 | 8.12.1 | 8.13.0 |
-| :---: | :---: | :---: |
+| 8.12.1 | 8.13.0 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
+| <a id="audiomack-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/audiomack/misc/tracking/DisableTrackingPatch.kt) | Stops Crashlytics, Firebase Sessions and AppsFlyer from collecting usage data. |
 | <a id="audiomack-export-downloaded-songs"></a>[**Export downloaded songs**](patches/src/main/kotlin/app/morphe/patches/audiomack/misc/downloads/ExportDownloadedSongsPatch.kt) | Adds Save to device and Share file to the menu of downloaded songs. Saves songs to Music/Audiomack as Artist - Title, with their tags and cover art. Requires Android 10 or later. |
 | <a id="audiomack-gmscore-support"></a>**GmsCore support** | Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed. |
 | <a id="audiomack-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/audiomack/misc/premium/UnlockPremiumPatch.kt) | Unlocks Plus features. Region-limited songs are still restricted. |
@@ -516,7 +525,7 @@
 | <a id="bereal-remove-late-label"></a>[**Remove late label**](patches/src/main/kotlin/app/morphe/patches/bereal/misc/late/RemoveLateLabelPatch.kt) | Replaces the late label on friends' BeReals with how long ago they posted. |
 | <a id="bereal-remove-promotions"></a>[**Remove promotions**](patches/src/main/kotlin/app/morphe/patches/bereal/misc/promos/RemovePromotionsPatch.kt) | Removes Recap cards, the "How's BeReal?" review prompt, the profile completion card, the notifications banner and the music tooltip. |
 | <a id="bereal-remove-streak-prompts"></a>[**Remove streak prompts**](patches/src/main/kotlin/app/morphe/patches/bereal/misc/streak/RemoveStreakPromptsPatch.kt) | Removes the offers to recover your streak and the Save your streak sheet. Your streak count doesn't change. |
-| <a id="bereal-remove-update-prompts"></a>[**Remove update prompts**](patches/src/main/kotlin/app/morphe/patches/bereal/misc/update/RemoveUpdatePromptsPatch.kt) | Removes BeReal's required and suggested update dialogs and the Play Store update prompt. |
+| <a id="bereal-remove-update-prompts"></a>[**Remove update prompts**](patches/src/main/kotlin/app/morphe/patches/bereal/misc/update/RemoveUpdatePromptsPatch.kt) | Removes BeReal's required and suggested update dialogs, the Play Store update prompt and the Update BeReal notification. |
 | <a id="bereal-remove-watermark"></a>[**Remove watermark**](patches/src/main/kotlin/app/morphe/patches/bereal/misc/download/RemoveWatermarkPatch.kt) | Saves downloaded BeReals at full size without the BeReal logo. |
 | <a id="bereal-save-friends-bereals"></a>[**Save friends' BeReals**](patches/src/main/kotlin/app/morphe/patches/bereal/misc/download/SaveFriendsBeRealsPatch.kt) | Adds Download to the 3-dot menu of friends' BeReals in the feed and on the RealMoji screen. |
 | <a id="bereal-show-friends-posts-before-posting"></a>[**Show friends' posts before posting**](patches/src/main/kotlin/app/morphe/patches/bereal/misc/blur/ShowFriendsPostsPatch.kt) | Shows friends' BeReals in My Friends and Friends of Friends before you post your own. |
@@ -534,6 +543,7 @@
 
 | Patch | Details |
 |---|---|
+| <a id="bettersleep-skip-rating-screens"></a>[**Skip rating screens**](patches/src/main/kotlin/app/morphe/patches/bettersleep/misc/rate/SkipRatingScreensPatch.kt) | Skips the screens asking you to rate a SleepTale, meditation or SleepMoves session after it ends. |
 | <a id="bettersleep-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/bettersleep/misc/premium/UnlockPremiumPatch.kt) | Unlocks all premium content and skips the free trial screen. |
 
 ---
@@ -566,6 +576,7 @@
 | Patch | Details |
 |---|---|
 | <a id="bittorrent-amoled-dark-theme"></a>[**AMOLED dark theme**](patches/src/main/kotlin/app/morphe/patches/bittorrent/misc/theme/AmoledThemePatch.kt) | Adds a setting that makes dialogs, snackbars, buttons and cards pure black in dark mode. |
+| <a id="bittorrent-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/bittorrent/misc/tracking/DisableTrackingPatch.kt) | Stops Firebase Analytics from collecting usage data and keeps Crashlytics and Firebase Sessions off. |
 | <a id="bittorrent-fix-screen-insets"></a>[**Fix screen insets**](patches/src/main/kotlin/app/morphe/patches/bittorrent/layout/insets/FixScreenInsetsPatch.kt) | Keeps main screens and settings clear of system bars and display cutouts on Android 17. |
 | <a id="bittorrent-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/bittorrent/misc/premium/UnlockPremiumPatch.kt) | Unlocks Pro settings and removes ads. |
 
@@ -594,8 +605,8 @@
 
 **Supported versions:**
 
-| 2.2.9 | 2.3.5 | 2.3.6 |
-| :---: | :---: | :---: |
+| 2.3.5 | 2.3.6 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -689,6 +700,7 @@
 
 | Patch | Details |
 |---|---|
+| <a id="brain-out-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/brainout/tracking/DisableTrackingPatch.kt) | Stops Firebase Analytics, Crashlytics, Firebase Sessions and Adjust from collecting usage data. |
 | <a id="brain-out-remove-ads"></a>[**Remove ads**](patches/src/main/kotlin/app/morphe/patches/brainout/ads/RemoveAdsPatch.kt) | Removes banner, native, interstitial, splash and rewarded ads. Actions that waited on an ad run immediately. |
 
 ---
@@ -729,6 +741,7 @@
 | <a id="candy-crush-saga-remove-ad-offers"></a>[**Remove ad offers**](patches/src/main/kotlin/app/morphe/patches/candycrushsaga/ads/offers/RemoveAdOffersPatch.kt) | Removes offers to watch an ad for extra moves, lives or boosters. |
 | <a id="candy-crush-saga-remove-offer-pop-ups"></a>[**Remove offer pop-ups**](patches/src/main/kotlin/app/morphe/patches/candycrushsaga/layout/popups/RemoveOfferPopupsPatch.kt) | Removes pop-ups selling bundles, passes and limited-time offers. |
 | <a id="candy-crush-saga-remove-rating-prompts"></a>[**Remove rating prompts**](patches/src/main/kotlin/app/morphe/patches/candycrushsaga/misc/rating/RemoveRatingPromptsPatch.kt) | Removes prompts asking to rate the game after a level. |
+| <a id="candy-crush-saga-toggle-events"></a>[**Toggle events**](patches/src/main/kotlin/app/morphe/patches/candycrushsaga/misc/events/ToggleEventsPatch.kt) | Adds an Events switch to Settings &gt; Features. Turning it on brings races, quests and leagues back on the next game start. |
 | <a id="candy-crush-saga-unlimited-lives"></a>[**Unlimited lives**](patches/src/main/kotlin/app/morphe/patches/candycrushsaga/misc/lives/UnlimitedLivesPatch.kt) | Adds 24 hours of unlimited lives every time the game starts. |
 | <a id="candy-crush-saga-unlock-booster-slots"></a>[**Unlock booster slots**](patches/src/main/kotlin/app/morphe/patches/candycrushsaga/misc/slots/UnlockBoosterSlotsPatch.kt) | Unlocks all booster slots from the first level. |
 
@@ -781,8 +794,8 @@
 
 **Supported versions:**
 
-| 2.1.1 | 2.1.3 | 2.1.4 |
-| :---: | :---: | :---: |
+| 2.1.3 | 2.1.4 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -882,8 +895,12 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="chollometro-exact-times"></a>**Exact times** | Shows the date and time on deals, discussions and comments instead of how long ago they were posted. |
 | <a id="chollometro-filter-deals"></a>**Filter deals** | Hides deals by keyword, store, member, category, price, temperature, expiry or in-store availability, using rules you set in the patches menu. |
 | <a id="chollometro-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
+| <a id="chollometro-hide-club-popups"></a>**Hide Club popups** | Removes the Club points popups after voting and the visit challenge popup on the home screen. |
+| <a id="chollometro-hide-deal-page-prompts"></a>**Hide deal page prompts** | Removes the Never miss a deal alert suggestions and the vote prompt from deal pages. |
+| <a id="chollometro-hide-deal-suggestions"></a>**Hide deal suggestions** | Removes the You may also like section from deal pages. |
 | <a id="chollometro-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="chollometro-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
+| <a id="chollometro-mark-alerts-read-on-open"></a>**Mark alerts read on open** | Marks the Alerts list as read each time you open it, as its Mark all as read button does. |
 | <a id="chollometro-material-3-loading-indicator"></a>**Material 3 loading indicator** | Shows morphing Material 3 Expressive shapes while pages and lists load. |
 | <a id="chollometro-material-3-switches"></a>**Material 3 switches** | Styles in-app switches as Material 3 switches. |
 | <a id="chollometro-material-you-accent"></a>**Material You accent** | Adds an accent colour setting to use your system palette on Android 12 and later. |
@@ -911,6 +928,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | Patch | Details |
 |---|---|
 | <a id="citra-remove-ads"></a>[**Remove ads**](patches/src/main/kotlin/app/morphe/patches/citra/ads/RemoveAdsPatch.kt) | Removes ads during onboarding, browsing, and game launch. Shows a one-time note about Azahar on first launch. |
+| <a id="citra-remove-startup-prompts"></a>[**Remove startup prompts**](patches/src/main/kotlin/app/morphe/patches/citra/prompts/RemoveStartupPromptsPatch.kt) | Skips the maintenance and forced update screens that a server flag can raise, and removes the rate and Telegram prompts at launch. |
 
 ---
 
@@ -920,12 +938,29 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 9.16.0 | 9.18.0 | 9.20.0 |
-| :---: | :---: | :---: |
+| 9.18.0 | 9.20.0 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
 | <a id="classdojo-unlock-progress-reports"></a>[**Unlock progress reports**](patches/src/main/kotlin/app/morphe/patches/classdojo/misc/reports/UnlockProgressReportsPatch.kt) | Unlocks detailed progress statistics. Date and points filters keep their existing limits. Report limits can return after in-app updates. |
+
+---
+
+## clever-tanken (de.mobilesoftwareag.clevertanken)
+
+<img src="https://publicmetadata.co.uk/de.mobilesoftwareag.clevertanken" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 8.5.0 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="clever-tanken-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/clevertanken/misc/tracking/DisableTrackingPatch.kt) | Stops Firebase Analytics, Crashlytics, Facebook and Netcheck from collecting usage and network data. Skips the consent screen without accepting anything, and hides the Netcheck request and switch. |
+| <a id="clever-tanken-gmscore-support"></a>[**GmsCore support**](patches/src/main/kotlin/app/morphe/patches/clevertanken/misc/gms/GmsCoreSupportPatch.kt) | Shows the map and its price markers through GmsCore. Requires GmsCore for the device's architecture. The position dot also needs GmsCore to have precise location access all the time. Price alerts keep using Google Play Services. |
+| <a id="clever-tanken-remove-ads"></a>[**Remove ads**](patches/src/main/kotlin/app/morphe/patches/clevertanken/ads/RemoveAdsPatch.kt) | Removes ads from the station lists and news, sponsored pins from the map, the ad-free offer, recommended apps and rating requests. |
 
 ---
 
@@ -950,8 +985,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 5.2.1 | 5.2.0 | 5.1.4 |
-| :---: | :---: | :---: |
+| 5.2.1 | 5.2.0 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1037,8 +1072,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 2.7.8 | 2.7.9 | 2.8.1 | 2.8.3 |
-| :---: | :---: | :---: | :---: |
+| 2.8.1 | 2.8.3 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1065,6 +1100,21 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 ---
 
+## DataLake 3.0 (com.digitalindiacorporation.datalake)
+
+<img src="https://publicmetadata.co.uk/com.digitalindiacorporation.datalake" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 🧪&nbsp;1.0.36 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="datalake-3-0-allow-mock-locations"></a>[**Allow mock locations**](patches/src/main/kotlin/app/morphe/patches/datalake/misc/mocklocation/AllowMockLocationsPatch.kt) | Removes the Developer Mode Enabled prompt and the mock location warning. |
+
+---
+
 ## Dealabs (com.dealabs.apps.android)
 
 <img src="https://publicmetadata.co.uk/com.dealabs.apps.android" width="48" height="48" align="top" alt="">
@@ -1086,8 +1136,12 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="dealabs-exact-times"></a>**Exact times** | Shows the date and time on deals, discussions and comments instead of how long ago they were posted. |
 | <a id="dealabs-filter-deals"></a>**Filter deals** | Hides deals by keyword, store, member, category, price, temperature, expiry or in-store availability, using rules you set in the patches menu. |
 | <a id="dealabs-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
+| <a id="dealabs-hide-club-popups"></a>**Hide Club popups** | Removes the Club points popups after voting and the visit challenge popup on the home screen. |
+| <a id="dealabs-hide-deal-page-prompts"></a>**Hide deal page prompts** | Removes the Never miss a deal alert suggestions and the vote prompt from deal pages. |
+| <a id="dealabs-hide-deal-suggestions"></a>**Hide deal suggestions** | Removes the You may also like section from deal pages. |
 | <a id="dealabs-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="dealabs-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
+| <a id="dealabs-mark-alerts-read-on-open"></a>**Mark alerts read on open** | Marks the Alerts list as read each time you open it, as its Mark all as read button does. |
 | <a id="dealabs-material-3-loading-indicator"></a>**Material 3 loading indicator** | Shows morphing Material 3 Expressive shapes while pages and lists load. |
 | <a id="dealabs-material-3-switches"></a>**Material 3 switches** | Styles in-app switches as Material 3 switches. |
 | <a id="dealabs-material-you-accent"></a>**Material You accent** | Adds an accent colour setting to use your system palette on Android 12 and later. |
@@ -1109,48 +1163,51 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 2.10.1 |
+| 2.10.4 |
 | :---: |
 
 | Patch | Details |
 |---|---|
-| <a id="deepseek-amoled-dark-theme"></a>[**AMOLED dark theme**](patches/src/main/kotlin/app/morphe/patches/deepseek/misc/theme/AmoledThemePatch.kt) | Replaces the dark theme page background with pure black on the chat, drawer and welcome pages and leaves settings pages dark grey. The dark launch screen is black whatever the menu switch says, because the switch controls only the chat and drawer pages. |
-| <a id="deepseek-animated-reply-text-wave"></a>[**Animated reply text wave**](patches/src/main/kotlin/app/morphe/patches/deepseek/chat/textwave/AnimatedReplyTextWavePatch.kt) | Sweeps a moving light band across neutral-coloured chat text such as replies. Adds a Wave speed row with Slow, Normal and Fast. Stops in battery saver and when animations are off. |
-| <a id="deepseek-attach-long-pasted-text-as-a-file"></a>[**Attach long pasted text as a file**](patches/src/main/kotlin/app/morphe/patches/deepseek/chat/longpaste/AttachLongPastedTextPatch.kt) | Attaches text pasted into the message box as a TXT file chip when it is 10,000 characters or more and within the model input limit. |
-| <a id="deepseek-chat-wallpaper"></a>[**Chat wallpaper**](patches/src/main/kotlin/app/morphe/patches/deepseek/misc/wallpaper/ChatWallpaperPatch.kt) | Shows a picture of your choice behind the chat and sign in pages. A visibility slider blends it with the page color and a fit row places it on the full screen, the top half or the bottom half. On tablets the sidebar sits on the picture too. Settings pages keep their solid color. |
-| <a id="deepseek-choose-launcher-icon"></a>[**Choose launcher icon**](patches/src/main/kotlin/app/morphe/patches/deepseek/misc/launchericon/ChooseLauncherIconPatch.kt) | Adds a Choose launcher icon row to the patches menu with Default, Blue, Dark and Black choices. |
-| <a id="deepseek-clear-old-cached-images"></a>[**Clear old cached images**](patches/src/main/kotlin/app/morphe/patches/deepseek/misc/cache/ClearOldCachedImagesPatch.kt) | Deletes cached images and chart renders that are older than 3, 7 or 30 days when DeepSeek starts. Adds a Storage section with an age row to the patches menu. The cleanup runs at most once a day, so a changed age applies after the next daily cleanup. |
-| <a id="deepseek-continue-paused-replies-automatically"></a>[**Continue paused replies automatically**](patches/src/main/kotlin/app/morphe/patches/deepseek/chat/autocontinue/ContinuePausedRepliesAutomaticallyPatch.kt) | Taps Continue for you when the server stops a long reply early, up to five times per reply. Stopping a reply yourself still stops it. |
-| <a id="deepseek-copy-reply-as-markdown"></a>[**Copy reply as Markdown**](patches/src/main/kotlin/app/morphe/patches/deepseek/chat/menu/markdown/CopyReplyAsMarkdownPatch.kt) | Adds a Copy as Markdown row to the long-press menu of a reply. Copies the reply with its Markdown formatting and removes citation markers. Shows a Copied toast below Android 13. |
-| <a id="deepseek-copy-reply-reasoning"></a>[**Copy reply reasoning**](patches/src/main/kotlin/app/morphe/patches/deepseek/chat/menu/reasoning/CopyReplyReasoningPatch.kt) | Adds a Copy reasoning row to the long-press menu of a reply that has a thinking block. Copies the reasoning text. Shows a Copied toast below Android 13. |
-| <a id="deepseek-custom-accent-color"></a>[**Custom accent color**](patches/src/main/kotlin/app/morphe/patches/deepseek/misc/theme/accent/CustomAccentColorPatch.kt) | Replaces the stock blue on buttons and chips with a preset color you pick, in light and dark mode. |
-| <a id="deepseek-custom-assistant-avatar"></a>[**Custom assistant avatar**](patches/src/main/kotlin/app/morphe/patches/deepseek/layout/avatar/CustomAssistantAvatarPatch.kt) | Shows the DeepSeek whale or your own picture beside assistant replies, with rows to choose and remove the picture. Off keeps the stock look. |
-| <a id="deepseek-custom-home-greeting"></a>[**Custom home greeting**](patches/src/main/kotlin/app/morphe/patches/deepseek/misc/greeting/CustomHomeGreetingPatch.kt) | Replaces the greeting on the empty chat home with your own text. Keeps the stock greeting while the text is empty. |
-| <a id="deepseek-custom-instructions"></a>[**Custom instructions**](patches/src/main/kotlin/app/morphe/patches/deepseek/chat/instructions/AddCustomInstructionsToNewChatsPatch.kt) | Adds your text before the first message of each new chat. It shows in that message. Sends the stock message while the text is empty. |
-| <a id="deepseek-custom-user-message-color"></a>[**Custom user message color**](patches/src/main/kotlin/app/morphe/patches/deepseek/chat/bubble/CustomUserMessageColorPatch.kt) | Recolors the bubble behind your own messages, the fade on long messages and the font size preview for light and dark themes and picks readable text on it. An empty color keeps the stock bubble. |
-| <a id="deepseek-disable-root-checks"></a>[**Disable root checks**](patches/src/main/kotlin/app/morphe/patches/deepseek/misc/shumei/DisableRootChecksPatch.kt) | Reports no su, Magisk or root traces to the device check SDK. The native checks are off whatever the menu switch says. |
-| <a id="deepseek-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/deepseek/misc/tracking/DisableTrackingPatch.kt) | Stops DeepSeek from starting its AppLog and APMPlus analytics and from uploading its own telemetry batches. |
-| <a id="deepseek-disable-update-prompts"></a>[**Disable update prompts**](patches/src/main/kotlin/app/morphe/patches/deepseek/misc/updates/DisableUpdatePromptsPatch.kt) | Skips the automatic update check and its dialog at launch and during chats. Leaves Check for updates in Settings and the Update Required dialog working. |
-| <a id="deepseek-emoji-rain-on-keywords"></a>[**Emoji rain on keywords**](patches/src/main/kotlin/app/morphe/patches/deepseek/chat/keywordrain/EmojiRainOnKeywordsPatch.kt) | Rains your emoji over the chat when a message you send contains one of your keywords, matched anywhere in the text and ignoring case. Does nothing until you add a keyword in the patches menu. |
-| <a id="deepseek-export-chat-database-backup"></a>[**Export chat database backup**](patches/src/main/kotlin/app/morphe/patches/deepseek/misc/backup/ExportChatBackupPatch.kt) | Adds an Export chat database backup row to the Chat section of the patches menu. Saves the local chat databases to a zip file you choose. Chats you have not opened on this device are not included. |
+| <a id="deepseek-amoled-dark-theme"></a>**AMOLED dark theme** | Replaces the dark theme page background with pure black on the chat, drawer and welcome pages and leaves in-app Settings pages dark grey. The dark launch screen is black whatever the menu switch says, because the switch controls only the chat and drawer pages. |
+| <a id="deepseek-animated-reply-text-wave"></a>**Animated reply text wave** | Sweeps a moving light band across neutral-colored chat text such as replies. Adds a Wave speed row with Slow, Normal and Fast. Stops in battery saver and when animations are off. |
+| <a id="deepseek-attach-long-pasted-text-as-a-file"></a>**Attach long pasted text as a file** | Attaches text pasted into the message box as a TXT file chip when it is 10,000 characters or more and within the model input limit. |
+| <a id="deepseek-chat-wallpaper"></a>**Chat wallpaper** | Shows a picture of your choice behind the chat and sign-in pages. A visibility slider blends it with the page color and a fit row places it on the full screen, the top half or the bottom half. On tablets the sidebar sits on the picture too. In-app Settings pages keep their solid color. |
+| <a id="deepseek-choose-launcher-icon"></a>**Choose launcher icon** | Adds a Choose launcher icon row to the patches menu with Default, Blue, Dark and Black choices. |
+| <a id="deepseek-clear-old-cached-images"></a>**Clear old cached images** | Deletes cached images and chart renders that are older than 3, 7 or 30 days when DeepSeek starts. Adds a Storage section with an age row to the patches menu. The cleanup runs at most once a day, so a changed age applies after the next daily cleanup. |
+| <a id="deepseek-continue-paused-replies-automatically"></a>**Continue paused replies automatically** | Taps Continue for you when the server stops a long reply early, up to five times per reply. Stopping a reply yourself still stops it. |
+| <a id="deepseek-copy-reply-as-markdown"></a>**Copy reply as Markdown** | Adds a Copy as Markdown row to the long-press menu of a reply. Copies the reply with its Markdown formatting and removes citation markers. Shows a Copied toast below Android 13. |
+| <a id="deepseek-copy-reply-reasoning"></a>**Copy reply reasoning** | Adds a Copy reasoning row to the long-press menu of a reply that has a thinking block. Copies the reasoning text. Shows a Copied toast below Android 13. |
+| <a id="deepseek-custom-accent-color"></a>**Custom accent color** | Replaces the stock blue on buttons and chips with a preset color you pick, in light and dark mode. |
+| <a id="deepseek-custom-assistant-avatar"></a>**Custom assistant avatar** | Shows the DeepSeek whale or your own picture beside assistant replies, with rows to choose and remove the picture. Off keeps the stock look. |
+| <a id="deepseek-custom-home-greeting"></a>**Custom home greeting** | Replaces the greeting on the empty chat home with your own text. Keeps the stock greeting while the text is empty. |
+| <a id="deepseek-custom-instructions"></a>**Custom instructions** | Adds your text before the first message of each new chat. It shows in that message. Sends the stock message while the text is empty. |
+| <a id="deepseek-custom-user-message-color"></a>**Custom user message color** | Recolors the bubble behind your own messages, the fade on long messages and the font size preview for light and dark themes and picks readable text on it. An empty color keeps the stock bubble. |
+| <a id="deepseek-disable-root-checks"></a>**Disable root checks** | Reports no su, Magisk or root traces to the device check SDK. The native checks are off whatever the menu switch says. |
+| <a id="deepseek-disable-tracking"></a>**Disable tracking** | Stops DeepSeek from starting its AppLog and APMPlus analytics and from uploading its own telemetry batches. |
+| <a id="deepseek-disable-update-prompts"></a>**Disable update prompts** | Skips the automatic update check and its dialog at launch and during chats. Leaves Check for updates in Settings and the Update Required dialog working. |
+| <a id="deepseek-emoji-rain-on-keywords"></a>**Emoji rain on keywords** | Rains your emoji over the chat when a message you send contains one of your keywords, matched anywhere in the text and ignoring case. Does nothing until you add a keyword in the patches menu. |
+| <a id="deepseek-export-chat-database-backup"></a>**Export chat database backup** | Adds an Export chat database backup row to the Storage section of the patches menu. Saves the local chat databases to a zip file you choose. Chats you have not opened on this device are not included. |
+| <a id="deepseek-finish-replies-in-the-background"></a>**Finish replies in the background** | Keeps a reply streaming for up to 20 minutes after you leave DeepSeek, with a Writing a reply notification while it runs and a Reply ready notification when it finishes. Asks once for notification access with your first reply. With the screen off, Android can still pause the reply. |
 | <a id="deepseek-gmscore-support"></a>**GmsCore support** | Opens DeepSeek on phones without Google Play Services and signs in with Google through GmsCore. Requires GmsCore to be installed. |
-| <a id="deepseek-keep-chats-out-of-model-training"></a>[**Keep chats out of model training**](patches/src/main/kotlin/app/morphe/patches/deepseek/misc/training/KeepChatsOutOfTrainingPatch.kt) | Turns off the Data controls option that lets DeepSeek use your chats to train its models and keeps it from being turned back on. The opt-out is sent when you open Data controls. Requires a signed-in account. |
-| <a id="deepseek-lift-attachment-limits"></a>[**Lift attachment limits**](patches/src/main/kotlin/app/morphe/patches/deepseek/chat/attachments/LiftAttachmentLimitsPatch.kt) | Raises the app limits on attachment count and size and can accept any file type. Adds Chat menu rows for each. A value lower than the server limit keeps the server limit. The server may still refuse a file. |
-| <a id="deepseek-lift-edit-and-regenerate-limits"></a>[**Lift edit and regenerate limits**](patches/src/main/kotlin/app/morphe/patches/deepseek/chat/quota/LiftEditAndRegenerateLimitsPatch.kt) | Removes the app cap on editing messages and regenerating replies. The server can still refuse. |
-| <a id="deepseek-open-patches-from-sign-in"></a>[**Open patches from sign-in**](patches/src/main/kotlin/app/morphe/patches/deepseek/misc/loginentry/LoginScreenPatchesButtonPatch.kt) | Adds a Patches button at the top left of the first sign-in screen that opens the patches menu before you log in. The button appears on that screen only. |
-| <a id="deepseek-pause-patches-after-a-crash"></a>[**Pause patches after a crash**](patches/src/main/kotlin/app/morphe/patches/deepseek/misc/safemode/PausePatchesAfterCrashPatch.kt) | Turns the patch switches off for one launch after DeepSeek crashes or stops responding in the last five minutes, then shows a Patches paused notice. Needs Android 11 or later. |
-| <a id="deepseek-remove-attachment-prompt-suggestions"></a>[**Remove attachment prompt suggestions**](patches/src/main/kotlin/app/morphe/patches/deepseek/chat/RemoveAttachmentPromptSuggestionsPatch.kt) | Removes the suggested prompts above the message box after you attach an image or file. |
-| <a id="deepseek-remove-model-switch-suggestions"></a>[**Remove model switch suggestions**](patches/src/main/kotlin/app/morphe/patches/deepseek/chat/RemoveModelSwitchSuggestionsPatch.kt) | Removes banners that suggest switching to another model. |
-| <a id="deepseek-save-chat-as-markdown-file"></a>[**Save chat as Markdown file**](patches/src/main/kotlin/app/morphe/patches/deepseek/chat/exportmarkdown/SaveChatAsMarkdownPatch.kt) | Adds a Save chat row to the long-press menu of a message. Saves the open chat as a Markdown file you choose, or copies it as Markdown. Leaves out reasoning and attachments. |
-| <a id="deepseek-show-expert-and-vision-models"></a>[**Show Expert and Vision models**](patches/src/main/kotlin/app/morphe/patches/deepseek/chat/models/ShowExpertAndVisionModelsPatch.kt) | Lists the Expert and Vision models in the model picker. |
-| <a id="deepseek-show-chat-statistics"></a>[**Show chat statistics**](patches/src/main/kotlin/app/morphe/patches/deepseek/chat/statistics/ShowChatStatisticsPatch.kt) | Adds a patches menu row that counts the chats, messages, characters in your messages, replies and reasoning, and the oldest chat stored on this device. Counts only chats that were opened on this device. Names each account by its email or masked phone number when known. |
-| <a id="deepseek-show-copy-button-on-code-in-reasoning"></a>[**Show copy button on code in reasoning**](patches/src/main/kotlin/app/morphe/patches/deepseek/chat/ShowThinkingCodeCopyPatch.kt) | Shows the language label, Copy and full screen buttons on code blocks inside the reasoning section. |
-| <a id="deepseek-show-message-details"></a>[**Show message details**](patches/src/main/kotlin/app/morphe/patches/deepseek/chat/details/MessageDetailsPatch.kt) | Adds a Details row to the long-press menu of a message. Opens a dialog with the sent time, message ID, parent ID, role, status, thinking flag and token count, with Copy and Close buttons. |
-| <a id="deepseek-show-standard-home-greeting"></a>[**Show standard home greeting**](patches/src/main/kotlin/app/morphe/patches/deepseek/misc/greeting/standard/ShowStandardHomeGreetingPatch.kt) | Shows the standard heading on the empty chat home instead of the rotating greetings. |
-| <a id="deepseek-spinning-home-whale-logo"></a>[**Spinning home whale logo**](patches/src/main/kotlin/app/morphe/patches/deepseek/chat/whale/SpinHomeWhalePatch.kt) | Rotates the whale logo on the empty chat home at the speed you choose. Leaves the lying whale and model icons still. |
-| <a id="deepseek-swipe-to-open-settings"></a>[**Swipe to open settings**](patches/src/main/kotlin/app/morphe/patches/deepseek/chat/settingsswipe/SwipeToOpenSettingsPatch.kt) | Opens DeepSeek settings when you swipe left from the right side of the chat. Ignored while the sidebar or the keyboard is open. |
-| <a id="deepseek-text-math-and-search-defaults"></a>[**Text, math and search defaults**](patches/src/main/kotlin/app/morphe/patches/deepseek/chat/behavior/ChatBehaviorOptionsPatch.kt) | Adds Chat menu rows to choose the selected text format, inline or separate panel text selection, how single dollar math renders, whether HTML previews show, and the web search state at launch and in new chats. Every row follows the app's own value until you pick one. |
-| <a id="deepseek-voice-input-timing-and-bitrate"></a>[**Voice input timing and bitrate**](patches/src/main/kotlin/app/morphe/patches/deepseek/chat/voice/VoiceRecordingTimingPatch.kt) | Adds a Voice input section to the patches menu with rows for the press-and-hold time, the recording time after release, the silent microphone timeout and the voice upload bitrate. Every row follows the app's own value until you pick one. A row for a setting the app version no longer has does nothing. |
+| <a id="deepseek-keep-chats-out-of-model-training"></a>**Keep chats out of model training** | Turns off the Data controls option that lets DeepSeek use your chats to train its models and keeps it from being turned back on. The opt-out is sent when you open Data controls. Requires a signed-in account. |
+| <a id="deepseek-lift-attachment-limits"></a>**Lift attachment limits** | Raises the app limits on attachment count and size and can accept any file type. Adds rows in the Message box section for each. A value lower than the server limit keeps the server limit. The server may still refuse a file. |
+| <a id="deepseek-lift-edit-and-regenerate-limits"></a>**Lift edit and regenerate limits** | Removes the app cap on editing messages and regenerating replies. The server can still refuse. |
+| <a id="deepseek-open-patches-from-sign-in"></a>**Open patches from sign-in** | Adds a Patches button at the top left of the first sign-in screen that opens the patches menu before you sign in. The button appears on that screen only. |
+| <a id="deepseek-pause-patches-after-a-crash"></a>**Pause patches after a crash** | Turns the patch switches off for one launch after DeepSeek crashes or stops responding in the last five minutes, then shows a Patches paused notice. Needs Android 11 or later. |
+| <a id="deepseek-remove-attachment-prompt-suggestions"></a>**Remove attachment prompt suggestions** | Removes the suggested prompts above the message box after you attach an image or file. |
+| <a id="deepseek-remove-model-switch-suggestions"></a>**Remove model switch suggestions** | Removes banners that suggest switching to another model. |
+| <a id="deepseek-save-chat-as-markdown-file"></a>**Save chat as Markdown file** | Adds a Save chat row to the long-press menu of a message. Saves the open chat as a Markdown file you choose, or copies it as Markdown. Leaves out reasoning and attachments. |
+| <a id="deepseek-show-expert-and-vision-models"></a>**Show Expert and Vision models** | Lists the Expert and Vision models in the model picker. |
+| <a id="deepseek-show-chat-statistics"></a>**Show chat statistics** | Adds a patches menu row that counts the chats, messages, characters in your messages, replies and reasoning, and the oldest chat stored on this device. Counts only chats that were opened on this device. Names each account by its email or masked phone number when known. |
+| <a id="deepseek-show-copy-button-on-code-in-reasoning"></a>**Show copy button on code in reasoning** | Shows the language label, Copy and full screen buttons on code blocks inside the reasoning section. |
+| <a id="deepseek-show-message-details"></a>**Show message details** | Adds a Details row to the long-press menu of a message. Opens a dialog with the sent time, message ID, parent ID, role, status, thinking flag and token count, with Copy and Close buttons. |
+| <a id="deepseek-show-standard-home-greeting"></a>**Show standard home greeting** | Shows the standard heading on the empty chat home instead of the rotating greetings. |
+| <a id="deepseek-spinning-home-whale-logo"></a>**Spinning home whale logo** | Rotates the whale logo on the empty chat home at the speed you choose. Leaves the lying whale and model icons still. |
+| <a id="deepseek-swipe-to-open-settings"></a>**Swipe to open settings** | Opens DeepSeek settings when you swipe left from the right side of the chat. Ignored while the sidebar or the keyboard is open. |
+| <a id="deepseek-swipe-up-to-start-a-new-chat"></a>**Swipe up to start a new chat** | Swipe up at the bottom of a chat to start a new one. |
+| <a id="deepseek-switch-between-saved-accounts"></a>**Switch between saved accounts** | Adds an Accounts page to the patches menu that keeps several accounts signed in and switches between them. Saved sign-ins are encrypted on this device. Each account keeps its own chats, custom instructions, greeting, wallpaper, assistant picture and emoji rain. Switching restarts the app. |
+| <a id="deepseek-text-math-and-search-defaults"></a>**Text, math and search defaults** | Adds rows in the Replies section to choose the selected text format, inline or separate panel text selection, how single dollar math renders, whether HTML previews show, and the web search state at launch and in new chats. Every row follows the app's own value until you pick one. |
+| <a id="deepseek-voice-input-timing-and-bitrate"></a>**Voice input timing and bitrate** | Adds a Voice input section to the patches menu with rows for the press-and-hold time, the recording time after release, the silent microphone timeout and the voice upload bitrate. Every row follows the app's own value until you pick one. A row for a setting the app version no longer has does nothing. |
 
 ---
 
@@ -1177,8 +1234,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 17.7.3 | 17.7.5 | 17.7.6 |
-| :---: | :---: | :---: |
+| 17.7.5 | 17.7.6 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1203,21 +1260,93 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 ---
 
+## Dokuen Japanese Reader (io.github.dokuendev.dokuenreader)
+
+<img src="https://publicmetadata.co.uk/io.github.dokuendev.dokuenreader" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 1.11.0 | 1.10.1 |
+| :---: | :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="dokuen-japanese-reader-unlock-pro"></a>[**Unlock Pro**](patches/src/main/kotlin/app/morphe/patches/dokuenreader/misc/premium/UnlockProPatch.kt) | Unlocks OCR plugins, dictionary extensions, Anki customization and the gold theme and icon. Built-in Cloud Scan needs a subscription. |
+
+---
+
+## DSeek (com.deepseek.chat.nov)
+
+<img src="https://publicmetadata.co.uk/com.deepseek.chat.nov" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 2.10.4 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="dseek-amoled-dark-theme"></a>**AMOLED dark theme** | Replaces the dark theme page background with pure black on the chat, drawer and welcome pages and leaves in-app Settings pages dark grey. The dark launch screen is black whatever the menu switch says, because the switch controls only the chat and drawer pages. |
+| <a id="dseek-animated-reply-text-wave"></a>**Animated reply text wave** | Sweeps a moving light band across neutral-colored chat text such as replies. Adds a Wave speed row with Slow, Normal and Fast. Stops in battery saver and when animations are off. |
+| <a id="dseek-attach-long-pasted-text-as-a-file"></a>**Attach long pasted text as a file** | Attaches text pasted into the message box as a TXT file chip when it is 10,000 characters or more and within the model input limit. |
+| <a id="dseek-chat-wallpaper"></a>**Chat wallpaper** | Shows a picture of your choice behind the chat and sign-in pages. A visibility slider blends it with the page color and a fit row places it on the full screen, the top half or the bottom half. On tablets the sidebar sits on the picture too. In-app Settings pages keep their solid color. |
+| <a id="dseek-choose-launcher-icon"></a>**Choose launcher icon** | Adds a Choose launcher icon row to the patches menu with Default, Blue, Dark and Black choices. |
+| <a id="dseek-clear-old-cached-images"></a>**Clear old cached images** | Deletes cached images and chart renders that are older than 3, 7 or 30 days when DeepSeek starts. Adds a Storage section with an age row to the patches menu. The cleanup runs at most once a day, so a changed age applies after the next daily cleanup. |
+| <a id="dseek-continue-paused-replies-automatically"></a>**Continue paused replies automatically** | Taps Continue for you when the server stops a long reply early, up to five times per reply. Stopping a reply yourself still stops it. |
+| <a id="dseek-copy-reply-as-markdown"></a>**Copy reply as Markdown** | Adds a Copy as Markdown row to the long-press menu of a reply. Copies the reply with its Markdown formatting and removes citation markers. Shows a Copied toast below Android 13. |
+| <a id="dseek-copy-reply-reasoning"></a>**Copy reply reasoning** | Adds a Copy reasoning row to the long-press menu of a reply that has a thinking block. Copies the reasoning text. Shows a Copied toast below Android 13. |
+| <a id="dseek-custom-accent-color"></a>**Custom accent color** | Replaces the stock blue on buttons and chips with a preset color you pick, in light and dark mode. |
+| <a id="dseek-custom-assistant-avatar"></a>**Custom assistant avatar** | Shows the DeepSeek whale or your own picture beside assistant replies, with rows to choose and remove the picture. Off keeps the stock look. |
+| <a id="dseek-custom-home-greeting"></a>**Custom home greeting** | Replaces the greeting on the empty chat home with your own text. Keeps the stock greeting while the text is empty. |
+| <a id="dseek-custom-instructions"></a>**Custom instructions** | Adds your text before the first message of each new chat. It shows in that message. Sends the stock message while the text is empty. |
+| <a id="dseek-custom-user-message-color"></a>**Custom user message color** | Recolors the bubble behind your own messages, the fade on long messages and the font size preview for light and dark themes and picks readable text on it. An empty color keeps the stock bubble. |
+| <a id="dseek-disable-root-checks"></a>**Disable root checks** | Reports no su, Magisk or root traces to the device check SDK. The native checks are off whatever the menu switch says. |
+| <a id="dseek-disable-tracking"></a>**Disable tracking** | Stops DeepSeek from starting its AppLog and APMPlus analytics and from uploading its own telemetry batches. |
+| <a id="dseek-disable-update-prompts"></a>**Disable update prompts** | Skips the automatic update check and its dialog at launch and during chats. Leaves Check for updates in Settings and the Update Required dialog working. |
+| <a id="dseek-emoji-rain-on-keywords"></a>**Emoji rain on keywords** | Rains your emoji over the chat when a message you send contains one of your keywords, matched anywhere in the text and ignoring case. Does nothing until you add a keyword in the patches menu. |
+| <a id="dseek-export-chat-database-backup"></a>**Export chat database backup** | Adds an Export chat database backup row to the Storage section of the patches menu. Saves the local chat databases to a zip file you choose. Chats you have not opened on this device are not included. |
+| <a id="dseek-finish-replies-in-the-background"></a>**Finish replies in the background** | Keeps a reply streaming for up to 20 minutes after you leave DeepSeek, with a Writing a reply notification while it runs and a Reply ready notification when it finishes. Asks once for notification access with your first reply. With the screen off, Android can still pause the reply. |
+| <a id="dseek-gmscore-support"></a>**GmsCore support** | Opens DeepSeek on phones without Google Play Services and signs in with Google through GmsCore. Requires GmsCore to be installed. |
+| <a id="dseek-keep-chats-out-of-model-training"></a>**Keep chats out of model training** | Turns off the Data controls option that lets DeepSeek use your chats to train its models and keeps it from being turned back on. The opt-out is sent when you open Data controls. Requires a signed-in account. |
+| <a id="dseek-lift-attachment-limits"></a>**Lift attachment limits** | Raises the app limits on attachment count and size and can accept any file type. Adds rows in the Message box section for each. A value lower than the server limit keeps the server limit. The server may still refuse a file. |
+| <a id="dseek-lift-edit-and-regenerate-limits"></a>**Lift edit and regenerate limits** | Removes the app cap on editing messages and regenerating replies. The server can still refuse. |
+| <a id="dseek-open-patches-from-sign-in"></a>**Open patches from sign-in** | Adds a Patches button at the top left of the first sign-in screen that opens the patches menu before you sign in. The button appears on that screen only. |
+| <a id="dseek-pause-patches-after-a-crash"></a>**Pause patches after a crash** | Turns the patch switches off for one launch after DeepSeek crashes or stops responding in the last five minutes, then shows a Patches paused notice. Needs Android 11 or later. |
+| <a id="dseek-remove-attachment-prompt-suggestions"></a>**Remove attachment prompt suggestions** | Removes the suggested prompts above the message box after you attach an image or file. |
+| <a id="dseek-remove-model-switch-suggestions"></a>**Remove model switch suggestions** | Removes banners that suggest switching to another model. |
+| <a id="dseek-save-chat-as-markdown-file"></a>**Save chat as Markdown file** | Adds a Save chat row to the long-press menu of a message. Saves the open chat as a Markdown file you choose, or copies it as Markdown. Leaves out reasoning and attachments. |
+| <a id="dseek-show-expert-and-vision-models"></a>**Show Expert and Vision models** | Lists the Expert and Vision models in the model picker. |
+| <a id="dseek-show-chat-statistics"></a>**Show chat statistics** | Adds a patches menu row that counts the chats, messages, characters in your messages, replies and reasoning, and the oldest chat stored on this device. Counts only chats that were opened on this device. Names each account by its email or masked phone number when known. |
+| <a id="dseek-show-copy-button-on-code-in-reasoning"></a>**Show copy button on code in reasoning** | Shows the language label, Copy and full screen buttons on code blocks inside the reasoning section. |
+| <a id="dseek-show-message-details"></a>**Show message details** | Adds a Details row to the long-press menu of a message. Opens a dialog with the sent time, message ID, parent ID, role, status, thinking flag and token count, with Copy and Close buttons. |
+| <a id="dseek-show-standard-home-greeting"></a>**Show standard home greeting** | Shows the standard heading on the empty chat home instead of the rotating greetings. |
+| <a id="dseek-spinning-home-whale-logo"></a>**Spinning home whale logo** | Rotates the whale logo on the empty chat home at the speed you choose. Leaves the lying whale and model icons still. |
+| <a id="dseek-swipe-to-open-settings"></a>**Swipe to open settings** | Opens DeepSeek settings when you swipe left from the right side of the chat. Ignored while the sidebar or the keyboard is open. |
+| <a id="dseek-swipe-up-to-start-a-new-chat"></a>**Swipe up to start a new chat** | Swipe up at the bottom of a chat to start a new one. |
+| <a id="dseek-switch-between-saved-accounts"></a>**Switch between saved accounts** | Adds an Accounts page to the patches menu that keeps several accounts signed in and switches between them. Saved sign-ins are encrypted on this device. Each account keeps its own chats, custom instructions, greeting, wallpaper, assistant picture and emoji rain. Switching restarts the app. |
+| <a id="dseek-text-math-and-search-defaults"></a>**Text, math and search defaults** | Adds rows in the Replies section to choose the selected text format, inline or separate panel text selection, how single dollar math renders, whether HTML previews show, and the web search state at launch and in new chats. Every row follows the app's own value until you pick one. |
+| <a id="dseek-voice-input-timing-and-bitrate"></a>**Voice input timing and bitrate** | Adds a Voice input section to the patches menu with rows for the press-and-hold time, the recording time after release, the silent microphone timeout and the voice upload bitrate. Every row follows the app's own value until you pick one. A row for a setting the app version no longer has does nothing. |
+
+---
+
 ## Duolingo (com.duolingo)
 
 <img src="https://publicmetadata.co.uk/com.duolingo" width="48" height="48" align="top" alt="">
 
 **Supported versions:**
 
-| 6.106.7 | 6.108.3 |
+| 6.108.3 | 6.109.5 |
 | :---: | :---: |
 
 | Patch | Details |
 |---|---|
 | <a id="duolingo-amoled-dark-theme"></a>[**AMOLED dark theme**](patches/src/main/kotlin/app/morphe/patches/duolingo/misc/theme/AmoledThemePatch.kt) | Replaces the dark theme background with pure black. |
 | <a id="duolingo-disable-dynamic-app-icon"></a>[**Disable dynamic app icon**](patches/src/main/kotlin/app/morphe/patches/duolingo/misc/icon/DisableDynamicAppIconPatch.kt) | Keeps the default launcher icon. |
+| <a id="duolingo-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/duolingo/misc/tracking/DisableTrackingPatch.kt) | Stops Adjust, Sentry, Firebase Analytics and Facebook from collecting usage data and removes the advertising ID and install attribution permissions. |
 | <a id="duolingo-enable-debug-mode"></a>[**Enable debug mode**](patches/src/main/kotlin/app/morphe/patches/duolingo/misc/debug/EnableDebugModePatch.kt) | Shows the debug menu and debug button. Turn it on in the patches menu. |
 | <a id="duolingo-prevent-screenshot-detection"></a>[**Prevent screenshot detection**](patches/src/main/kotlin/app/morphe/patches/duolingo/misc/screenshot/PreventScreenshotDetectionPatch.kt) | Screenshots save to the gallery while the lesson keeps going, with no Share this sentence sheet or detected screenshot notice. |
+| <a id="duolingo-skip-collected-puzzle-pieces"></a>[**Skip collected puzzle pieces**](patches/src/main/kotlin/app/morphe/patches/duolingo/misc/puzzle/SkipCollectedPuzzlePiecesPatch.kt) | Lesson rewards in avatar collection events give a puzzle piece you don't own yet. After you finish every puzzle, lessons award duplicates again. Pieces bought in the shop are unchanged. |
+| <a id="duolingo-skip-lesson-widget-promos"></a>[**Skip lesson widget promos**](patches/src/main/kotlin/app/morphe/patches/duolingo/misc/sessionend/SkipLessonWidgetPromosPatch.kt) | After a lesson, skips the screens that ask you to add a Duolingo widget to your home screen. XP, streak, streak goal and lesson complete screens are unchanged. |
 | <a id="duolingo-unlimited-rampup-time"></a>[**Unlimited RampUp time**](patches/src/main/kotlin/app/morphe/patches/duolingo/misc/rampup/UnlimitedRampUpTimePatch.kt) | Holds the RampUp timer at one hour. |
 | <a id="duolingo-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/duolingo/misc/premium/UnlockPremiumPatch.kt) | Unlocks Super or Max and keeps energy full. Max Video Call does not work. |
 
@@ -1229,8 +1358,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 5.19.4 | 5.19.6 | 5.20.0 | 5.21.0 |
-| :---: | :---: | :---: | :---: |
+| 5.20.0 | 5.21.0 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1251,6 +1380,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
+| <a id="earbuds-for-galaxy-buds-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/buds/misc/tracking/DisableTrackingPatch.kt) | Stops Mixpanel from sending onboarding and connection events with your earbuds model and device name. |
 | <a id="earbuds-for-galaxy-buds-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/buds/misc/premium/UnlockPremiumPatch.kt) | Unlocks Premium and removes the Premium wall. |
 
 ---
@@ -1261,8 +1391,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 10.2 | 10.3 | 10.4 |
-| :---: | :---: | :---: |
+| 10.3 | 10.4 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1306,13 +1436,30 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 5.1.1-gms | 5.1.2-gms | 5.1.5-gms |
-| :---: | :---: | :---: |
+| 5.1.2-gms | 5.1.5-gms |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
 | <a id="exiftool-for-photo-and-video-remove-ads"></a>[**Remove ads**](patches/src/main/kotlin/app/morphe/patches/exiftool/misc/ads/RemoveAdsPatch.kt) | Removes ads. |
 | <a id="exiftool-for-photo-and-video-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/exiftool/misc/premium/UnlockPremiumPatch.kt) | Unlocks premium editing and watermark features. |
+
+---
+
+## Extreme Car Driving Simulator (com.aim.racing)
+
+<img src="https://publicmetadata.co.uk/com.aim.racing" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 7.28.0 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="extreme-car-driving-simulator-remove-ads"></a>[**Remove ads**](patches/src/main/kotlin/app/morphe/patches/extremecardriving/misc/ads/RemoveAdsPatch.kt) | Removes banner, interstitial, app open and billboard ads, and the ad-free offer. Grants ad rewards without a video. |
+| <a id="extreme-car-driving-simulator-unlimited-currency"></a>[**Unlimited currency**](patches/src/main/kotlin/app/morphe/patches/extremecardriving/misc/currency/UnlimitedCurrencyPatch.kt) | Sets gold, gears and diamonds to 999,999 at each start and makes spending them free. |
+| <a id="extreme-car-driving-simulator-unlock-all-cars"></a>[**Unlock all cars**](patches/src/main/kotlin/app/morphe/patches/extremecardriving/misc/cars/UnlockCarsPatch.kt) | Makes every car in the garage free to claim at any level. Cars missing from the APK download from the game server. |
 
 ---
 
@@ -1337,8 +1484,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| v7.9.0-Build-1-gms-release | v7.10.1-Build-1-gms-release | v7.11.1-Build-1-gms-release |
-| :---: | :---: | :---: |
+| v7.10.1-Build-1-gms-release | v7.11.1-Build-1-gms-release |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1352,8 +1499,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 1.2.1 | 1.2.3 | 1.2.4 |
-| :---: | :---: | :---: |
+| 1.2.3 | 1.2.4 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1405,7 +1552,9 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
+| <a id="flipboard-amoled-dark-theme"></a>[**AMOLED dark theme**](patches/src/main/kotlin/app/morphe/patches/flipboard/misc/theme/AmoledThemePatch.kt) | Replaces the dark theme background with pure black. |
 | <a id="flipboard-disable-automatic-home-feeds"></a>[**Disable automatic Home feeds**](patches/src/main/kotlin/app/morphe/patches/flipboard/home/DisableAutomaticHomeFeedsPatch.kt) | Skips automatically added Home tabs. |
+| <a id="flipboard-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/flipboard/tracking/DisableTrackingPatch.kt) | Stops Firebase Analytics, Crashlytics, Firebase Sessions, Adjust, comScore and Branch from collecting usage data. |
 | <a id="flipboard-remove-sponsored-cards"></a>[**Remove sponsored cards**](patches/src/main/kotlin/app/morphe/patches/flipboard/ads/RemoveSponsoredCardsPatch.kt) | Removes sponsored cards from feeds and banners from the article reader. |
 
 ---
@@ -1433,12 +1582,27 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 3.0.15 | 3.0.18 | 3.0.20 |
-| :---: | :---: | :---: |
+| 3.0.18 | 3.0.20 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
 | <a id="forusapp-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/forus/misc/premium/UnlockPremiumPatch.kt) | Unlocks all premium features. |
+
+---
+
+## FPS Monitor - FPS Meter (yugi.oh.fps_overlay)
+
+<img src="https://publicmetadata.co.uk/yugi.oh.fps_overlay" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 1.1.5 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="fps-monitor-fps-meter-unlock-ultra"></a>[**Unlock Ultra**](patches/src/main/kotlin/app/morphe/patches/fpsoverlay/misc/premium/UnlockUltraPatch.kt) | Unlocks session detail, unlimited overlay time, full history, custom colors, the Quick Settings tile and the home screen widget. |
 
 ---
 
@@ -1448,8 +1612,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 7.18.2 | 7.20.0 | 7.21.0 |
-| :---: | :---: | :---: |
+| 7.20.0 | 7.21.0 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1536,6 +1700,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
+| <a id="ground-news-amoled-dark-theme"></a>[**AMOLED dark theme**](patches/src/main/kotlin/app/morphe/patches/groundnews/misc/theme/AmoledThemePatch.kt) | Replaces the dark theme background with pure black. |
 | <a id="ground-news-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/groundnews/misc/tracking/DisableTrackingPatch.kt) | Stops usage analytics and crash reporting. |
 | <a id="ground-news-remove-article-ads"></a>[**Remove article ads**](patches/src/main/kotlin/app/morphe/patches/groundnews/misc/ads/RemoveArticleAdsPatch.kt) | Blocks advertising hosts in the in-app article browser. |
 | <a id="ground-news-remove-promotions"></a>[**Remove promotions**](patches/src/main/kotlin/app/morphe/patches/groundnews/misc/promotions/RemovePromotionsPatch.kt) | Removes subscription promotions from the main screen. |
@@ -1564,8 +1729,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 54.0.0 | 55.0.0 | 56.0.0 |
-| :---: | :---: | :---: |
+| 55.0.0 | 56.0.0 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1629,8 +1794,12 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="hotukdeals-exact-times"></a>**Exact times** | Shows the date and time on deals, discussions and comments instead of how long ago they were posted. |
 | <a id="hotukdeals-filter-deals"></a>**Filter deals** | Hides deals by keyword, store, member, category, price, temperature, expiry or in-store availability, using rules you set in the patches menu. |
 | <a id="hotukdeals-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
+| <a id="hotukdeals-hide-club-popups"></a>**Hide Club popups** | Removes the Club points popups after voting and the visit challenge popup on the home screen. |
+| <a id="hotukdeals-hide-deal-page-prompts"></a>**Hide deal page prompts** | Removes the Never miss a deal alert suggestions and the vote prompt from deal pages. |
+| <a id="hotukdeals-hide-deal-suggestions"></a>**Hide deal suggestions** | Removes the You may also like section from deal pages. |
 | <a id="hotukdeals-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="hotukdeals-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
+| <a id="hotukdeals-mark-alerts-read-on-open"></a>**Mark alerts read on open** | Marks the Alerts list as read each time you open it, as its Mark all as read button does. |
 | <a id="hotukdeals-material-3-loading-indicator"></a>**Material 3 loading indicator** | Shows morphing Material 3 Expressive shapes while pages and lists load. |
 | <a id="hotukdeals-material-3-switches"></a>**Material 3 switches** | Styles in-app switches as Material 3 switches. |
 | <a id="hotukdeals-material-you-accent"></a>**Material You accent** | Adds an accent colour setting to use your system palette on Android 12 and later. |
@@ -1667,8 +1836,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 10.3.0 | 10.4.0 | 10.5.0 |
-| :---: | :---: | :---: |
+| 10.4.0 | 10.5.0 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1691,6 +1860,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | Patch | Details |
 |---|---|
 | <a id="ilovepdf-gmscore-support"></a>**GmsCore support** | Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed. |
+| <a id="ilovepdf-remove-rating-prompts"></a>[**Remove rating prompts**](patches/src/main/kotlin/app/morphe/patches/ilovepdf/misc/rate/RemoveRatingPromptsPatch.kt) | Removes the dialog that asks you to rate iLovePDF. |
 | <a id="ilovepdf-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/ilovepdf/misc/premium/UnlockPremiumPatch.kt) | Unlocks premium PDF tools and cloud storage features. |
 
 ---
@@ -1701,8 +1871,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 2026.11.1021 | 2026.11.1031 | 2026.11.1041 |
-| :---: | :---: | :---: |
+| 2026.11.1031 | 2026.11.1041 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1800,6 +1970,21 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 ---
 
+## Ink Craft (com.intellectx.platen)
+
+<img src="https://publicmetadata.co.uk/com.intellectx.platen" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 1.8.5 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="ink-craft-remove-ads-and-reel-watermark"></a>[**Remove ads and reel watermark**](patches/src/main/kotlin/app/morphe/patches/inkcraft/ads/RemoveAdsAndReelWatermarkPatch.kt) | Removes banner and interstitial ads and the Ink Craft mark on exported typing reels. |
+
+---
+
 ## Internet Speed Meter Lite (com.internet.speed.meter.lite)
 
 <img src="https://publicmetadata.co.uk/com.internet.speed.meter.lite" width="48" height="48" align="top" alt="">
@@ -1885,8 +2070,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 1.2.5 | 1.2.6 | 1.3.0 |
-| :---: | :---: | :---: |
+| 1.2.6 | 1.3.0 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1923,6 +2108,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
+| <a id="keepa-amoled-dark-theme"></a>[**AMOLED dark theme**](patches/src/main/kotlin/app/morphe/patches/keepa/misc/theme/AmoledThemePatch.kt) | Replaces the dark theme background with pure black. |
+| <a id="keepa-amazon-wishlist-sync"></a>[**Amazon wishlist sync**](patches/src/main/kotlin/app/morphe/patches/keepa/misc/wishlist/AmazonWishlistSyncPatch.kt) | Adds a sync button that tracks the products of an Amazon wishlist in Keepa. The wishlist is picked in Browse or from its public link and synced in hxreborn patches &gt; Amazon wishlist. |
 | <a id="keepa-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/keepa/misc/tracking/DisableTrackingPatch.kt) | Stops Firebase Analytics and Crashlytics from collecting usage data. |
 | <a id="keepa-multiple-accounts"></a>[**Multiple accounts**](patches/src/main/kotlin/app/morphe/patches/keepa/misc/accounts/MultipleAccountsPatch.kt) | Signs in to several Keepa accounts at once and lists their price watches together. Accounts are added and removed in Settings &gt; Accounts. |
 | <a id="keepa-show-offer-counts"></a>[**Show offer counts**](patches/src/main/kotlin/app/morphe/patches/keepa/misc/offercount/ShowOfferCountsPatch.kt) | Shows the new and used offer counts in the product overview. |
@@ -2003,6 +2190,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
+| <a id="launchbox-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/launchbox/misc/tracking/DisableTrackingPatch.kt) | Stops Sentry and App Center from sending crash reports, usage events and performance traces. |
 | <a id="launchbox-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/launchbox/misc/premium/UnlockPremiumPatch.kt) | Removes the 100-game limit and the license prompts. |
 
 ---
@@ -2028,8 +2216,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 2.18.4 | 2.18.6 | 2.18.7 |
-| :---: | :---: | :---: |
+| 2.18.6 | 2.18.7 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2069,10 +2257,10 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="localsend-fix-file-and-folder-picker"></a>[**Fix file and folder picker**](patches/src/main/kotlin/app/morphe/patches/localsend/misc/picker/FilePickingPatch.kt) | Fixes picking files and folders on phones whose file manager returns incomplete file details or refuses permanent access. Shows a message instead of crashing when no file manager is installed. |
 | <a id="localsend-keep-received-file-prompt-open"></a>[**Keep received file prompt open**](patches/src/main/kotlin/app/morphe/patches/localsend/misc/openfile/KeepOpenFilePromptPatch.kt) | Keeps the Open file prompt on screen after a Quick Save until you close it. LocalSend closes it after 5 seconds without this patch. |
 | <a id="localsend-keep-screen-on-during-transfers"></a>[**Keep screen on during transfers**](patches/src/main/kotlin/app/morphe/patches/localsend/misc/awake/KeepScreenOnPatch.kt) | Keeps the screen on while LocalSend sends or receives files. |
-| <a id="localsend-notify-on-received-files"></a>[**Notify on received files**](patches/src/main/kotlin/app/morphe/patches/localsend/misc/received/ReceivedFilesNotificationPatch.kt) | Shows a notification when a file arrives while LocalSend is closed. Tapping it opens the file. Gallery photos and several files open LocalSend. |
+| <a id="localsend-notify-on-received-files"></a>[**Notify on received files**](patches/src/main/kotlin/app/morphe/patches/localsend/misc/received/ReceivedFilesNotificationPatch.kt) | Shows a notification when a file arrives while LocalSend is closed. Tapping it opens the file and Share sends it on. Gallery photos and several files open LocalSend. |
 | <a id="localsend-overwrite-files-with-same-name"></a>[**Overwrite files with same name**](patches/src/main/kotlin/app/morphe/patches/localsend/misc/overwrite/ReplaceExistingFilesPatch.kt) | Saves a received file over a file with the same name instead of adding a number to its name. Applies to the Downloads folder and other folders on the phone's storage but not to a folder picked with the system file manager. |
 | <a id="localsend-patches-menu-in-settings"></a>[**Patches menu in Settings**](patches/src/main/kotlin/app/morphe/patches/localsend/misc/settings/PatchesRowPatch.kt) | Adds a "hxreborn patches" row to LocalSend's Settings tab that opens the patches menu. |
-| <a id="localsend-receive-with-screen-off"></a>[**Receive with screen off**](patches/src/main/kotlin/app/morphe/patches/localsend/misc/receive/ReceiveInBackgroundPatch.kt) | Adds a quick settings tile that keeps LocalSend receiving files with the screen off for a set time. A running session shows a notification with its stop time plus Stop now and Add 10 min. |
+| <a id="localsend-receive-with-screen-off"></a>[**Receive with screen off**](patches/src/main/kotlin/app/morphe/patches/localsend/misc/receive/ReceiveInBackgroundPatch.kt) | Adds a quick settings tile and an app icon shortcut that keep LocalSend receiving files with the screen off for a set time. A running session shows a notification with its stop time and IP address plus Stop now and Add 10 min. |
 | <a id="localsend-share-over-hotspot"></a>[**Share over hotspot**](patches/src/main/kotlin/app/morphe/patches/localsend/misc/hotspot/HotspotQrPatch.kt) | Starts a hotspot on this phone and shows a QR code that the other device scans to join. Two phones then share files where there is no Wi-Fi network. |
 | <a id="localsend-share-text-and-clipboard"></a>[**Share text and clipboard**](patches/src/main/kotlin/app/morphe/patches/localsend/misc/send/SendTextPatch.kt) | Adds Send with LocalSend to the text selection menu and Send clipboard to the app icon menu. Both open LocalSend with the text ready to send. |
 | <a id="localsend-show-all-network-addresses"></a>[**Show all network addresses**](patches/src/main/kotlin/app/morphe/patches/localsend/misc/network/NetworkAddressesPatch.kt) | Adds a row in hxreborn patches that lists each address of this device with its port and network name. Each address has a copy button. |
@@ -2117,8 +2305,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 1.26.4 | 1.27.0 | 1.27.2 |
-| :---: | :---: | :---: |
+| 1.27.0 | 1.27.2 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2138,6 +2326,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
+| <a id="margins-hide-home-cards"></a>[**Hide home cards**](patches/src/main/kotlin/app/morphe/patches/margins/layout/home/HideHomeCardsPatch.kt) | Hides Search by Vibes, You Might Also Like and Book clubs from the Home tab. Each card has its own option. Disables OTA updates.<br><sub>Options: Hide Search by Vibes, Hide You Might Also Like, Hide Book clubs</sub> |
 | <a id="margins-unlock-member"></a>[**Unlock member**](patches/src/main/kotlin/app/morphe/patches/margins/misc/member/UnlockMemberPatch.kt) | Unlocks Member color themes and extra days for logging past reading sessions. |
 
 ---
@@ -2184,12 +2373,13 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 7.6.1 | 7.7.2 | 7.8.0 |
-| :---: | :---: | :---: |
+| 7.7.2 | 7.8.0 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
 | <a id="medal-remove-feed-promotion"></a>[**Remove feed promotion**](patches/src/main/kotlin/app/morphe/patches/medal/ads/RemoveFeedPromotionPatch.kt) | Removes the Premium promotion from the clips feed. |
+| <a id="medal-remove-watermark"></a>[**Remove watermark**](patches/src/main/kotlin/app/morphe/patches/medal/download/RemoveWatermarkPatch.kt) | Saves downloaded clips without the Medal logo, creator tag or closing card. |
 
 ---
 
@@ -2246,8 +2436,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 1.1.2 | 1.1.6 | 1.1.8 |
-| :---: | :---: | :---: |
+| 1.1.6 | 1.1.8 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2273,6 +2463,21 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 ---
 
+## Motu (com.rabpaulo.motu)
+
+<img src="https://publicmetadata.co.uk/com.rabpaulo.motu" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 1.3.6 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="motu-unlock-gold"></a>[**Unlock Gold**](patches/src/main/kotlin/app/morphe/patches/motu/misc/premium/UnlockGoldPatch.kt) | Unlocks Motu Gold, including unlimited alerts, quick replies, calendar, fonts and shapes. Disables OTA updates. |
+
+---
+
 ## MovieBox (com.community.oneroom)
 
 <img src="https://publicmetadata.co.uk/com.community.oneroom" width="48" height="48" align="top" alt="">
@@ -2284,6 +2489,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
+| <a id="moviebox-copy-debug-info"></a>[**Copy debug info**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/debuginfo/CopyDebugInfoPatch.kt) | Adds a Debug info button to the player's top bar and, with Save downloads to phone, a Copy debug info row to Save to phone in Downloads. The report copies app, device and network details plus the source and server of each stream and download quality, leaves out IP addresses and opens the share sheet. |
 | <a id="moviebox-disable-update-prompts"></a>[**Disable update prompts**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/update/DisableUpdatePromptsPatch.kt) | Removes update prompts and forced updates. |
 | <a id="moviebox-hide-buzzbox"></a>[**Hide BuzzBox**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/buzzbox/HideBuzzBoxPatch.kt) | Removes the BuzzBox tabs from the bottom navigation bar and the home screen. |
 | <a id="moviebox-hide-midnight-tab"></a>[**Hide Midnight tab**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/midnight/HideMidnightTabPatch.kt) | Removes the Midnight 18+ tab from the home screen. |
@@ -2291,7 +2497,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="moviebox-reduce-background-activity"></a>[**Reduce background activity**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/background/ReduceBackgroundActivityPatch.kt) | Stops the push poller, the network report and the notification refresh service from waking MovieBox in the background. Downloads keep running. |
 | <a id="moviebox-remove-ads"></a>[**Remove ads**](patches/src/main/kotlin/app/morphe/patches/moviebox/ads/RemoveAdsPatch.kt) | Removes ads. |
 | <a id="moviebox-save-downloads-to-phone"></a>[**Save downloads to phone**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/downloads/SaveDownloadsPatch.kt) | Adds Save to phone to Downloads. It copies finished movies and episodes to Movies/MovieBox, where any video player can open them. |
-| <a id="moviebox-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/premium/UnlockPremiumPatch.kt) | Unlocks premium, unlimited playback time, unlimited downloads, every resolution and the Laboratory menu, and removes membership offers. |
+| <a id="moviebox-spoof-idle-data-sharing"></a>[**Spoof idle data sharing**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/idledata/SpoofIdleDataSharingPatch.kt) | Tells MovieBox servers that Idle Data Sharing is on while the proxy service behind it never loads, so no one else's traffic goes through your connection. |
+| <a id="moviebox-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/premium/UnlockPremiumPatch.kt) | Unlocks premium, unlimited playback time, unlimited downloads, every resolution and the Laboratory menu, and removes membership offers. Adds a limit for website download connections. |
 
 ---
 
@@ -2301,8 +2508,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| [1.2.3.1113.03](https://apk.aoneroom.com/apk/moviebox/release/1.2.3.1113/50040022/com.community.mbox.tv-release-1.2.3.1113-of-50040022.apk "Download stock APK") |
-| :---: |
+| [1.2.4.1214.03](https://apk.aoneroom.com/apk/moviebox/release/1.2.4.1214/50040023/com.community.mbox.tv-release-1.2.4.1214-of-50040023.apk "Download stock APK") | [1.2.3.1113.03](https://apk.aoneroom.com/apk/moviebox/release/1.2.3.1113/50040022/com.community.mbox.tv-release-1.2.3.1113-of-50040022.apk "Download stock APK") |
+| :---: | :---: |
 
 Always verify the downloaded APK's SHA-256 against a trusted checksum before patching.
 
@@ -2392,6 +2599,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
+| <a id="my-apk-remove-rate-prompt"></a>[**Remove rate prompt**](patches/src/main/kotlin/app/morphe/patches/myapk/misc/rating/RemoveRatePromptPatch.kt) | Removes the rate prompt that opens on its own after a few app starts. |
 | <a id="my-apk-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/myapk/premium/UnlockPremiumPatch.kt) | Unlocks premium and removes ads. |
 
 ---
@@ -2417,8 +2625,12 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="mydealz-exact-times"></a>**Exact times** | Shows the date and time on deals, discussions and comments instead of how long ago they were posted. |
 | <a id="mydealz-filter-deals"></a>**Filter deals** | Hides deals by keyword, store, member, category, price, temperature, expiry or in-store availability, using rules you set in the patches menu. |
 | <a id="mydealz-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
+| <a id="mydealz-hide-club-popups"></a>**Hide Club popups** | Removes the Club points popups after voting and the visit challenge popup on the home screen. |
+| <a id="mydealz-hide-deal-page-prompts"></a>**Hide deal page prompts** | Removes the Never miss a deal alert suggestions and the vote prompt from deal pages. |
+| <a id="mydealz-hide-deal-suggestions"></a>**Hide deal suggestions** | Removes the You may also like section from deal pages. |
 | <a id="mydealz-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="mydealz-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
+| <a id="mydealz-mark-alerts-read-on-open"></a>**Mark alerts read on open** | Marks the Alerts list as read each time you open it, as its Mark all as read button does. |
 | <a id="mydealz-material-3-loading-indicator"></a>**Material 3 loading indicator** | Shows morphing Material 3 Expressive shapes while pages and lists load. |
 | <a id="mydealz-material-3-switches"></a>**Material 3 switches** | Styles in-app switches as Material 3 switches. |
 | <a id="mydealz-material-you-accent"></a>**Material You accent** | Adds an accent colour setting to use your system palette on Android 12 and later. |
@@ -2488,8 +2700,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 2.8.3 | 2.9.0 | 2.10.0 |
-| :---: | :---: | :---: |
+| 2.9.0 | 2.10.0 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2511,6 +2723,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
+| <a id="neetprep-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/neetprep/misc/tracking/DisableTrackingPatch.kt) | Stops Sentry, Microsoft Clarity, CleverTap, Firebase Analytics and Crashlytics from collecting usage data, screenshots and crash reports. |
 | <a id="neetprep-gmscore-support"></a>**GmsCore support** | Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed. |
 | <a id="neetprep-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/neetprep/misc/premium/UnlockPremiumPatch.kt) | Unlocks question and test explanations, Ask AI and attempt deletion. |
 
@@ -2607,8 +2820,10 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
+| <a id="nextdoor-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/nextdoor/misc/tracking/DisableTrackingPatch.kt) | Stops Sentry error reporting and session replay, Datadog logs and traces, Firebase Analytics and Mapbox telemetry from collecting usage data. |
 | <a id="nextdoor-gmscore-support"></a>**GmsCore support** | Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed. |
-| <a id="nextdoor-remove-sponsored-posts"></a>[**Remove sponsored posts**](patches/src/main/kotlin/app/morphe/patches/nextdoor/ads/RemoveSponsoredPostsPatch.kt) | Removes sponsored posts from the feed and For Sale ads from listings and search results. |
+| <a id="nextdoor-remove-sponsored-posts"></a>[**Remove sponsored posts**](patches/src/main/kotlin/app/morphe/patches/nextdoor/ads/RemoveSponsoredPostsPatch.kt) | Removes sponsored posts from the feed, ads from post comments, and For Sale ads from listings and search results. |
+| <a id="nextdoor-sanitize-sharing-links"></a>[**Sanitize sharing links**](patches/src/main/kotlin/app/morphe/patches/nextdoor/misc/sharing/SanitizeSharingLinksPatch.kt) | Removes utm parameters, your account ID and the share ID from post and alert links. |
 
 ---
 
@@ -2618,12 +2833,13 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| v2.1.56.0 | v2.1.67.0 | v2.1.80.0 |
-| :---: | :---: | :---: |
+| v2.1.67.0 | v2.1.80.0 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
 | <a id="notein-gmscore-support"></a>**GmsCore support** | Signs in through GmsCore instead of Google Play Services. Google Drive sync works only with this patch. Requires GmsCore to be installed. |
+| <a id="notein-raise-pen-and-color-limits"></a>[**Raise pen and color limits**](patches/src/main/kotlin/app/morphe/patches/notein/misc/limits/RaiseFavoriteLimitsPatch.kt) | Raises the favorite pen limit from 20 to 100 and the custom paper color limit from 10 to 50. |
 | <a id="notein-remove-google-play-services-prompt"></a>[**Remove Google Play services prompt**](patches/src/main/kotlin/app/morphe/patches/notein/misc/gms/RemoveGooglePlayServicesPromptPatch.kt) | Removes the prompt to enable or update Google Play services. |
 | <a id="notein-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/notein/misc/premium/UnlockPremiumPatch.kt) | Unlocks Pro features and removes the notebook limit. AI is not included. |
 
@@ -2844,8 +3060,12 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="pepper-exact-times"></a>**Exact times** | Shows the date and time on deals, discussions and comments instead of how long ago they were posted. |
 | <a id="pepper-filter-deals"></a>**Filter deals** | Hides deals by keyword, store, member, category, price, temperature, expiry or in-store availability, using rules you set in the patches menu. |
 | <a id="pepper-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
+| <a id="pepper-hide-club-popups"></a>**Hide Club popups** | Removes the Club points popups after voting and the visit challenge popup on the home screen. |
+| <a id="pepper-hide-deal-page-prompts"></a>**Hide deal page prompts** | Removes the Never miss a deal alert suggestions and the vote prompt from deal pages. |
+| <a id="pepper-hide-deal-suggestions"></a>**Hide deal suggestions** | Removes the You may also like section from deal pages. |
 | <a id="pepper-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="pepper-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
+| <a id="pepper-mark-alerts-read-on-open"></a>**Mark alerts read on open** | Marks the Alerts list as read each time you open it, as its Mark all as read button does. |
 | <a id="pepper-material-3-loading-indicator"></a>**Material 3 loading indicator** | Shows morphing Material 3 Expressive shapes while pages and lists load. |
 | <a id="pepper-material-3-switches"></a>**Material 3 switches** | Styles in-app switches as Material 3 switches. |
 | <a id="pepper-material-you-accent"></a>**Material You accent** | Adds an accent colour setting to use your system palette on Android 12 and later. |
@@ -2882,8 +3102,12 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="pepper-nl-exact-times"></a>**Exact times** | Shows the date and time on deals, discussions and comments instead of how long ago they were posted. |
 | <a id="pepper-nl-filter-deals"></a>**Filter deals** | Hides deals by keyword, store, member, category, price, temperature, expiry or in-store availability, using rules you set in the patches menu. |
 | <a id="pepper-nl-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
+| <a id="pepper-nl-hide-club-popups"></a>**Hide Club popups** | Removes the Club points popups after voting and the visit challenge popup on the home screen. |
+| <a id="pepper-nl-hide-deal-page-prompts"></a>**Hide deal page prompts** | Removes the Never miss a deal alert suggestions and the vote prompt from deal pages. |
+| <a id="pepper-nl-hide-deal-suggestions"></a>**Hide deal suggestions** | Removes the You may also like section from deal pages. |
 | <a id="pepper-nl-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="pepper-nl-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
+| <a id="pepper-nl-mark-alerts-read-on-open"></a>**Mark alerts read on open** | Marks the Alerts list as read each time you open it, as its Mark all as read button does. |
 | <a id="pepper-nl-material-3-loading-indicator"></a>**Material 3 loading indicator** | Shows morphing Material 3 Expressive shapes while pages and lists load. |
 | <a id="pepper-nl-material-3-switches"></a>**Material 3 switches** | Styles in-app switches as Material 3 switches. |
 | <a id="pepper-nl-material-you-accent"></a>**Material You accent** | Adds an accent colour setting to use your system palette on Android 12 and later. |
@@ -2920,8 +3144,12 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="pepper-pl-exact-times"></a>**Exact times** | Shows the date and time on deals, discussions and comments instead of how long ago they were posted. |
 | <a id="pepper-pl-filter-deals"></a>**Filter deals** | Hides deals by keyword, store, member, category, price, temperature, expiry or in-store availability, using rules you set in the patches menu. |
 | <a id="pepper-pl-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
+| <a id="pepper-pl-hide-club-popups"></a>**Hide Club popups** | Removes the Club points popups after voting and the visit challenge popup on the home screen. |
+| <a id="pepper-pl-hide-deal-page-prompts"></a>**Hide deal page prompts** | Removes the Never miss a deal alert suggestions and the vote prompt from deal pages. |
+| <a id="pepper-pl-hide-deal-suggestions"></a>**Hide deal suggestions** | Removes the You may also like section from deal pages. |
 | <a id="pepper-pl-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="pepper-pl-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
+| <a id="pepper-pl-mark-alerts-read-on-open"></a>**Mark alerts read on open** | Marks the Alerts list as read each time you open it, as its Mark all as read button does. |
 | <a id="pepper-pl-material-3-loading-indicator"></a>**Material 3 loading indicator** | Shows morphing Material 3 Expressive shapes while pages and lists load. |
 | <a id="pepper-pl-material-3-switches"></a>**Material 3 switches** | Styles in-app switches as Material 3 switches. |
 | <a id="pepper-pl-material-you-accent"></a>**Material You accent** | Adds an accent colour setting to use your system palette on Android 12 and later. |
@@ -2958,8 +3186,12 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="pepper-se-exact-times"></a>**Exact times** | Shows the date and time on deals, discussions and comments instead of how long ago they were posted. |
 | <a id="pepper-se-filter-deals"></a>**Filter deals** | Hides deals by keyword, store, member, category, price, temperature, expiry or in-store availability, using rules you set in the patches menu. |
 | <a id="pepper-se-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
+| <a id="pepper-se-hide-club-popups"></a>**Hide Club popups** | Removes the Club points popups after voting and the visit challenge popup on the home screen. |
+| <a id="pepper-se-hide-deal-page-prompts"></a>**Hide deal page prompts** | Removes the Never miss a deal alert suggestions and the vote prompt from deal pages. |
+| <a id="pepper-se-hide-deal-suggestions"></a>**Hide deal suggestions** | Removes the You may also like section from deal pages. |
 | <a id="pepper-se-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="pepper-se-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
+| <a id="pepper-se-mark-alerts-read-on-open"></a>**Mark alerts read on open** | Marks the Alerts list as read each time you open it, as its Mark all as read button does. |
 | <a id="pepper-se-material-3-loading-indicator"></a>**Material 3 loading indicator** | Shows morphing Material 3 Expressive shapes while pages and lists load. |
 | <a id="pepper-se-material-3-switches"></a>**Material 3 switches** | Styles in-app switches as Material 3 switches. |
 | <a id="pepper-se-material-you-accent"></a>**Material You accent** | Adds an accent colour setting to use your system palette on Android 12 and later. |
@@ -2996,14 +3228,15 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 2.106.0 | 2.106.1 | 2.107.0 |
-| :---: | :---: | :---: |
+| 2.106.1 | 2.107.0 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
 | <a id="perplexity-amoled-dark-theme"></a>[**AMOLED dark theme**](patches/src/main/kotlin/app/morphe/patches/perplexity/misc/theme/AmoledThemePatch.kt) | Replaces the dark theme background with pure black. |
 | <a id="perplexity-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/perplexity/misc/tracking/DisableTrackingPatch.kt) | Stops usage events, crash reports and performance data from reaching Perplexity, Singular and Firebase. |
 | <a id="perplexity-gmscore-support"></a>**GmsCore support** | Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed. |
+| <a id="perplexity-hide-assistant-promotions"></a>[**Hide assistant promotions**](patches/src/main/kotlin/app/morphe/patches/perplexity/layout/home/HideAssistantPromotionsPatch.kt) | Hides the Perplexity Assistant banner and the assistant setup card from the Home screen. |
 | <a id="perplexity-hide-search-mode-and-model-buttons"></a>[**Hide search mode and model buttons**](patches/src/main/kotlin/app/morphe/patches/perplexity/layout/composer/HideModeAndModelButtonsPatch.kt) | Hides the search mode switch and the model picker below the ask box. Keeps the plus, microphone, voice mode and Send buttons. |
 | <a id="perplexity-hide-upgrade-promotions"></a>[**Hide upgrade promotions**](patches/src/main/kotlin/app/morphe/patches/perplexity/misc/upselling/HideUpgradePromotionsPatch.kt) | Hides the subscription offer after signing in, the Upgrade plan banner, home screen promotions and upgrade cards in answers. Plan limits still apply. |
 | <a id="perplexity-hide-voice-buttons"></a>[**Hide voice buttons**](patches/src/main/kotlin/app/morphe/patches/perplexity/layout/composer/HideVoiceButtonsPatch.kt) | Hides the microphone and voice mode buttons below the ask box. Keeps the plus, search mode, model and Send buttons. |
@@ -3016,8 +3249,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 1.791.265 | 1.802.266 | 1.811.267 | 1.823.268 |
-| :---: | :---: | :---: | :---: |
+| 1.811.267 | 1.823.268 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -3179,8 +3412,12 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="preisj-ger-exact-times"></a>**Exact times** | Shows the date and time on deals, discussions and comments instead of how long ago they were posted. |
 | <a id="preisj-ger-filter-deals"></a>**Filter deals** | Hides deals by keyword, store, member, category, price, temperature, expiry or in-store availability, using rules you set in the patches menu. |
 | <a id="preisj-ger-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
+| <a id="preisj-ger-hide-club-popups"></a>**Hide Club popups** | Removes the Club points popups after voting and the visit challenge popup on the home screen. |
+| <a id="preisj-ger-hide-deal-page-prompts"></a>**Hide deal page prompts** | Removes the Never miss a deal alert suggestions and the vote prompt from deal pages. |
+| <a id="preisj-ger-hide-deal-suggestions"></a>**Hide deal suggestions** | Removes the You may also like section from deal pages. |
 | <a id="preisj-ger-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="preisj-ger-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
+| <a id="preisj-ger-mark-alerts-read-on-open"></a>**Mark alerts read on open** | Marks the Alerts list as read each time you open it, as its Mark all as read button does. |
 | <a id="preisj-ger-material-3-loading-indicator"></a>**Material 3 loading indicator** | Shows morphing Material 3 Expressive shapes while pages and lists load. |
 | <a id="preisj-ger-material-3-switches"></a>**Material 3 switches** | Styles in-app switches as Material 3 switches. |
 | <a id="preisj-ger-material-you-accent"></a>**Material You accent** | Adds an accent colour setting to use your system palette on Android 12 and later. |
@@ -3232,8 +3469,12 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="promodescuentos-exact-times"></a>**Exact times** | Shows the date and time on deals, discussions and comments instead of how long ago they were posted. |
 | <a id="promodescuentos-filter-deals"></a>**Filter deals** | Hides deals by keyword, store, member, category, price, temperature, expiry or in-store availability, using rules you set in the patches menu. |
 | <a id="promodescuentos-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
+| <a id="promodescuentos-hide-club-popups"></a>**Hide Club popups** | Removes the Club points popups after voting and the visit challenge popup on the home screen. |
+| <a id="promodescuentos-hide-deal-page-prompts"></a>**Hide deal page prompts** | Removes the Never miss a deal alert suggestions and the vote prompt from deal pages. |
+| <a id="promodescuentos-hide-deal-suggestions"></a>**Hide deal suggestions** | Removes the You may also like section from deal pages. |
 | <a id="promodescuentos-keep-event-icon"></a>**Keep event icon** | Keeps the selected event icon after the event ends. |
 | <a id="promodescuentos-local-keyword-alerts"></a>**Local keyword alerts** | Keeps keyword alerts on the device and notifies you about new matching deals. Add and manage them from the main screen menu. Requires a standard install. |
+| <a id="promodescuentos-mark-alerts-read-on-open"></a>**Mark alerts read on open** | Marks the Alerts list as read each time you open it, as its Mark all as read button does. |
 | <a id="promodescuentos-material-3-loading-indicator"></a>**Material 3 loading indicator** | Shows morphing Material 3 Expressive shapes while pages and lists load. |
 | <a id="promodescuentos-material-3-switches"></a>**Material 3 switches** | Styles in-app switches as Material 3 switches. |
 | <a id="promodescuentos-material-you-accent"></a>**Material You accent** | Adds an accent colour setting to use your system palette on Android 12 and later. |
@@ -3274,8 +3515,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 2.2.0-gms | 2.2.0-nogms |
-| :---: | :---: |
+| 2.2.0-gms | 2.2.0-nogms | 2.2.1-nogms |
+| :---: | :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -3293,16 +3534,18 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 7.12.11 | 7.12.13 | 7.12.14 |
-| :---: | :---: | :---: |
+| 7.12.13 | 7.12.14 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
 | <a id="proton-mail-amoled-dark-theme"></a>[**AMOLED dark theme**](patches/src/main/kotlin/app/morphe/patches/protonmail/misc/theme/AmoledThemePatch.kt) | Replaces the dark theme background with pure black and can dim menus, bars and buttons. |
 | <a id="proton-mail-custom-accent-color"></a>[**Custom accent color**](patches/src/main/kotlin/app/morphe/patches/protonmail/misc/theme/AccentColorPatch.kt) | Changes the accent color. Choose a color in the patches menu. |
+| <a id="proton-mail-gmscore-support"></a>**GmsCore support** | Receives push notifications through GmsCore. Requires GmsCore to be installed. |
 | <a id="proton-mail-hide-layout-components"></a>[**Hide layout components**](patches/src/main/kotlin/app/morphe/patches/protonmail/misc/layout/HideLayoutComponentsPatch.kt) | Adds settings to hide the Subscription and Report a problem sidebar entries. |
-| <a id="proton-mail-hide-upgrade-promotions"></a>[**Hide upgrade promotions**](patches/src/main/kotlin/app/morphe/patches/protonmail/misc/upselling/HideUpgradePromotionsPatch.kt) | Hides upgrade buttons, sidebar promotions, upgrade banners and sale screens. |
-| <a id="proton-mail-m3e-loading-indicator"></a>[**M3E loading indicator**](patches/src/main/kotlin/app/morphe/patches/protonmail/misc/loadingindicator/LoadingIndicatorPatch.kt) | Shows the pull to refresh indicator as the Material 3 Expressive shape-morphing loading indicator. |
+| <a id="proton-mail-hide-upgrade-promotions"></a>[**Hide upgrade promotions**](patches/src/main/kotlin/app/morphe/patches/protonmail/misc/upselling/HideUpgradePromotionsPatch.kt) | Hides upgrade buttons, sidebar promotions, upgrade banners and promotional screens. |
+| <a id="proton-mail-keep-list-position"></a>[**Keep list position**](patches/src/main/kotlin/app/morphe/patches/protonmail/misc/listposition/KeepListPositionPatch.kt) | Keeps the message list in place when selecting emails and shows Select All in the toolbar. |
+| <a id="proton-mail-m3e-loading-indicator"></a>[**M3E loading indicator**](patches/src/main/kotlin/app/morphe/patches/protonmail/misc/loadingindicator/LoadingIndicatorPatch.kt) | Shows pull to refresh and loading spinners as the Material 3 Expressive shape-morphing loading indicator. |
 | <a id="proton-mail-material-3-switches"></a>[**Material 3 switches**](patches/src/main/kotlin/app/morphe/patches/protonmail/misc/materialswitch/MaterialSwitchesPatch.kt) | Shows switches in the Material 3 style with check and close icons. |
 | <a id="proton-mail-per-account-notifications"></a>[**Per-account notifications**](patches/src/main/kotlin/app/morphe/patches/protonmail/misc/notifications/AccountNotificationsPatch.kt) | Turns off new mail notifications for chosen signed-in accounts, with a switch for each account in the patches menu. |
 | <a id="proton-mail-remove-sent-from-signature"></a>[**Remove 'Sent from' signature**](patches/src/main/kotlin/app/morphe/patches/protonmail/signature/RemoveSentFromSignaturePatch.kt) | Removes the 'Sent from Proton Mail' signature and unlocks the mobile signature setting. |
@@ -3319,8 +3562,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 1.41.5 | 1.42.1 | 1.43.0 |
-| :---: | :---: | :---: |
+| 1.42.1 | 1.43.0 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -3369,7 +3612,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 5.21.57.0 | 5.22.3.0 |
+| 5.22.3.0 | 5.22.38.0 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -3377,6 +3620,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="proton-vpn-amoled-dark-theme"></a>[**AMOLED dark theme**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/theme/AmoledThemePatch.kt) | Replaces the dark theme background with pure black and can dim menus, bars and buttons. |
 | <a id="proton-vpn-custom-accent-color"></a>[**Custom accent color**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/theme/AccentColorPatch.kt) | Changes the accent color. Choose a color in the patches menu. |
 | <a id="proton-vpn-disable-telemetry"></a>[**Disable telemetry**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/telemetry/DisableTelemetryPatch.kt) | Stops sending usage statistics and diagnostics to Proton. |
+| <a id="proton-vpn-enable-guest-mode"></a>[**Enable guest mode**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/guest/EnableGuestModePatch.kt) | Adds Continue as guest to the welcome screen and the Android TV sign-in screen, and moves the human check puzzle piece with remote arrow keys. |
 | <a id="proton-vpn-floating-navigation-bar"></a>[**Floating navigation bar**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/navigationbar/FloatingNavigationBarPatch.kt) | Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
 | <a id="proton-vpn-hide-upgrade-promotions"></a>[**Hide upgrade promotions**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/upselling/HideUpgradePromotionsPatch.kt) | Hides settings that need a paid plan, upgrade banners, the Discover VPN Plus carousel and special offers. |
 | <a id="proton-vpn-material-3-switches"></a>[**Material 3 switches**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/theme/MaterialSwitchesPatch.kt) | Adds check and close icons to switches. |
@@ -3399,7 +3643,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 5.21.57.0 | 5.22.3.0 |
+| 5.22.3.0 | 5.22.38.0 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -3407,7 +3651,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="proton-vpn-f-droid-amoled-dark-theme"></a>**AMOLED dark theme** | Replaces the dark theme background with pure black and can dim menus, bars and buttons. |
 | <a id="proton-vpn-f-droid-custom-accent-color"></a>**Custom accent color** | Changes the accent color. Choose a color in the patches menu. |
 | <a id="proton-vpn-f-droid-disable-telemetry"></a>**Disable telemetry** | Stops sending usage statistics and diagnostics to Proton. |
-| <a id="proton-vpn-f-droid-enable-guest-mode"></a>[**Enable guest mode**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/guest/EnableGuestModePatch.kt) | Adds Continue as guest to the welcome screen. |
+| <a id="proton-vpn-f-droid-enable-guest-mode"></a>**Enable guest mode** | Adds Continue as guest to the welcome screen and the Android TV sign-in screen, and moves the human check puzzle piece with remote arrow keys. |
 | <a id="proton-vpn-f-droid-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
 | <a id="proton-vpn-f-droid-hide-upgrade-promotions"></a>**Hide upgrade promotions** | Hides settings that need a paid plan, upgrade banners, the Discover VPN Plus carousel and special offers. |
 | <a id="proton-vpn-f-droid-material-3-switches"></a>**Material 3 switches** | Adds check and close icons to switches. |
@@ -3445,8 +3689,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 3.4.2 | 3.4.5 | 3.4.7 |
-| :---: | :---: | :---: |
+| 3.4.5 | 3.4.7 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -3461,6 +3705,21 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="public-remove-promotions"></a>[**Remove promotions**](patches/src/main/kotlin/app/morphe/patches/publicvideos/promotions/RemovePromotionsPatch.kt) | Removes advertiser banners under posts, the VIP package and advertising offers on the profile, and the pop-ups over bottom bar tabs. |
 | <a id="public-remove-screenshot-restriction"></a>[**Remove screenshot restriction**](patches/src/main/kotlin/app/morphe/patches/publicvideos/misc/screenshot/RemoveScreenshotRestrictionPatch.kt) | Allows screenshots and screen recording on every screen. |
 | <a id="public-remove-startup-animation"></a>[**Remove startup animation**](patches/src/main/kotlin/app/morphe/patches/publicvideos/misc/splash/RemoveStartupAnimationPatch.kt) | Opens the app without playing the animated logo on launch. |
+
+---
+
+## Punto (com.meloni.punto.app)
+
+<img src="https://publicmetadata.co.uk/com.meloni.punto.app" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 8.1 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="punto-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/punto/misc/premium/UnlockPremiumPatch.kt) | Removes ads, the premium card and the premium pop-up, puts Restore Purchases in place of the Rate row in Settings, and unlocks all colors and the Golden Theme. |
 
 ---
 
@@ -3488,12 +3747,14 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 2.2.221 | 2.2.224 | 2.2.227 | 2.2.229 |
-| :---: | :---: | :---: | :---: |
+| 2.2.227 | 2.2.229 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
-| <a id="qr-barcode-scanner-hide-ads"></a>[**Hide ads**](patches/src/main/kotlin/app/morphe/patches/gammascan/ads/HideAdsPatch.kt) | Disables banner, interstitial, and native ads. |
+| <a id="qr-barcode-scanner-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/gammascan/tracking/DisableTrackingPatch.kt) | Stops Firebase Analytics from collecting usage data. |
+| <a id="qr-barcode-scanner-hide-ads"></a>[**Hide ads**](patches/src/main/kotlin/app/morphe/patches/gammascan/ads/HideAdsPatch.kt) | Disables banner, interstitial, and native ads, and removes the Remove ads row from the side menu. |
+| <a id="qr-barcode-scanner-remove-rating-prompt"></a>[**Remove rating prompt**](patches/src/main/kotlin/app/morphe/patches/gammascan/rating/RemoveRatingPromptPatch.kt) | Removes the "How do you like this app?" dialog. |
 
 ---
 
@@ -3523,6 +3784,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
+| <a id="quitzilla-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/quitzilla/misc/tracking/DisableTrackingPatch.kt) | Stops Firebase Analytics, Crashlytics and Firebase Sessions from collecting usage data. |
 | <a id="quitzilla-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/quitzilla/premium/UnlockPremiumPatch.kt) | Unlocks premium features and removes ads. |
 
 ---
@@ -3548,8 +3810,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 11.20.1 | 11.23.0 | 11.24.0 | 11.27.0 |
-| :---: | :---: | :---: | :---: |
+| 11.24.0 | 11.27.0 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -3668,7 +3930,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
-| <a id="redreader-filter-posts"></a>[**Filter posts**](patches/src/main/kotlin/app/morphe/patches/redreader/layout/filter/FilterPostsPatch.kt) | Filters posts by title keyword, subreddit name or post flair, with regular expression support. |
+| <a id="redreader-filter-posts"></a>[**Filter posts**](patches/src/main/kotlin/app/morphe/patches/redreader/layout/filter/FilterPostsPatch.kt) | Filters posts by title keyword, subreddit name, post flair, author or link domain, with regular expression support. |
 | <a id="redreader-fix-login"></a>[**Fix login**](patches/src/main/kotlin/app/morphe/patches/redreader/misc/login/FixLoginPatch.kt) | Enables Reddit login without entering a client ID. |
 
 ---
@@ -3684,7 +3946,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
-| <a id="redreader-alpha-filter-posts"></a>**Filter posts** | Filters posts by title keyword, subreddit name or post flair, with regular expression support. |
+| <a id="redreader-alpha-filter-posts"></a>**Filter posts** | Filters posts by title keyword, subreddit name, post flair, author or link domain, with regular expression support. |
 | <a id="redreader-alpha-fix-login"></a>**Fix login** | Enables Reddit login without entering a client ID. |
 
 ---
@@ -3752,6 +4014,21 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 ---
 
+## RPG Companion App (com.blastervla.rpgcompanion.rpg_companion_app)
+
+<img src="https://publicmetadata.co.uk/com.blastervla.rpgcompanion.rpg_companion_app" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 1.6.0 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="rpg-companion-app-remove-ads"></a>[**Remove ads**](patches/src/main/kotlin/app/morphe/patches/rpgcompanion/misc/ads/RemoveAdsPatch.kt) | Removes banner, interstitial and rewarded video ads and the ad consent form. Cosmetics that cost ad credits can only be bought. |
+
+---
+
 ## Rubber Bands (app.rubberbands.fit)
 
 <img src="https://publicmetadata.co.uk/app.rubberbands.fit" width="48" height="48" align="top" alt="">
@@ -3810,6 +4087,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
+| <a id="shotsy-glp-1-tracker-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/shotsy/misc/tracking/DisableTrackingPatch.kt) | Stops AppsFlyer, Crashlytics and Firebase Sessions from collecting usage data. |
 | <a id="shotsy-glp-1-tracker-gmscore-support"></a>**GmsCore support** | Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed. |
 | <a id="shotsy-glp-1-tracker-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/shotsy/misc/premium/UnlockPremiumPatch.kt) | Enables Shotsy+ and medication level charts. |
 
@@ -3827,9 +4105,25 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | Patch | Details |
 |---|---|
 | <a id="showly-amoled-dark-theme"></a>[**AMOLED dark theme**](patches/src/main/kotlin/app/morphe/patches/showly/misc/theme/AmoledThemePatch.kt) | Replaces the dark theme background with pure black. |
-| <a id="showly-disable-analytics"></a>[**Disable analytics**](patches/src/main/kotlin/app/morphe/patches/showly/misc/analytics/DisableAnalyticsPatch.kt) | Stops Firebase Analytics, Crashlytics and Sessions, Play Billing diagnostics, Qonversion crash reports and Facebook attribution, advertising ID and install referrer collection, and Play Store update checks. Drops the permission to change network state. |
+| <a id="showly-disable-analytics"></a>[**Disable analytics**](patches/src/main/kotlin/app/morphe/patches/showly/misc/analytics/DisableAnalyticsPatch.kt) | Stops Firebase Analytics, Crashlytics and Sessions, Play Billing diagnostics, Qonversion crash reports and Facebook attribution, advertising ID and install referrer collection, and Play Store update checks. Drops the permission to change network state. Qonversion, Firebase Remote Config and push messaging still connect. |
 | <a id="showly-floating-navigation-bar"></a>[**Floating navigation bar**](patches/src/main/kotlin/app/morphe/patches/showly/layout/navigationbar/FloatingNavigationBarPatch.kt) | Shows the bottom tabs in a floating glass bar over the page, with an option for a glass search bar. Blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
 | <a id="showly-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/showly/misc/premium/UnlockPremiumPatch.kt) | Unlocks ad removal, light theme, custom images, list view types, quick ratings, transparent widgets, and the News feed. |
+
+---
+
+## Shreddit (com.palmtronix.shreddit.v1)
+
+<img src="https://publicmetadata.co.uk/com.palmtronix.shreddit.v1" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 5.56.261125 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="shreddit-unlock-pro"></a>[**Unlock Pro**](patches/src/main/kotlin/app/morphe/patches/shreddit/misc/pro/UnlockProPatch.kt) | Unlocks Shreddit Pro Lifetime: all 16 erase standards with up to 7 passes, erase verification, external and OTG storage, file-system metadata erasure, simultaneous and background jobs, passcode and biometric lock, and the dark theme. Removes ads and the Google Play billing connection. |
+| <a id="shreddit-work-offline"></a>[**Work offline**](patches/src/main/kotlin/app/morphe/patches/shreddit/misc/offline/WorkOfflinePatch.kt) | Skips the remote settings download and the recovery email upload to the developer's server at launch. Passcode recovery by email still needs a connection. Includes Unlock Pro, which removes ads. |
 
 ---
 
@@ -3848,6 +4142,36 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 ---
 
+## Simkl Lists (com.simkl.lists)
+
+<img src="https://publicmetadata.co.uk/com.simkl.lists" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 1.6.1 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="simkl-lists-open-imdb-and-tmdb-links"></a>[**Open IMDb and TMDB links**](patches/src/main/kotlin/app/morphe/patches/simkl/links/OpenImdbAndTmdbLinksPatch.kt) | Offers Simkl for IMDb and TMDB movie and show links and opens the title's search result. |
+
+---
+
+## Siro: Data Usage Monitor (com.mosh.siro)
+
+<img src="https://publicmetadata.co.uk/com.mosh.siro" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 3.0.1 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="siro-data-usage-monitor-unlock-pro"></a>[**Unlock Pro**](patches/src/main/kotlin/app/morphe/patches/siro/misc/premium/UnlockProPatch.kt) | Unlocks Siro Pro, including all widget styles and themes. |
+
+---
+
 ## Spike Stats - Valorant Tracker (crocusgames.com.spikestats)
 
 <img src="https://publicmetadata.co.uk/crocusgames.com.spikestats" width="48" height="48" align="top" alt="">
@@ -3860,6 +4184,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | Patch | Details |
 |---|---|
 | <a id="spike-stats-valorant-tracker-remove-banner-ads"></a>[**Remove banner ads**](patches/src/main/kotlin/app/morphe/patches/spikestats/ads/RemoveBannerAdsPatch.kt) | Removes banner ads from match summaries and details. |
+| <a id="spike-stats-valorant-tracker-remove-full-screen-ads"></a>[**Remove full-screen ads**](patches/src/main/kotlin/app/morphe/patches/spikestats/ads/RemoveFullScreenAdsPatch.kt) | Removes the full-screen ads shown when opening a match. |
 
 ---
 
@@ -3953,8 +4278,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 4.29.0 | 4.30.0 | 4.30.5 |
-| :---: | :---: | :---: |
+| 4.30.5 | 4.31.0 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -3970,6 +4295,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="terabox-hide-pending-backup-card"></a>[**Hide pending backup card**](patches/src/main/kotlin/app/morphe/patches/terabox/misc/backup/HidePendingBackupCardPatch.kt) | Removes the pending backup card and the camera upload prompt from the top of the Transfer List. |
 | <a id="terabox-hide-promotions"></a>[**Hide promotions**](patches/src/main/kotlin/app/morphe/patches/terabox/misc/promotions/HidePromotionsPatch.kt) | Removes Premium and sale offers, plus prize and campaign cards, speed-up prompts, floating invites and coupon popups. |
 | <a id="terabox-hide-video-recommendations"></a>[**Hide video recommendations**](patches/src/main/kotlin/app/morphe/patches/terabox/misc/recommendations/HideVideoRecommendationsPatch.kt) | Removes recommendations below the player. |
+| <a id="terabox-multi-line-file-names"></a>[**Multi-line file names**](patches/src/main/kotlin/app/morphe/patches/terabox/misc/filenames/MultiLineFileNamesPatch.kt) | Shows long file names on up to three lines in Files and search results. |
 | <a id="terabox-remove-recent-panel"></a>[**Remove recent panel**](patches/src/main/kotlin/app/morphe/patches/terabox/misc/recent/RemoveRecentPanelPatch.kt) | Removes Recent, Starred and Offline from Home. |
 | <a id="terabox-show-backup-count"></a>[**Show backup count**](patches/src/main/kotlin/app/morphe/patches/terabox/misc/backup/ShowBackupCountPatch.kt) | Shows remaining files on Home and Photos, including paused backups. |
 | <a id="terabox-sort-by-original-date"></a>[**Sort by original date**](patches/src/main/kotlin/app/morphe/patches/terabox/misc/sort/SortByOriginalDatePatch.kt) | Sorts and displays files by their original modification dates. |
@@ -4006,15 +4332,17 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 |---|---|
 | <a id="tradingview-disable-analytics"></a>[**Disable analytics**](patches/src/main/kotlin/app/morphe/patches/tradingview/misc/analytics/DisableAnalyticsPatch.kt) | Disables Firebase Analytics and Sessions, Snowplow, network telemetry and the advertising ID. |
 | <a id="tradingview-fix-google-sign-in"></a>[**Fix Google sign-in**](patches/src/main/kotlin/app/morphe/patches/tradingview/misc/signin/FixGoogleSignInPatch.kt) | Signs in with Google through a web page. |
-| <a id="tradingview-floating-navigation-bar"></a>[**Floating navigation bar**](patches/src/main/kotlin/app/morphe/patches/tradingview/layout/navigationbar/FloatingNavigationBarPatch.kt) | Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
+| <a id="tradingview-floating-navigation-bar"></a>[**Floating navigation bar**](patches/src/main/kotlin/app/morphe/patches/tradingview/layout/navigationbar/FloatingNavigationBarPatch.kt) | Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later. Starts after you turn it on in the Patches menu. |
 | <a id="tradingview-gmscore-support"></a>**GmsCore support** | Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed. |
-| <a id="tradingview-hide-community-tab"></a>[**Hide Community tab**](patches/src/main/kotlin/app/morphe/patches/tradingview/layout/community/HideCommunityTabPatch.kt) | Hides the Community tab from the bottom bar. |
-| <a id="tradingview-hide-minds-and-ideas-tabs"></a>[**Hide Minds and Ideas tabs**](patches/src/main/kotlin/app/morphe/patches/tradingview/layout/symbol/HideMindsIdeasTabsPatch.kt) | Hides the Minds and Ideas tabs on symbol pages. |
+| <a id="tradingview-hide-community-tab"></a>[**Hide Community tab**](patches/src/main/kotlin/app/morphe/patches/tradingview/layout/community/HideCommunityTabPatch.kt) | Hides the Community tab from the bottom bar. Starts after you turn it on in the Patches menu. |
+| <a id="tradingview-hide-minds-and-ideas-tabs"></a>[**Hide Minds and Ideas tabs**](patches/src/main/kotlin/app/morphe/patches/tradingview/layout/symbol/HideMindsIdeasTabsPatch.kt) | Hides the Minds and Ideas tabs on symbol pages. Starts after you turn it on in the Patches menu. |
 | <a id="tradingview-hide-ads"></a>[**Hide ads**](patches/src/main/kotlin/app/morphe/patches/tradingview/ads/HideAdsPatch.kt) | Hides the ads and upgrade cards in the Ideas and Community feeds. |
 | <a id="tradingview-hide-broker-ui"></a>[**Hide broker UI**](patches/src/main/kotlin/app/morphe/patches/tradingview/misc/brokers/HideBrokerUiPatch.kt) | Hides Trade actions, broker entry points and connect prompts across Explore, symbol pages and the chart. |
 | <a id="tradingview-hide-referral-and-rating-rows"></a>[**Hide referral and rating rows**](patches/src/main/kotlin/app/morphe/patches/tradingview/layout/menu/HideMenuRowsPatch.kt) | Hides Refer a friend and Rate us in the Menu tab. |
 | <a id="tradingview-hide-upgrade-promotions"></a>[**Hide upgrade promotions**](patches/src/main/kotlin/app/morphe/patches/tradingview/misc/upselling/HideUpgradePromotionsPatch.kt) | Hides the Upgrade button, plan banners, subscription card, full-screen sale offers and paywalls. Extra indicators, watchlists, flag colors, alerts, second and tick intervals, and intraday replay are not unlocked. |
-| <a id="tradingview-hide-watchlist-bar"></a>[**Hide watchlist bar**](patches/src/main/kotlin/app/morphe/patches/tradingview/layout/watchlist/HideWatchlistBarPatch.kt) | Hides Add list on free and signed-out accounts, and the watchlist bar when only one watchlist exists. Paid plans keep the bar. |
+| <a id="tradingview-hide-watchlist-bar"></a>[**Hide watchlist bar**](patches/src/main/kotlin/app/morphe/patches/tradingview/layout/watchlist/HideWatchlistBarPatch.kt) | Hides Add list on free and signed-out accounts, and the watchlist bar when only one watchlist exists. Paid plans keep the bar. Starts after you turn it on in the Patches menu. |
+| <a id="tradingview-material-you-colors"></a>[**Material You colors**](patches/src/main/kotlin/app/morphe/patches/tradingview/misc/theme/MaterialYouColorsPatch.kt) | Adds Neutral, Balance and Vivid color styles that follow your wallpaper. Requires Android 12 or later. Starts after you pick a style in the Patches menu. |
+| <a id="tradingview-show-ultimate-badge"></a>[**Show Ultimate badge**](patches/src/main/kotlin/app/morphe/patches/tradingview/layout/badge/ShowUltimateBadgePatch.kt) | Shows the Ultimate badge next to your username in the Menu tab and on your profile. Only you see it, and it unlocks nothing. Starts after you turn it on in the Patches menu. |
 | <a id="tradingview-skip-chart-tour"></a>[**Skip chart tour**](patches/src/main/kotlin/app/morphe/patches/tradingview/chart/tutorial/SkipChartTourPatch.kt) | Skips the toolbar tour that covers the chart on first use and after app updates. |
 | <a id="tradingview-skip-sign-up-screen"></a>[**Skip sign-up screen**](patches/src/main/kotlin/app/morphe/patches/tradingview/misc/onboarding/SkipSignUpPatch.kt) | Opens the app without signing in. Sign in later from the menu. |
 | <a id="tradingview-spoof-signature"></a>[**Spoof signature**](patches/src/main/kotlin/app/morphe/patches/tradingview/misc/fix/signature/SpoofSignaturePatch.kt) | Enables push notifications for alerts. |
@@ -4033,6 +4361,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
+| <a id="trainline-disable-ad-sdks"></a>[**Disable ad SDKs**](patches/src/main/kotlin/app/morphe/patches/trainline/ads/DisableAdSdksPatch.kt) | Stops Google Mobile Ads and OpenWrap from starting with the app. |
+| <a id="trainline-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/trainline/tracking/DisableTrackingPatch.kt) | Stops Branch and Firebase Crashlytics from sending data. |
 | <a id="trainline-hide-ads"></a>[**Hide ads**](patches/src/main/kotlin/app/morphe/patches/trainline/ads/HideAdsPatch.kt) | Removes the adverts shown between search results. |
 
 ---
@@ -4080,6 +4410,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
+| <a id="u-dictionary-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/udictionary/misc/tracking/DisableTrackingPatch.kt) | Stops AppsFlyer, Firebase Analytics and Crashlytics from collecting usage and crash data. |
 | <a id="u-dictionary-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/udictionary/misc/premium/UnlockPremiumPatch.kt) | Unlocks Pro features and removes ads. |
 
 ---
@@ -4095,6 +4426,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
+| <a id="ultimate-guitar-disable-ad-sdks"></a>[**Disable ad SDKs**](patches/src/main/kotlin/app/morphe/patches/ultimateguitar/misc/ads/DisableAdSdksPatch.kt) | Stops AdMob, AppLovin, Unity Ads, Vungle and Facebook Audience Network from starting with the app. |
 | <a id="ultimate-guitar-gmscore-support"></a>**GmsCore support** | Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed. |
 | <a id="ultimate-guitar-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/ultimateguitar/misc/premium/UnlockPremiumPatch.kt) | Unlocks Pro, Sing and Practice features and removes ads. Paid course lessons and Songbooks are not unlocked. |
 
@@ -4163,13 +4495,16 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 29.8.1.0 | 29.6.0.0 |
-| :---: | :---: |
+| 🧪&nbsp;29.10.1-b.0 | 29.9.0.0 | 29.8.1.0 |
+| :---: | :---: | :---: |
 
 | Patch | Details |
 |---|---|
+| <a id="viber-chat-backup-to-file"></a>[**Chat backup to file**](patches/src/main/kotlin/app/morphe/patches/viber/misc/chatbackup/ChatBackupToFilePatch.kt) | Adds a Chat backups screen to the patches menu. Back up chats saves messages to a file you choose and Restore chats reads them back, without Google Drive. Scheduled backups save to a folder on a timer while Viber is open. |
+| <a id="viber-clone-app"></a>[**Clone app**](patches/src/main/kotlin/app/morphe/patches/viber/misc/clone/CloneAppPatch.kt) | Installs Viber as a separate app with its own data. Also applies Spoof signature.<br><sub>Options: Package name, App name</sub> |
+| <a id="viber-compact-chatgpt-replies"></a>[**Compact ChatGPT replies**](patches/src/main/kotlin/app/morphe/patches/viber/layout/ai/CompactChatGptRepliesPatch.kt) | Shows ChatGPT text replies in chats as one line with an Expand link that opens the reply, the quoted message and the rating buttons, all in the normal message bubble. |
 | <a id="viber-disable-ai-features"></a>[**Disable AI features**](patches/src/main/kotlin/app/morphe/patches/viber/layout/ai/DisableAiFeaturesPatch.kt) | Removes AI, Dailies and inline Translate, and hides ChatGPT replies in chats behind a Show reply link. |
-| <a id="viber-disable-analytics"></a>[**Disable analytics**](patches/src/main/kotlin/app/morphe/patches/viber/misc/analytics/DisableAnalyticsPatch.kt) | Stops Mixpanel, Adjust, Braze, Firebase, Crashlytics and Snap Kit from collecting and sending usage data, and stops Meta Audience Network from starting with the app. |
+| <a id="viber-disable-analytics"></a>[**Disable analytics**](patches/src/main/kotlin/app/morphe/patches/viber/misc/analytics/DisableAnalyticsPatch.kt) | Stops Viber's own analytics, Mixpanel, Adjust, Braze, Firebase, Crashlytics and Snap Kit from collecting and sending usage data, and stops Meta Audience Network from starting with the app. |
 | <a id="viber-disable-update-prompts"></a>[**Disable update prompts**](patches/src/main/kotlin/app/morphe/patches/viber/misc/updates/DisableUpdatePromptsPatch.kt) | Stops the Google Play update dialog, the suggested and required upgrade dialogs and the update request on links this version can't open. Viber's servers can still stop serving an old version. |
 | <a id="viber-disappearing-media-privacy"></a>[**Disappearing media privacy**](patches/src/main/kotlin/app/morphe/patches/viber/layout/mediaprivacy/DisappearingMediaPrivacyPatch.kt) | Stops screenshot alerts and opening reports for disappearing messages. Opening reports resume once you read a newer message in that chat. |
 | <a id="viber-enable-viber-plus-features"></a>[**Enable Viber Plus features**](patches/src/main/kotlin/app/morphe/patches/viber/misc/premium/UnlockViberPlusPatch.kt) | Enables Viber Plus app icons and the typing privacy switch. The Plus badge and Invisible Mode need a paid subscription. |
@@ -4183,12 +4518,14 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="viber-hide-viber-dating"></a>[**Hide Viber Dating**](patches/src/main/kotlin/app/morphe/patches/viber/layout/dating/HideViberDatingPatch.kt) | Hides the Viber Dating entry in Settings and the Start dating banner in Chats, and sets the top bar dating icon to Hide by default. |
 | <a id="viber-hide-viber-out-and-channel-promotions"></a>[**Hide Viber Out and channel promotions**](patches/src/main/kotlin/app/morphe/patches/viber/layout/promotions/HidePromotionsPatch.kt) | Hides the Viber Out banners and intro on the Calls tab and keypad, and the channel and bot suggestions in the chat list. |
 | <a id="viber-hide-ads"></a>[**Hide ads**](patches/src/main/kotlin/app/morphe/patches/viber/ads/HideAdsPatch.kt) | Hides ads in the chat list, the More screen, Explore, search and after calls. |
+| <a id="viber-hide-foldered-groups"></a>[**Hide foldered groups**](patches/src/main/kotlin/app/morphe/patches/viber/layout/folderedgroups/HideFolderedGroupsPatch.kt) | Hides groups and communities in your folders from the All tab |
 | <a id="viber-hide-image-remix"></a>[**Hide image remix**](patches/src/main/kotlin/app/morphe/patches/viber/layout/remix/HideImageRemixPatch.kt) | Hides Remix actions and the Remix introduction popup on images. |
 | <a id="viber-hide-navigation-buttons"></a>[**Hide navigation buttons**](patches/src/main/kotlin/app/morphe/patches/viber/layout/navigation/HideNavigationButtonsPatch.kt) | Hides the chosen tabs from the bottom bar. |
 | <a id="viber-ignore-accents-in-contact-search"></a>[**Ignore accents in contact search**](patches/src/main/kotlin/app/morphe/patches/viber/misc/contactsearch/IgnoreAccentsInContactSearchPatch.kt) | Matches accented contact names when the search has no accents. |
 | <a id="viber-keep-deleted-messages"></a>[**Keep deleted messages**](patches/src/main/kotlin/app/morphe/patches/viber/misc/keepdeleted/KeepDeletedMessagesPatch.kt) | Keeps incoming messages the sender deleted for everyone and marks them as deleted. Wins over Remove deleted message notices for those messages. |
 | <a id="viber-keep-edit-history"></a>[**Keep edit history**](patches/src/main/kotlin/app/morphe/patches/viber/misc/edithistory/KeepEditHistoryPatch.kt) | Keeps earlier versions of messages that you or other people edit and adds Edit history to the message menu. Saves the versions on this device, outside Viber backups. |
 | <a id="viber-link-as-secondary-device"></a>[**Link as secondary device**](patches/src/main/kotlin/app/morphe/patches/viber/misc/secondary/LinkAsSecondaryDevicePatch.kt) | Links to your main Viber phone. |
+| <a id="viber-mute-reaction-sound"></a>[**Mute reaction sound**](patches/src/main/kotlin/app/morphe/patches/viber/misc/reactionsound/MuteReactionSoundPatch.kt) | Turns off the sound when you react to a message. Other sounds keep playing. |
 | <a id="viber-raise-folder-limit"></a>[**Raise folder limit**](patches/src/main/kotlin/app/morphe/patches/viber/layout/folders/RaiseFolderLimitPatch.kt) | Allows up to 10 chat folders. |
 | <a id="viber-remove-caller-id-prompts"></a>[**Remove Caller ID prompts**](patches/src/main/kotlin/app/morphe/patches/viber/layout/callerid/RemoveCallerIdPromptsPatch.kt) | Removes Caller ID introduction sheets and the Calls tab banner. |
 | <a id="viber-remove-chat-payment-actions"></a>[**Remove chat payment actions**](patches/src/main/kotlin/app/morphe/patches/viber/layout/payments/RemoveChatPaymentsPatch.kt) | Removes payment actions from chat menus. |
@@ -4198,7 +4535,9 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="viber-remove-online-status-limit"></a>[**Remove online status limit**](patches/src/main/kotlin/app/morphe/patches/viber/misc/onlinestatus/RemoveOnlineStatusLimitPatch.kt) | Removes the 24-hour wait between online status changes. |
 | <a id="viber-remove-typing-privacy-banner"></a>[**Remove typing privacy banner**](patches/src/main/kotlin/app/morphe/patches/viber/layout/typingbanner/RemoveTypingPrivacyBannerPatch.kt) | Removes typing privacy promotions. |
 | <a id="viber-save-disappearing-media"></a>[**Save disappearing media**](patches/src/main/kotlin/app/morphe/patches/viber/layout/media/SaveDisappearingMediaPatch.kt) | Shows Save to gallery for disappearing photos and videos. |
+| <a id="viber-send-any-file-type"></a>[**Send any file type**](patches/src/main/kotlin/app/morphe/patches/viber/misc/filetypes/SendAnyFileTypePatch.kt) | Lets you pick and send files of any type, such as APK files, from the Send file browser and from other apps. |
 | <a id="viber-show-who-called-in-groups"></a>[**Show who called in groups**](patches/src/main/kotlin/app/morphe/patches/viber/layout/calls/ShowWhoCalledInGroupsPatch.kt) | Shows the caller's name under missed and answered calls in group chats. |
+| <a id="viber-snooze-chats-forever"></a>[**Snooze chats forever**](patches/src/main/kotlin/app/morphe/patches/viber/misc/snooze/SnoozeChatsForeverPatch.kt) | Keeps snoozed chats muted at the bottom of the chat list until you unsnooze them. |
 | <a id="viber-spoof-signature"></a>[**Spoof signature**](patches/src/main/kotlin/app/morphe/patches/viber/misc/fix/signature/SpoofSignaturePatch.kt) | Lets the app send and receive messages and get its push token. |
 | <a id="viber-start-folder"></a>[**Start folder**](patches/src/main/kotlin/app/morphe/patches/viber/layout/startfolder/StartFolderPatch.kt) | Opens Chats in the selected folder. |
 | <a id="viber-unfiled-chats"></a>[**Unfiled chats**](patches/src/main/kotlin/app/morphe/patches/viber/layout/unfiled/UnfiledChatsPatch.kt) | Adds a folder tab for chats outside your custom folders. |
@@ -4247,6 +4586,7 @@ Questions about Drive backup and restore go to [Q&A #1052](https://github.com/hx
 
 | Patch | Details |
 |---|---|
+| <a id="video-mp3-converter-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/videomp3converter/tracking/DisableTrackingPatch.kt) | Stops Firebase Analytics and Firebase Sessions from collecting usage data. |
 | <a id="video-mp3-converter-remove-ads"></a>[**Remove ads**](patches/src/main/kotlin/app/morphe/patches/videomp3converter/ads/RemoveAdsPatch.kt) | Removes ads. |
 
 ---
@@ -4278,6 +4618,7 @@ Questions about Drive backup and restore go to [Q&A #1052](https://github.com/hx
 
 | Patch | Details |
 |---|---|
+| <a id="vocat-my-own-vocabulary-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/vocat/misc/tracking/DisableTrackingPatch.kt) | Stops Firebase Analytics, Crashlytics and Firebase Sessions from collecting usage data. |
 | <a id="vocat-my-own-vocabulary-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/vocat/misc/premium/UnlockPremiumPatch.kt) | Unlocks FSRS review, review sorting, FSRS statistics and widgets, and removes banner ads. |
 
 ---
@@ -4321,8 +4662,8 @@ Questions about Drive backup and restore go to [Q&A #1052](https://github.com/hx
 
 **Supported versions:**
 
-| 2.3.0 | 2.3.1 | 2.3.2 |
-| :---: | :---: | :---: |
+| 2.3.1 | 2.3.2 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -4404,6 +4745,8 @@ Questions about Drive backup and restore go to [Q&A #1052](https://github.com/hx
 
 | Patch | Details |
 |---|---|
+| <a id="wattpad-amoled-dark-theme"></a>[**AMOLED dark theme**](patches/src/main/kotlin/app/morphe/patches/wattpad/misc/theme/AmoledThemePatch.kt) | Replaces the dark theme background with pure black. |
+| <a id="wattpad-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/wattpad/misc/tracking/DisableTrackingPatch.kt) | Stops Crashlytics, Firebase Sessions, AppsFlyer, comScore and Play Billing logging from collecting usage data. |
 | <a id="wattpad-gmscore-support"></a>**GmsCore support** | Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed. |
 | <a id="wattpad-hide-ads"></a>[**Hide ads**](patches/src/main/kotlin/app/morphe/patches/wattpad/ads/HideAdsPatch.kt) | Hides ads in the library, story pages, reader and comments. Rewarded videos for coins still play. |
 | <a id="wattpad-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/wattpad/misc/premium/UnlockPremiumPatch.kt) | Unlocks Premium+ with unlimited offline stories, reading themes and no interstitials in the reader. Paid stories still cost coins. |
@@ -4425,6 +4768,22 @@ Questions about Drive backup and restore go to [Q&A #1052](https://github.com/hx
 
 ---
 
+## Weekly Calendar (net.brilliantseasons.weeklycalendar_notes)
+
+<img src="https://publicmetadata.co.uk/net.brilliantseasons.weeklycalendar_notes" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 1.31 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="weekly-calendar-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/weeklycalendar/misc/tracking/DisableTrackingPatch.kt) | Stops Firebase Analytics, Crashlytics, Firebase Sessions and Play Billing diagnostics from sending usage data. |
+| <a id="weekly-calendar-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/weeklycalendar/misc/premium/UnlockPremiumPatch.kt) | Unlocks all color categories, statuses and progress levels, event times, longer recurrences, search, sorting, app themes, 24-hour format, and note export and import. Removes the rating dialog and the Rate menu item. |
+
+---
+
 ## what3words (com.what3words.android)
 
 <img src="https://publicmetadata.co.uk/com.what3words.android" width="48" height="48" align="top" alt="">
@@ -4441,6 +4800,22 @@ Questions about Drive backup and restore go to [Q&A #1052](https://github.com/hx
 
 ---
 
+## Word Finder (com.uluza.wordmachine.android)
+
+<img src="https://publicmetadata.co.uk/com.uluza.wordmachine.android" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 2.4.1+fdc365c4 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="word-finder-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/wordmachine/misc/tracking/DisableTrackingPatch.kt) | Stops Firebase Analytics, Crashlytics and Firebase Sessions from collecting usage data. |
+| <a id="word-finder-remove-ads"></a>[**Remove ads**](patches/src/main/kotlin/app/morphe/patches/wordmachine/misc/ads/RemoveAdsPatch.kt) | Removes banner, full-screen and rewarded video ads, the ad consent form, Market offers, the Rate App entry and the review prompt. Start on the Ghost Mode page opens Ghost Mode for 15 minutes without a video. Restore Purchases replaces Market in the menu. |
+
+---
+
 ## Write It! - Learn Languages (com.jernung.writeit.android)
 
 <img src="https://publicmetadata.co.uk/com.jernung.writeit.android" width="48" height="48" align="top" alt="">
@@ -4452,6 +4827,7 @@ Questions about Drive backup and restore go to [Q&A #1052](https://github.com/hx
 
 | Patch | Details |
 |---|---|
+| <a id="write-it-learn-languages-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/writeit/misc/tracking/DisableTrackingPatch.kt) | Turns off Firebase Analytics, Crashlytics, Performance Monitoring and Sentry, and stops sending your user ID, premium state, study language and screens. |
 | <a id="write-it-learn-languages-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/writeit/misc/premium/UnlockPremiumPatch.kt) | Unlocks every deck and language, custom reviews, entry notes and word status controls, and removes ads. |
 
 ---
@@ -4467,6 +4843,7 @@ Questions about Drive backup and restore go to [Q&A #1052](https://github.com/hx
 
 | Patch | Details |
 |---|---|
+| <a id="x-plore-file-manager-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/xplore/misc/tracking/DisableTrackingPatch.kt) | Stops Firebase Analytics, Crashlytics and Firebase Sessions from collecting usage data. |
 | <a id="x-plore-file-manager-gmscore-support"></a>**GmsCore support** | Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed. |
 | <a id="x-plore-file-manager-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/xplore/misc/premium/UnlockPremiumPatch.kt) | Unlocks premium features and removes ads. |
 
@@ -4494,13 +4871,13 @@ Questions about Drive backup and restore go to [Q&A #1052](https://github.com/hx
 
 **Supported versions:**
 
-| 1.8.12 | 2.0.10 |
+| 2.0.10 | 2.6.22 |
 | :---: | :---: |
 
 | Patch | Details |
 |---|---|
 | <a id="xtream-player-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/xtreamplayer/misc/tracking/DisableTrackingPatch.kt) | Disables ML Kit usage reporting. |
-| <a id="xtream-player-full-android-auto-screen"></a>[**Full Android Auto screen**](patches/src/main/kotlin/app/morphe/patches/xtreamplayer/misc/androidauto/AndroidAutoSupportPatch.kt) | Shows full app in Android Auto while parked. Requires Android 15 or newer and Unknown sources in Android Auto developer settings. |
+| <a id="xtream-player-full-android-auto-screen"></a>[**Full Android Auto screen**](patches/src/main/kotlin/app/morphe/patches/xtreamplayer/misc/androidauto/AndroidAutoSupportPatch.kt) | Shows full app in Android Auto while parked. Requires Android 15 or newer and Unknown sources in Android Auto developer settings. Xtream's own driving screens, with Video in motion, show instead when Android records Google Play as the installer. Install as Play Store in Morphe Manager does not set that on Android 15 and 17. |
 | <a id="xtream-player-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/xtreamplayer/misc/premium/UnlockPremiumPatch.kt) | Unlocks premium media features and visualizers. |
 
 ---
@@ -4637,6 +5014,7 @@ To make your own on a rooted phone:
 | Patch | Details |
 |---|---|
 | <a id="torrent-amoled-dark-theme"></a>[**AMOLED dark theme**](patches/src/main/kotlin/app/morphe/patches/utorrent/misc/theme/AmoledThemePatch.kt) | Adds an option to make dark surfaces pure black. |
+| <a id="torrent-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/utorrent/misc/tracking/DisableTrackingPatch.kt) | Stops Firebase Analytics from collecting usage data and keeps Crashlytics and Firebase Sessions off. |
 | <a id="torrent-fix-screen-insets"></a>[**Fix screen insets**](patches/src/main/kotlin/app/morphe/patches/utorrent/layout/insets/FixScreenInsetsPatch.kt) | Keeps main screens and settings clear of system bars and display cutouts on Android 17. |
 | <a id="torrent-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/utorrent/misc/premium/UnlockPremiumPatch.kt) | Unlocks Pro features and removes ads. |
 

@@ -68,7 +68,7 @@ public final class AppliedPatches {
                 enableImageSavingName(), darkThemeName(), floatingNavigationBarName(), gmsCoreSupportName(),
                 hideNavigationButtonsName(), removePromotionalPopupsName(), removeBundleDealsName(),
                 removeSponsoredItemsName(), skipSplashPromotionsName(), spoofSignatureName(), useDailySpinName(),
-                claimGoGoMatchCheckInName());
+                claimGoGoMatchCheckInName(), chooseCheckoutCurrencyName(), cloneAppName());
     }
 
     private static String metadata(String key, boolean description) {
@@ -237,6 +237,18 @@ public final class AppliedPatches {
 
     public static String claimGoGoMatchCheckInDescription() {
         return description("claimGoGoMatchCheckIn");
+    }
+
+    public static boolean chooseCheckoutCurrency() {
+        return isApplied("chooseCheckoutCurrency");
+    }
+
+    public static String chooseCheckoutCurrencyName() {
+        return name("chooseCheckoutCurrency");
+    }
+
+    public static String cloneAppName() {
+        return name("cloneApp");
     }
 
     public static boolean useDailySpin() {

@@ -18,6 +18,8 @@ import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
 import app.morphe.patcher.string
 import app.morphe.patches.viber.shared.preferenceFilters
+import app.morphe.patches.viber.shared.sharedKeyPreferenceFilters
+import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
 private const val INLINE_TRANSLATE_VIEW_NULL_CHECK_WINDOW = 1
@@ -135,6 +137,10 @@ internal object AiFeaturesBannerPreferenceFingerprint : Fingerprint(
     filters = preferenceFilters("general_ai_features_banner_dismissed_key"),
 )
 
+internal object SharedKeyAiFeaturesBannerPreferenceFingerprint : Fingerprint(
+    filters = sharedKeyPreferenceFilters("general_ai_features_banner_dismissed_key"),
+)
+
 internal object ImageRemixIntroductionFingerprint : Fingerprint(
     returnType = "V",
     parameters = listOf("Landroid/content/Context;", "L", "L", "L"),
@@ -177,4 +183,40 @@ internal object LinkSummaryHostAllowedFingerprint : Fingerprint(
         methodCall(definingClass = "Ljava/lang/String;", name = "toLowerCase", parameters = listOf("Ljava/util/Locale;")),
         methodCall(definingClass = "Ljava/util/Iterator;", name = "hasNext"),
     ),
+)
+
+internal object AiReplyBinderRegistrationFingerprint : Fingerprint(
+    returnType = "V",
+    filters = listOf(
+        resourceLiteral(ResourceType.LAYOUT, "msg_list_ai_message_incoming"),
+        methodCall(opcode = Opcode.INVOKE_VIRTUAL, parameters = listOf("I", "I", "L"), returnType = "V", location = MatchAfterImmediately()),
+    ),
+)
+
+internal fun aiReplyHolderFingerprint(binderType: String) = Fingerprint(
+    definingClass = binderType,
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Ljava/lang/Object;",
+    parameters = listOf("I", "Landroid/view/View;", "Landroid/view/ViewGroup;"),
+    filters = listOf(
+        resourceLiteral(ResourceType.ATTR, "aiMsgBalloonGradientColors"),
+        methodCall(definingClass = "Landroid/content/res/Resources;", name = "getIntArray"),
+        methodCall(parameters = listOf("Landroid/view/View;", "[I", "[F")),
+        methodCall(
+            parameters = listOf(
+                "Landroid/view/View;",
+                "Landroid/view/View;",
+                "Landroid/view/View;",
+                "L",
+                "Landroidx/recyclerview/widget/RecyclerView;",
+            ),
+        ),
+    ),
+)
+
+internal fun binderBindFingerprint(binderClass: String) = Fingerprint(
+    definingClass = binderClass,
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("L", "L"),
 )

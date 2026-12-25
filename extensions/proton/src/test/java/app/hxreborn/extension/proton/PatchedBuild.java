@@ -76,6 +76,17 @@ public final class PatchedBuild {
 
     @Implements(AppSettingsBinding.class)
     @SuppressWarnings("unused")
+    public static final class MailBinding {
+
+        @Implementation
+        public static AppSettings current() {
+            return new MailSettings();
+        }
+
+    }
+
+    @Implements(AppSettingsBinding.class)
+    @SuppressWarnings("unused")
     public static final class PassBinding {
 
         @Implementation
@@ -295,6 +306,26 @@ public final class PatchedBuild {
         @Implementation
         public static String accountNotificationsName() {
             return "Per-account notifications";
+        }
+
+        @Implementation
+        public static boolean gmsCoreSupport() {
+            return true;
+        }
+
+        @Implementation
+        public static String gmsCoreSupportName() {
+            return "GmsCore support";
+        }
+
+        @Implementation
+        public static boolean keepListPosition() {
+            return true;
+        }
+
+        @Implementation
+        public static String keepListPositionName() {
+            return "Keep list position";
         }
 
     }

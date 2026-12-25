@@ -537,6 +537,11 @@ public final class PatchSettingsTest {
     public static final class AppliedEveryPatch {
 
         @Implementation
+        protected static boolean backgroundReplies() {
+            return true;
+        }
+
+        @Implementation
         protected static boolean liftEditAndRegenerateLimits() {
             return true;
         }
@@ -653,6 +658,11 @@ public final class PatchSettingsTest {
 
         @Implementation
         protected static boolean swipeToOpenSettings() {
+            return true;
+        }
+
+        @Implementation
+        protected static boolean swipeUpForNewChat() {
             return true;
         }
 
@@ -790,6 +800,25 @@ public final class PatchSettingsTest {
         Assert.assertFalse(PatchSettings.swipeToSettings());
     }
 
+    @Test
+    public void keepSwipeUpForNewChatOffWhenThePatchIsNotApplied() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+
+        Assert.assertFalse(PatchSettings.swipeUpForNewChat());
+    }
+
+    @Test
+    @Config(shadows = AppliedSwipeUpForNewChat.class)
+    public void swipeUpForNewChatFollowsTheSwitchWhenThePatchIsApplied() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+
+        Assert.assertTrue(PatchSettings.swipeUpForNewChat());
+
+        PatchSettings.setEnabled(PatchSettings.SWIPE_UP_FOR_NEW_CHAT, false);
+
+        Assert.assertFalse(PatchSettings.swipeUpForNewChat());
+    }
+
     @Implements(AppliedPatches.class)
     @SuppressWarnings("unused")
     public static final class AppliedCustomAccentColor {
@@ -807,6 +836,17 @@ public final class PatchSettingsTest {
 
         @Implementation
         protected static boolean swipeToOpenSettings() {
+            return true;
+        }
+
+    }
+
+    @Implements(AppliedPatches.class)
+    @SuppressWarnings("unused")
+    public static final class AppliedSwipeUpForNewChat {
+
+        @Implementation
+        protected static boolean swipeUpForNewChat() {
             return true;
         }
 

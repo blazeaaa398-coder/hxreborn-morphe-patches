@@ -47,12 +47,15 @@ private val ICON_RESOURCES = arrayOf(
     "hx_tradingview_ic_refer.xml",
     "hx_tradingview_ic_rate.xml",
     "hx_tradingview_ic_ideas.xml",
+    "hx_tradingview_ic_watchlist.xml",
     "hx_tradingview_ic_navigation.xml",
     "hx_tradingview_ic_blur.xml",
     "hx_tradingview_ic_opacity.xml",
     "hx_tradingview_ic_labels.xml",
     "hx_tradingview_ic_tune.xml",
     "hx_tradingview_ic_style.xml",
+    "hx_tradingview_ic_colors.xml",
+    "hx_tradingview_ic_badge.xml",
 )
 
 private val logger = Logger.getLogger("app.morphe.patches.tradingview.misc.settings")
@@ -126,7 +129,7 @@ internal val patchesSettingsPatch = patch {
                 ResourceType.ATTR,
                 mapOf(
                     "backgroundAttr" to "colorBackground",
-                    "cardAttr" to "colorBackgroundChip",
+                    "cardAttr" to "dsBackgroundColorPrimaryNeutralLight",
                     "textAttr" to "colorText",
                     "secondaryTextAttr" to "colorContentDescription",
                     "accentAttr" to "colorText",

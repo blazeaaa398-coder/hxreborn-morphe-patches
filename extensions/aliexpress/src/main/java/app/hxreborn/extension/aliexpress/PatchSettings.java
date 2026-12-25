@@ -42,6 +42,13 @@ public final class PatchSettings {
 
     public static final String PREFERENCES_NAME = "hx_aliexpress_patches";
 
+    public static final String CHECKOUT_CURRENCY_KEY = "checkout_currency";
+
+    public static final String APP_CURRENCY = "";
+
+    public static final List<String> CHECKOUT_CURRENCIES = List.of(APP_CURRENCY, "EUR", "GBP", "JPY", "PLN", "SEK",
+            "USD");
+
     private static final String RESULT_SUFFIX = ".result";
 
     private static final String RESULT_TIME_SUFFIX = ".result_time";
@@ -53,7 +60,10 @@ public final class PatchSettings {
     private static final String TAB_TITLE_PREFIX = "navigation_tab_title_";
 
     private static final Set<String> OFF_BY_DEFAULT = Set.of(AppliedPatches.COLLECT_DAILY_COINS,
-            AppliedPatches.USE_DAILY_SPIN, AppliedPatches.CLAIM_GOGO_MATCH_CHECK_IN);
+            AppliedPatches.USE_DAILY_SPIN, AppliedPatches.CLAIM_GOGO_MATCH_CHECK_IN,
+            AppliedPatches.FLOATING_NAVIGATION_BAR);
+
+    private static final String PAY_IN_USD_AT_CHECKOUT = "Pay in USD at checkout";
 
     private static volatile SharedPreferences preferences;
 
@@ -230,6 +240,23 @@ public final class PatchSettings {
         return TextUtils.isEmpty(title) ? tab.label(context) : title;
     }
 
+    public static String checkoutCurrency() {
+        SharedPreferences stored = preferences;
+        if (stored == null) {
+            return APP_CURRENCY;
+        }
+        String fallback = stored.getBoolean(PAY_IN_USD_AT_CHECKOUT, false) ? "USD" : APP_CURRENCY;
+        String currency = stored.getString(CHECKOUT_CURRENCY_KEY, fallback);
+        return CHECKOUT_CURRENCIES.contains(currency) ? currency : APP_CURRENCY;
+    }
+
+    public static void setCheckoutCurrency(String currency) {
+        SharedPreferences stored = preferences;
+        if (stored != null) {
+            stored.edit().putString(CHECKOUT_CURRENCY_KEY, currency).apply();
+        }
+    }
+
     static boolean isFeatureEnabled(boolean applied, String key) {
         return applied && isEnabled(key);
     }
@@ -260,6 +287,8 @@ public final class PatchSettings {
         for (NavigationTab tab : NavigationTab.values()) {
             editor.remove(HIDDEN_TAB_PREFIX + tab.name());
         }
+        editor.remove(CHECKOUT_CURRENCY_KEY);
+        editor.remove(PAY_IN_USD_AT_CHECKOUT);
         editor.apply();
         applyLive(AppliedPatches.DISABLE_ANALYTICS);
     }

@@ -41,6 +41,8 @@ private const val PREFERENCES_ACTIVITY = ".settings.SettingsActivity"
 private val ICON_RESOURCES = arrayOf(
     "hx_redreader_ic_forum.xml",
     "hx_redreader_ic_label.xml",
+    "hx_redreader_ic_link.xml",
+    "hx_redreader_ic_person.xml",
     "hx_redreader_ic_reset.xml",
     "hx_redreader_ic_title.xml",
 )
@@ -55,11 +57,7 @@ private val hostedComponents = HostedComponents(CORE_COMPONENT_FACTORY)
 private val filterResourcesPatch = patch {
     dependsOn(redreaderSettingsExtensionPatch, hostedComponents.patch, sharedPatchesAboutExtensionPatch)
     execute {
-        addAboutRow(
-            AppCompatibilities.REDREADER,
-            AppCompatibilities.REDREADER_ALPHA,
-            family = AppCompatibilities.REDREADER.name,
-        )
+        addAboutRow(AppCompatibilities.REDREADER, AppCompatibilities.REDREADER_ALPHA)
         hostedComponents.host(SETTINGS_ACTIVITY, settingsHostActivity)
         copyResources("redreader", ResourceGroup("drawable", *ICON_RESOURCES))
         hostedComponents.routeLaunchesFrom(PREFERENCES_ACTIVITY)
@@ -93,7 +91,7 @@ private val filterResourcesPatch = patch {
 @Suppress("unused")
 val filterPostsPatch: Patch = patch(
     name = "Filter posts",
-    description = "Filters posts by title keyword, subreddit name or post flair, with regular expression support.",
+    description = "Filters posts by title keyword, subreddit name, post flair, author or link domain, with regular expression support.",
 ) {
     dependsOn(redreaderSettingsExtensionPatch)
     compatibleWith(AppCompatibilities.REDREADER, AppCompatibilities.REDREADER_ALPHA)
@@ -124,7 +122,13 @@ val filterPostsPatch: Patch = patch(
         val encodedStringClass = EncodedStringToStringFingerprint.classDef
         val decodedField = encodedStringClass.fields.single { it.name == "decoded" && it.type == "Ljava/lang/String;" }
         val postFilterClass = mutableClassDefBy(EXTENSION_CLASS_DESCRIPTOR)
-        mapOf("title" to "title", "subreddit" to "subreddit", "flair" to "link_flair_text").forEach { (stubName, fieldName) ->
+        mapOf(
+            "title" to "title",
+            "subreddit" to "subreddit",
+            "flair" to "link_flair_text",
+            "author" to "author",
+            "domain" to "domain",
+        ).forEach { (stubName, fieldName) ->
             val field = postClass.fields.single { it.name == fieldName && it.type == encodedStringClass.type }
             postFilterClass.replaceStub(stubName, 2, """
                 check-cast p0, ${postClass.type}

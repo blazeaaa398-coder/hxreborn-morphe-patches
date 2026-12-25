@@ -39,9 +39,7 @@ sourceSets {
     }
 }
 
-val patcher = "app.morphe:morphe-patcher:${libs.versions.morphe.patcher.get()}"
-
-val bundleSignerClasspath = configurations.detachedConfiguration(dependencies.create(patcher))
+val bundleSignerClasspath = configurations.detachedConfiguration(dependencies.create(libs.morphe.patcher.get()))
 
 dependencies {
     implementation(libs.morphe.patches.library)
@@ -50,8 +48,8 @@ dependencies {
     testImplementation(libs.kotlinx.coroutines.core)
     testImplementation(libs.asm)
     testImplementation(libs.arsclib)
-    testImplementation(patcher)
-    add("toolsImplementation", patcher)
+    testImplementation(libs.morphe.patcher)
+    add("toolsImplementation", libs.morphe.patcher)
 
     signature(libs.android.api.signature) { artifact { type = "signature" } }
 }
@@ -154,7 +152,7 @@ tasks {
 
     val patchCatalogDirectory = layout.buildDirectory.dir("patchCatalog")
     val generatePatchCatalog = register<JavaExec>("generatePatchCatalog") {
-        description = "Writes every named patch with its compatible package names to patch-catalog.tsv"
+        description = "Writes every named patch with its compatible package names to patch-catalog.tsv, and the packages behind the Patches menu scope, each app family and each alias scope to changelog-scopes.tsv"
         classpath = sourceSets["tools"].runtimeClasspath
         mainClass.set("app.hxreborn.patchcatalog.PatchCatalogWriter")
         val patchClasses = sourceSets["main"].output.classesDirs

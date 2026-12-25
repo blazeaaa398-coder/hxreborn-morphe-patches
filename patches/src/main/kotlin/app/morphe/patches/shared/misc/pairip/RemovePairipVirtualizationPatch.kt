@@ -3,10 +3,6 @@
  * Copyright © 2026 hxreborn
  * SPDX-License-Identifier: GPL-3.0-only
  *
- * Additional terms under GPLv3 section 7:
- * - You must preserve reasonable legal notices and author attributions in this file.
- * - Modified versions must not misrepresent the origin of this file.
- *
  * Ported from hoo-dles/morphe-patches:
  * https://github.com/hoo-dles/morphe-patches/commit/8020932bf92fbbb978c489a888380e6625346be5
  * Commit 8020932bf92fbbb978c489a888380e6625346be5 (2026-07-30),
@@ -189,7 +185,7 @@ private val removePairipResourcesPatch = patch {
             }.orEmpty().mapNotNull { file ->
                 val wrapped = file.readBytes()
                 if (!wrapped.isPairipWrappedLibrary()) return@mapNotNull null
-                val digestPrefix = wrapped.sha256().take(KEY_DIGEST_BYTES).joinToString("") { "%02x".format(it) }
+                val digestPrefix = wrapped.sha256().copyOf(KEY_DIGEST_BYTES).toHexString()
                 val keyName = "key-${architecture.name}-${file.name.removeSuffix(".so")}-$digestPrefix.bin"
                 WrappedLibrary(file, wrapped, keyName, inputStreamFromBundledResource("pairip", keyName)?.use { it.readBytes() })
             }

@@ -20,6 +20,11 @@ internal val deepseekSettingsExtensionPatch = patch {
     extendWithLicensed("extensions/hxreborn/deepseek-settings.mpe")
 }
 
+internal val deepseekAccountsExtensionPatch = patch {
+    dependsOn(deepseekSettingsExtensionPatch)
+    extendWithLicensed("extensions/hxreborn/deepseek-accounts.mpe")
+}
+
 internal val deepseekThemeExtensionPatch = patch {
     dependsOn(deepseekSettingsExtensionPatch)
     extendWithLicensed("extensions/hxreborn/deepseek-theme.mpe")
@@ -128,4 +133,9 @@ internal val deepseekModelsExtensionPatch = patch {
 internal val deepseekAttachmentsExtensionPatch = patch {
     dependsOn(deepseekSettingsExtensionPatch)
     extendWithLicensed("extensions/hxreborn/deepseek-attachments.mpe")
+}
+
+internal val deepseekBackgroundExtensionPatch = patch {
+    dependsOn(deepseekSettingsExtensionPatch, sharedActivityCallbacksAdapterExtensionPatch)
+    extendWithLicensed("extensions/hxreborn/deepseek-background.mpe")
 }

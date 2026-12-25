@@ -47,6 +47,7 @@ private const val DIVIDER_VIEW = "com.tradingview.tradingviewapp.core.view.custo
 private const val DIVIDER_ID = "hx_tradingview_navigation_divider"
 private const val PILL_DRAWABLE = "hx_tradingview_glass_navigation"
 private const val CONTENT_ID = "main_fl_content_container"
+private const val SNACKBAR_VIEW = "$SNACKBAR_CLASS->view:Lcom/google/android/material/snackbar/BaseTransientBottomBar\$SnackbarBaseLayout;"
 private const val VIEW_HOLDER_ITEM = "Landroidx/recyclerview/widget/RecyclerView\$ViewHolder;->itemView:Landroid/view/View;"
 private val SETTING_STUBS = mapOf(
     "blurStrengthDp" to "$EXTENSION_CLASS->blurStrengthDp(Landroid/content/Context;)I",
@@ -57,8 +58,8 @@ private val SETTING_STUBS = mapOf(
 @Suppress("unused")
 val floatingNavigationBarPatch: Patch = patch(
     name = "Floating navigation bar",
-    description = "Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later.",
     default = false,
+    description = "Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later. Starts after you turn it on in the Patches menu.",
 ) {
     compatibleWith(AppCompatibilities.TRADINGVIEW)
     dependsOn(sharedGlassNavigationExtensionPatch, patchesSettingsPatch)
@@ -103,7 +104,7 @@ val floatingNavigationBarPatch: Patch = patch(
                         """,
                     )
                 }
-            replaceResourceIdStubs(ResourceType.ID, mapOf("overlayId" to "main_cbo_bottom"))
+            replaceResourceIdStubs(ResourceType.ID, mapOf("overlayId" to "main_cbo_bottom", "contentId" to CONTENT_ID))
             replaceResourceIdStubs(ResourceType.ARRAY, mapOf("tabIconsId" to "tab_icons", "tabTitlesId" to "tab_titles"))
             replaceResourceIdStubs(ResourceType.DIMEN, mapOf("barHeightId" to "bottom_tab_layout_size"))
             replaceResourceIdStubs(
@@ -175,5 +176,17 @@ val floatingNavigationBarPatch: Patch = patch(
             )
         }
         ChartInsetsFingerprint.method.addInstruction(0, "invoke-static { p1 }, $RESERVE_SPACE")
+        SnackbarMarginsFingerprint.method.apply {
+            val insetIndex = SnackbarMarginsFingerprint.instructionMatches.first().index
+            val inset = getInstruction<OneRegisterInstruction>(insetIndex).registerA
+            addInstructions(
+                insetIndex + 1,
+                """
+                    iget-object t0, p0, $SNACKBAR_VIEW
+                    invoke-static { t0, v$inset }, $EXTENSION_CLASS->snackbarBottomInset(Landroid/view/View;I)I
+                    move-result v$inset
+                """,
+            )
+        }
     }
 }

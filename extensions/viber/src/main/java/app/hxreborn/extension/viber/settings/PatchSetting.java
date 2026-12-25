@@ -33,14 +33,19 @@ public enum PatchSetting {
     REMOVE_DELETED_MESSAGE_NOTICES("Chats", "removeDeletedMessageNotices", RestartPolicy.LIVE),
     KEEP_DELETED_MESSAGES("Chats", "keepDeletedMessages", RestartPolicy.LIVE),
     KEEP_EDIT_HISTORY("Chats", "keepEditHistory", RestartPolicy.LIVE),
+    CHAT_BACKUP_TO_FILE("Chats", "chatBackupToFile", RestartPolicy.LIVE),
     HIDE_IMAGE_REMIX("Chats", "hideImageRemix", RestartPolicy.LIVE),
     REMOVE_TYPING_PRIVACY_BANNER("Chats", "removeTypingPrivacyBanner", RestartPolicy.REQUIRED),
     REMOVE_LIST_GAPS("Chats", "removeListGaps", RestartPolicy.REQUIRED),
     DISABLE_AI_FEATURES("Chats", "Disable AI features", RestartPolicy.REQUIRED),
+    COMPACT_CHATGPT_REPLIES("Chats", "compactChatGptReplies", RestartPolicy.REQUIRED),
     SAVE_DISAPPEARING_MEDIA("Chats", "saveDisappearingMedia", RestartPolicy.LIVE),
     FILTER_BUSINESS_CHATS("Chats", "filterBusinessChats", RestartPolicy.REQUIRED),
     IGNORE_ACCENTS_IN_CONTACT_SEARCH("Chats", "ignoreAccentsInContactSearch", RestartPolicy.LIVE),
+    SNOOZE_CHATS_FOREVER("Chats", "snoozeChatsForever", RestartPolicy.LIVE),
+    MUTE_REACTION_SOUND("Chats", "muteReactionSound", RestartPolicy.LIVE),
     UNFILED_CHATS("Folders", "unfiledChats", RestartPolicy.REQUIRED),
+    HIDE_FOLDERED_GROUPS("Folders", "hideFolderedGroups", RestartPolicy.REQUIRED),
     START_FOLDER("Folders", "startFolder", RestartPolicy.REQUIRED, true),
     RAISE_FOLDER_LIMIT("Folders", "raiseFolderLimit", RestartPolicy.LIVE),
     HIDE_ADS("Ads", "Hide ads", RestartPolicy.LIVE), HIDE_PROMOTIONS("Ads", "hidePromotions", RestartPolicy.REQUIRED),
@@ -80,10 +85,13 @@ public enum PatchSetting {
             case REMOVE_DELETED_MESSAGE_NOTICES -> AppliedPatches.removeDeletedMessageNoticesName();
             case KEEP_DELETED_MESSAGES -> AppliedPatches.keepDeletedMessagesName();
             case KEEP_EDIT_HISTORY -> AppliedPatches.keepEditHistoryName();
+            case CHAT_BACKUP_TO_FILE -> AppliedPatches.chatBackupToFileName();
             case HIDE_IMAGE_REMIX -> AppliedPatches.hideImageRemixName();
             case DISABLE_AI_FEATURES -> AppliedPatches.disableAiFeaturesName();
+            case COMPACT_CHATGPT_REPLIES -> AppliedPatches.compactChatGptRepliesName();
             case START_FOLDER -> AppliedPatches.startFolderName();
             case UNFILED_CHATS -> AppliedPatches.unfiledChatsName();
+            case HIDE_FOLDERED_GROUPS -> AppliedPatches.hideFolderedGroupsName();
             case RAISE_FOLDER_LIMIT -> AppliedPatches.raiseFolderLimitName();
             case DISAPPEARING_MEDIA_PRIVACY -> AppliedPatches.disappearingMediaPrivacyName();
             case SAVE_DISAPPEARING_MEDIA -> AppliedPatches.saveDisappearingMediaName();
@@ -94,6 +102,8 @@ public enum PatchSetting {
             case FLOATING_NAVIGATION_BAR -> AppliedPatches.floatingNavigationBarName();
             case FILTER_BUSINESS_CHATS -> AppliedPatches.filterBusinessChatsName();
             case IGNORE_ACCENTS_IN_CONTACT_SEARCH -> AppliedPatches.ignoreAccentsInContactSearchName();
+            case SNOOZE_CHATS_FOREVER -> AppliedPatches.snoozeChatsForeverName();
+            case MUTE_REACTION_SOUND -> AppliedPatches.muteReactionSoundName();
             case REMOVE_ONLINE_STATUS_LIMIT -> AppliedPatches.removeOnlineStatusLimitName();
             case DISABLE_ANALYTICS -> AppliedPatches.disableAnalyticsName();
             case LINK_AS_SECONDARY_DEVICE -> AppliedPatches.linkAsSecondaryDeviceName();
@@ -123,14 +133,19 @@ public enum PatchSetting {
             case REMOVE_DELETED_MESSAGE_NOTICES -> AppliedPatches.removeDeletedMessageNoticesDescription();
             case KEEP_DELETED_MESSAGES -> AppliedPatches.keepDeletedMessagesDescription();
             case KEEP_EDIT_HISTORY -> AppliedPatches.keepEditHistoryDescription();
+            case CHAT_BACKUP_TO_FILE -> AppliedPatches.chatBackupToFileDescription();
             case HIDE_IMAGE_REMIX -> AppliedPatches.hideImageRemixDescription();
             case DISABLE_AI_FEATURES -> AppliedPatches.disableAiFeaturesDescription();
+            case COMPACT_CHATGPT_REPLIES -> AppliedPatches.compactChatGptRepliesDescription();
             case DISAPPEARING_MEDIA_PRIVACY -> AppliedPatches.disappearingMediaPrivacyDescription();
             case SAVE_DISAPPEARING_MEDIA -> AppliedPatches.saveDisappearingMediaDescription();
             case FILTER_BUSINESS_CHATS -> AppliedPatches.filterBusinessChatsDescription();
             case IGNORE_ACCENTS_IN_CONTACT_SEARCH -> AppliedPatches.ignoreAccentsInContactSearchDescription();
+            case SNOOZE_CHATS_FOREVER -> AppliedPatches.snoozeChatsForeverDescription();
+            case MUTE_REACTION_SOUND -> AppliedPatches.muteReactionSoundDescription();
             case START_FOLDER -> AppliedPatches.startFolderDescription();
             case UNFILED_CHATS -> AppliedPatches.unfiledChatsDescription();
+            case HIDE_FOLDERED_GROUPS -> AppliedPatches.hideFolderedGroupsDescription();
             case RAISE_FOLDER_LIMIT -> AppliedPatches.raiseFolderLimitDescription();
             case HIDE_ADS -> AppliedPatches.hideAdsDescription();
             case HIDE_PROMOTIONS -> AppliedPatches.hidePromotionsDescription();
@@ -152,10 +167,13 @@ public enum PatchSetting {
             case REMOVE_DELETED_MESSAGE_NOTICES -> AppliedPatches.removeDeletedMessageNotices();
             case KEEP_DELETED_MESSAGES -> AppliedPatches.keepDeletedMessages();
             case KEEP_EDIT_HISTORY -> AppliedPatches.keepEditHistory();
+            case CHAT_BACKUP_TO_FILE -> AppliedPatches.chatBackupToFile();
             case HIDE_IMAGE_REMIX -> AppliedPatches.hideImageRemix();
             case DISABLE_AI_FEATURES -> AppliedPatches.disableAiFeatures();
+            case COMPACT_CHATGPT_REPLIES -> AppliedPatches.compactChatGptReplies();
             case START_FOLDER -> AppliedPatches.startFolder();
             case UNFILED_CHATS -> AppliedPatches.unfiledChats();
+            case HIDE_FOLDERED_GROUPS -> AppliedPatches.hideFolderedGroups();
             case RAISE_FOLDER_LIMIT -> AppliedPatches.raiseFolderLimit();
             case DISAPPEARING_MEDIA_PRIVACY -> AppliedPatches.disappearingMediaPrivacy();
             case SAVE_DISAPPEARING_MEDIA -> AppliedPatches.saveDisappearingMedia();
@@ -166,6 +184,8 @@ public enum PatchSetting {
             case FLOATING_NAVIGATION_BAR -> AppliedPatches.floatingNavigationBar();
             case FILTER_BUSINESS_CHATS -> AppliedPatches.filterBusinessChats();
             case IGNORE_ACCENTS_IN_CONTACT_SEARCH -> AppliedPatches.ignoreAccentsInContactSearch();
+            case SNOOZE_CHATS_FOREVER -> AppliedPatches.snoozeChatsForever();
+            case MUTE_REACTION_SOUND -> AppliedPatches.muteReactionSound();
             case REMOVE_ONLINE_STATUS_LIMIT -> AppliedPatches.removeOnlineStatusLimit();
             case DISABLE_ANALYTICS -> AppliedPatches.disableAnalytics();
             case LINK_AS_SECONDARY_DEVICE -> AppliedPatches.linkAsSecondaryDevice();

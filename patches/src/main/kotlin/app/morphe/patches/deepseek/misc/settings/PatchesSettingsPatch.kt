@@ -14,6 +14,8 @@ import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.readXml
+import app.morphe.patcher.patch.resourceXml
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
@@ -22,6 +24,8 @@ import app.morphe.patcher.util.numberOfParameterRegisters
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.all.misc.resources.addAppResources
 import app.morphe.patches.all.misc.resources.addResourcesPatch
+import app.morphe.patches.all.misc.resources.localesDeepSeek
+import app.morphe.patches.all.misc.resources.setAddResourceLocale
 import app.morphe.patches.deepseek.shared.DEEPSEEK_SETTINGS_CLASS
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.deepseekSettingsExtensionPatch
@@ -38,6 +42,7 @@ import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
 import app.morphe.patches.shared.misc.smali.replaceStub
 import app.morphe.util.ResourceGroup
 import app.morphe.util.copyResources
+import app.morphe.util.inputStreamFromBundledResource
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.Method
@@ -94,6 +99,18 @@ private val settingsHostActivity = ComponentHost(
 
 private val hostedComponents = HostedComponents(CORE_COMPONENT_FACTORY)
 
+private fun addHostLabelTranslations() {
+    localesDeepSeek.filterNot { it.isDefaultLocale() }.forEach { locale ->
+        val folder = locale.getSrcLocaleFolderName()
+        val labels = requireNotNull(inputStreamFromBundledResource("deepseek", "$folder/strings.xml"))
+        resourceXml("res/$folder/strings.xml", copy = false).use { strings ->
+            labels.use { readXml(it) }.use { source ->
+                source.root.children.forEach { strings.root.appendCopy(it) }
+            }
+        }
+    }
+}
+
 internal val patchesSettingsPatch = patch {
     dependsOn(
         removePairipProtectionPatch,
@@ -105,7 +122,9 @@ internal val patchesSettingsPatch = patch {
         patch {
             dependsOn(addResourcesPatch)
             execute {
+                setAddResourceLocale(localesDeepSeek)
                 addAppResources("deepseek")
+                addHostLabelTranslations()
                 copyResources(
                     "deepseek",
                     ResourceGroup(
@@ -118,6 +137,10 @@ internal val patchesSettingsPatch = patch {
                         "hx_deepseek_ic_code.xml",
                         "hx_deepseek_ic_attachment_off.xml",
                         "hx_deepseek_ic_continue.xml",
+                        "hx_deepseek_ic_accounts.xml",
+                        "hx_deepseek_ic_account_add.xml",
+                        "hx_deepseek_ic_account_current.xml",
+                        "hx_deepseek_ic_account_remove.xml",
                         "hx_deepseek_ic_avatar.xml",
                         "hx_deepseek_ic_image.xml",
                         "hx_deepseek_ic_image_off.xml",
@@ -141,6 +164,7 @@ internal val patchesSettingsPatch = patch {
                         "hx_deepseek_ic_bubble_color.xml",
                         "hx_deepseek_ic_pause_circle.xml",
                         "hx_deepseek_ic_swipe.xml",
+                        "hx_deepseek_ic_swipe_up.xml",
                         "hx_deepseek_ic_apps.xml",
                         "hx_deepseek_ic_whale_spin.xml",
                         "hx_deepseek_ic_speed.xml",
@@ -162,6 +186,7 @@ internal val patchesSettingsPatch = patch {
                         "hx_deepseek_ic_models.xml",
                         "hx_deepseek_ic_file_types.xml",
                         "hx_deepseek_ic_file_count.xml",
+                        "hx_deepseek_ic_notifications.xml",
                     ),
                 )
             }
@@ -169,7 +194,7 @@ internal val patchesSettingsPatch = patch {
     )
 
     execute {
-        addAboutRow(AppCompatibilities.DEEPSEEK)
+        addAboutRow(*AppCompatibilities.DEEPSEEK_APPS)
         mutableClassDefBy("${SETTINGS}MenuPalette;").replaceResourceIdStubs(
             ResourceType.COLOR,
             mapOf("accentColorId" to "primary"),
