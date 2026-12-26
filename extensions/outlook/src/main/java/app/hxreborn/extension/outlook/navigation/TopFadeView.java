@@ -30,54 +30,74 @@ import android.graphics.PorterDuff;
 import android.graphics.PorterDuffXfermode;
 import android.graphics.Shader;
 import android.util.TypedValue;
+import android.view.Choreographer;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowInsets;
 
 import app.hxreborn.extension.outlook.settings.PatchSettings;
 import app.hxreborn.extension.shared.glass.FloatingNavigationView;
+import app.hxreborn.extension.shared.glass.GlassBackdrop;
 
 /**
- * Thin progressive fade directly under the Outlook header, in the
- * iPhone/ColorOS character: only the top edge band is affected, the
- * list dissolves as it scrolls under the header, and there is no
- * hard strip or whole-screen smearing.
+ * Progressive blur of the top bar area in the iPhone/ColorOS
+ * character. The Outlook header itself is Compose inside
+ * {@code fragments_holder} with no view id, and the mail list does
+ * not scroll under it, so the header cannot be made translucent
+ * from the extension. What can be blurred is the top zone of the
+ * list directly under the header: rows dissolve into the header
+ * as they scroll up, the header text (Inbox, search, Focused/Other
+ * chips, status bar) stays sharp and fully readable above it.
  *
- * <p>Gradient only, deliberately no blur and no copy of the
- * content: a blurred copy lags scrolling and ghosts a second image
- * of the list over the real one (candidate1 device verdict). The
- * band is a multi-stop vertical gradient in the window background
- * colour whose alpha eases to zero at the bottom edge, so rows
- * dissolve into the header background with no doubling and no
- * visible strip. The view never takes touches and never redraws
- * on scroll.
+ * <p>Density follows a power curve upwards: alpha(t) =
+ * (1 - t)^2.4 from the top edge, so the top is dense and readable,
+ * the middle thins fast, and both alpha and blur reach exactly
+ * zero at the bottom edge -- no visible line or seam where the
+ * band ends. The same power curve drives the header tint, so
+ * contrast near the header is never below the stock header.
+ *
+ * <p>Redraw is frame-synchronous: a Choreographer callback checks
+ * whether the content is dirty before traversal and invalidates
+ * the band for the same frame, so the blurred copy is recorded
+ * from the current scroll position. Candidate1 ghosted because it
+ * invalidated from preDraw, one frame behind the list.
  */
-final class TopFadeView extends View {
+final class TopFadeView extends View implements Choreographer.FrameCallback {
 
     /** Header height below the status bar that stays fully clear. */
     private static final float HEADER_CLEAR_DP = 54f;
 
-    /** Height of the dissolving band under the header. */
-    private static final float BAND_DP = 64f;
+    /** Height of the dissolving zone under the header. */
+    private static final float BAND_DP = 72f;
 
-    /**
-     * Alpha curve of the gradient, top to bottom: near-opaque where
-     * rows meet the header, easing out so the bottom edge is
-     * invisible. Multi-stop keeps it from reading as a flat veil.
-     */
-    private static final int[] ALPHAS = {225, 200, 155, 100, 48, 0};
+    private static final float BLUR_RADIUS_DP = 20f;
 
-    private static final float[] STOPS = {0f, 0.28f, 0.52f, 0.72f, 0.88f, 1f};
+    /** Power exponent: density grows accelerated towards the top. */
+    private static final double POWER = 2.4;
 
-    private final Paint fadePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    /** Gradient stops, top to bottom. */
+    private static final float[] STOPS =
+            {0f, 0.12f, 0.25f, 0.38f, 0.52f, 0.66f, 0.79f, 0.90f, 1f};
+
+    private final View source;
+
+    private final GlassBackdrop backdrop;
+
+    private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
 
     private final int backdropColor;
 
     private int statusInset;
 
-    private TopFadeView(Context context) {
+    private boolean frameLoop;
+
+    private TopFadeView(Context context, View source) {
         super(context);
+        this.source = source;
         this.backdropColor = resolveBackdropColor(context);
+        this.backdrop = (GlassBackdrop.isSupported() && GlassBackdrop.canBlur(source))
+                ? new GlassBackdrop(dp(BLUR_RADIUS_DP), 0f)
+                : null;
         setClickable(false);
         setFocusable(false);
         setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
@@ -87,7 +107,8 @@ final class TopFadeView extends View {
         if (!PatchSettings.topProgressiveFade()) {
             return;
         }
-        if (!(bar.getParent() instanceof ViewGroup parent)) {
+        View source = bar.getRootView().findViewById(FloatingNavigationBar.blurSourceId());
+        if (source == null || !(bar.getParent() instanceof ViewGroup parent)) {
             return;
         }
         for (int index = 0; index < parent.getChildCount(); index++) {
@@ -95,7 +116,7 @@ final class TopFadeView extends View {
                 return;
             }
         }
-        TopFadeView fade = new TopFadeView(bar.getContext());
+        TopFadeView fade = new TopFadeView(bar.getContext(), source);
         ViewGroup.MarginLayoutParams params = new ViewGroup.MarginLayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, Math.round(fade.dp(BAND_DP)));
         setTopGravity(params);
@@ -137,6 +158,49 @@ final class TopFadeView extends View {
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
         applyTopMargin();
+        this.frameLoop = true;
+        Choreographer.getInstance().postFrameCallback(this);
+    }
+
+    @Override
+    protected void onDetachedFromWindow() {
+        this.frameLoop = false;
+        Choreographer.getInstance().removeFrameCallback(this);
+        super.onDetachedFromWindow();
+    }
+
+    @Override
+    public void doFrame(long frameTimeNanos) {
+        if (!this.frameLoop) {
+            return;
+        }
+        // Before traversal: if the list scrolled or changed, redraw
+        // the band in this same frame from the current position.
+        if (isShown() && this.source != null && this.source.isDirty()) {
+            invalidate();
+        }
+        Choreographer.getInstance().postFrameCallback(this);
+    }
+
+    /** Power-curve alpha at stop t (0 = top, 1 = bottom). */
+    private static int powerAlpha(float t, int peak) {
+        return Math.round(peak * (float) Math.pow(1f - t, POWER));
+    }
+
+    private int[] powerMask(int peak) {
+        int[] colors = new int[STOPS.length];
+        for (int i = 0; i < STOPS.length; i++) {
+            colors[i] = Color.argb(powerAlpha(STOPS[i], peak), 0, 0, 0);
+        }
+        return colors;
+    }
+
+    private void dissolve(Canvas canvas, int width, int height, int peak) {
+        this.paint.setShader(new LinearGradient(0f, 0f, 0f, height,
+                powerMask(peak), STOPS, Shader.TileMode.CLAMP));
+        this.paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
+        canvas.drawRect(0f, 0f, width, height, this.paint);
+        this.paint.setXfermode(null);
     }
 
     @Override
@@ -146,37 +210,32 @@ final class TopFadeView extends View {
         if (width <= 0 || height <= 0) {
             return;
         }
-        // Header tint, not window background: a white gradient over the
-        // white list was invisible on device (candidate2). Light theme
-        // extends the pastel header gradient (blue to pink); dark theme
-        // extends the dark header.
         boolean night = (getResources().getConfiguration().uiMode
                 & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
+        // Blurred list, dissolved on the power curve.
+        int layer = canvas.saveLayer(0f, 0f, width, height, null);
+        if (this.backdrop != null && this.source != null) {
+            this.backdrop.draw(canvas, this.source, this, this.backdropColor);
+        }
+        dissolve(canvas, width, height, 255);
+        canvas.restoreToCount(layer);
+        // Header tint on the same power curve at lower peak: dense
+        // at the top so the header zone stays readable, zero at
+        // the bottom edge, no seam line.
+        int tintLayer = canvas.saveLayer(0f, 0f, width, height, null);
         int left = night ? 0xFF23242E : 0xFFD0DCFA;
         int right = night ? 0xFF2A2430 : 0xFFF0CCF2;
-        int layer = canvas.saveLayer(0f, 0f, width, height, null);
-        this.fadePaint.setXfermode(null);
-        this.fadePaint.setShader(new LinearGradient(0f, 0f, width, 0f,
+        this.paint.setXfermode(null);
+        this.paint.setShader(new LinearGradient(0f, 0f, width, 0f,
                 left, right, Shader.TileMode.CLAMP));
-        canvas.drawRect(0f, 0f, width, height, this.fadePaint);
-        int[] mask = new int[ALPHAS.length];
-        for (int i = 0; i < ALPHAS.length; i++) {
-            mask[i] = Color.argb(ALPHAS[i], 0, 0, 0);
-        }
-        this.fadePaint.setShader(new LinearGradient(0f, 0f, 0f, height,
-                mask, STOPS, Shader.TileMode.CLAMP));
-        this.fadePaint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
-        canvas.drawRect(0f, 0f, width, height, this.fadePaint);
-        this.fadePaint.setXfermode(null);
-        canvas.restoreToCount(layer);
+        canvas.drawRect(0f, 0f, width, height, this.paint);
+        dissolve(canvas, width, height, 150);
+        canvas.restoreToCount(tintLayer);
+        this.paint.setShader(null);
     }
 
     private float dp(float value) {
         return value * getResources().getDisplayMetrics().density;
-    }
-
-    private static int withAlpha(int color, int alpha) {
-        return Color.argb(alpha, Color.red(color), Color.green(color), Color.blue(color));
     }
 
     private static int resolveBackdropColor(Context context) {
