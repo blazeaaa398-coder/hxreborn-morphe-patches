@@ -150,3 +150,32 @@ v1.108.2 were inside the removed `dashhook.dex`
 Keepa wishlist-sync payload, which is now default-off. CandyCrush
 native libraries were reorganised per ABI by upstream; no new hosts.
 Not device-tested.
+
+## Update to upstream v1.112.0 as BOS v1.112.1 (2026-12-26)
+
+Tree = upstream v1.112.0 (92d614e3083b) with the BOS delta from v1.111.1
+re-applied (132 BOS files; 12 overlapping files three-way merged, conflicts
+resolved as upstream text plus BOS `default = false`). MovieBox stays removed
+entirely: 269 upstream paths excluded, including the changed
+`moviebox/dashhook.dex` binary, the new Hide home items and MovieBox TV
+region patches. Outlook extension, Meetup and shared-glass paths are
+unchanged from v1.111.1 (upstream did not touch them).
+
+Upstream v1.111.0..v1.112.0 audit (37 commits, 132 files): majority MovieBox
+(cut). Non-MovieBox: GmsCore MicroG version option, Proton Mail
+`Choose launcher icon` (default off, local component enable/disable),
+Duolingo `Linear lesson progress` (default off), Ultimate Guitar silent-audio
+fix, Terabox sign-in rework. No new network hosts in added non-MovieBox lines
+except documentation/download links (github.com/MorpheApp/MicroG-RE,
+morphe.software/microg, opened only from the missing-MicroG notice on tap).
+No new permissions, clipboard/input/location/token access or
+tracker/analytics code. Gradle/Actions: version bump and changelog scripts
+only; the BOS build.gradle.kts (no MovieBox API check) is kept.
+
+BOS delta on top of upstream: the MicroG version option defaults to MicroG 8
+(`app.morphe.android.gms`, the MicroG already used for YouTube/Gmail/Maps)
+instead of upstream MicroG 7; MicroG 7 stays selectable in patch options.
+`GmsCore support` itself stays default off everywhere, as do all other BOS
+privacy defaults. New runtime code is local: missing-MicroG notice, stale
+push-token prefs cleared after a MicroG reinstall, sign-in through the
+selected MicroG package. Not device-tested.

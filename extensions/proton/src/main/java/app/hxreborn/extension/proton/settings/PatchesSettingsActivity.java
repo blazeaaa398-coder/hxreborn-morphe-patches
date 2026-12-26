@@ -145,7 +145,8 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
 
     @Override
     protected boolean resetToDefaults() {
-        return preferencesForRestart().edit().clear().commit();
+        final boolean saved = preferencesForRestart().edit().clear().commit();
+        return restoreLauncherIcon(this) && saved;
     }
 
     @Override
@@ -227,6 +228,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
                     (enabled) -> MaterialSwitches.setEnabled(enabled)));
         }
         addLoadingIndicatorRows(this, appearanceRows);
+        addLauncherIconRows(this, appearanceRows);
         addSection(column, "Appearance", appearanceRows);
 
         column.addView(rows().resetButton(this::confirmSettingsReset));
@@ -252,6 +254,13 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
     }
 
     public static void addLoadingIndicatorRows(PatchesSettingsActivity activity, List<View> rows) {
+    }
+
+    public static void addLauncherIconRows(PatchesSettingsActivity activity, List<View> rows) {
+    }
+
+    public static boolean restoreLauncherIcon(Context context) {
+        return true;
     }
 
     @Override

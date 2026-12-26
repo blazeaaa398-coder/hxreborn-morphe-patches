@@ -28,7 +28,7 @@ jobs:
               return [c["packageName"] for c in p.get("compatiblePackages") or []]
           allpkgs = {x for p in d["patches"] for x in pkgs(p)}
           print("version", d.get("version"), "patches", len(d["patches"]), "packages", len(allpkgs))
-          assert d.get("version") == "1.111.1"
+          assert d.get("version") == "1.112.1"
           assert "com.community.oneroom" not in allpkgs
           assert "com.community.mbox.tv" not in allpkgs
           checks = [
@@ -58,6 +58,10 @@ jobs:
               ("Remove Facebook and AdMob trackers", "com.microsoft.office.outlook", True),
               ("GmsCore support", "com.microsoft.office.outlook", False),
               ("Disable tracking", "com.meetup", True),
+              ("Choose launcher icon", "ch.protonmail.android", False),
+              ("GmsCore support", "ch.protonmail.android", False),
+              ("GmsCore support", "com.viber.voip", False),
+              ("Linear lesson progress", "com.duolingo", False),
           ]
           for name, pkg, want in checks:
               got = [p["default"] for p in d["patches"] if p["name"] == name and pkg in pkgs(p)]
@@ -91,5 +95,5 @@ jobs:
           test -n "$MPP"
           gh release create "v$VERSION" "$MPP" patches-list.json \
             --title "BOS v$VERSION" \
-            --notes "BOS fork build of upstream hxreborn v1.111.0 as v$VERSION. MovieBox removed entirely (16 patches and dashhook.dex). BOS privacy defaults preserved; Keepa Amazon wishlist sync and Multiple accounts, CleverTanken and DeepSeek GmsCore, DataLake Allow mock locations, Proton VPN Enable guest mode, Pepper Mark alerts read on open and TradingView/AliExpress Floating navigation bar default off. Outlook/Meetup/shared-glass unchanged from v1.108.2. See BOS-AUDIT.md. Not device-tested." \
+            --notes "BOS fork build of upstream hxreborn v1.112.0 as v$VERSION. MovieBox and dashhook.dex removed entirely. BOS privacy defaults preserved; GmsCore support default off with MicroG 8 (app.morphe.android.gms) as the default MicroG version option (MicroG 7 selectable). New Proton Mail Choose launcher icon and Duolingo Linear lesson progress default off. Outlook/Meetup/shared-glass unchanged. See BOS-AUDIT.md. Not device-tested." \
             || gh release upload "v$VERSION" "$MPP" patches-list.json --clobber

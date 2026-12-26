@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-25T15:30:00",
-  "description": "BOS fork v1.111.1: upstream hxreborn v1.111.0 with BOS privacy defaults preserved, MovieBox removed entirely, Keepa wishlist sync / multiple accounts, CleverTanken and DeepSeek GmsCore, DataLake mock locations and Proton VPN guest mode default off. Not device-tested.",
-  "download_url": "https://github.com/blazeaaa398-coder/hxreborn-morphe-patches/releases/download/v1.111.1/patches-1.111.1.mpp",
+  "created_at": "2026-12-26T00:00:00",
+  "description": "BOS fork v1.112.1: upstream hxreborn v1.112.0 with BOS privacy defaults preserved, MovieBox and dashhook.dex removed entirely, GmsCore support default off with MicroG 8 (app.morphe.android.gms) as the default MicroG version option, Proton Mail Choose launcher icon and Duolingo Linear lesson progress default off. Not device-tested.",
+  "download_url": "https://github.com/blazeaaa398-coder/hxreborn-morphe-patches/releases/download/v1.112.1/patches-1.112.1.mpp",
   "signature_download_url": "",
-  "version": "1.111.1"
+  "version": "1.112.1"
 }

@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
-  "version": "1.111.1",
+  "version": "1.112.1",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -1300,7 +1300,7 @@
         },
         {
           "packageName": "com.preisjaeger",
-          "name": "Preisjäger",
+          "name": "Preisj\u00e4ger",
           "description": null,
           "apkFileType": "XAPK_REQUIRED",
           "appIconColor": null,
@@ -1461,7 +1461,7 @@
       "compatiblePackages": [
         {
           "packageName": "com.utorrent.client",
-          "name": "µTorrent",
+          "name": "\u00b5Torrent",
           "description": null,
           "apkFileType": "APKS_REQUIRED",
           "appIconColor": "#0A191F",
@@ -3091,6 +3091,52 @@
       "options": []
     },
     {
+      "name": "Choose launcher icon",
+      "description": "Adds Dark, Purple and Black Proton Mail icons to the patches menu. Unavailable while the discreet app icon is on.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "ch.protonmail.android",
+          "name": "Proton Mail",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#6D4AFF",
+          "signatures": [
+            "dcc9439ec1a6c6a8d0203f3423ee42bcc8b970628e53cb73a0393f398dd5b853"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "7.12.13",
+              "versionCodes": {
+                "ARM64_V8A": 19432,
+                "ARMEABI_V7A": 19432,
+                "X86_64": 19432,
+                "X86": 19432
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": "7.12.14",
+              "versionCodes": {
+                "ARM64_V8A": 19532,
+                "ARMEABI_V7A": 19532,
+                "X86_64": 19532,
+                "X86": 19532
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Claim GoGo Match check-in",
       "description": "Claims the GoGo Match daily check-in reward when the app opens. Starts after you turn it on in the Patches menu.",
       "default": true,
@@ -4068,7 +4114,7 @@
         },
         {
           "packageName": "com.preisjaeger",
-          "name": "Preisjäger",
+          "name": "Preisj\u00e4ger",
           "description": null,
           "apkFileType": "XAPK_REQUIRED",
           "appIconColor": null,
@@ -5976,7 +6022,7 @@
         },
         {
           "packageName": "com.preisjaeger",
-          "name": "Preisjäger",
+          "name": "Preisj\u00e4ger",
           "description": null,
           "apkFileType": "XAPK_REQUIRED",
           "appIconColor": null,
@@ -6595,7 +6641,7 @@
         },
         {
           "packageName": "com.preisjaeger",
-          "name": "Preisjäger",
+          "name": "Preisj\u00e4ger",
           "description": null,
           "apkFileType": "XAPK_REQUIRED",
           "appIconColor": null,
@@ -9802,7 +9848,7 @@
       "compatiblePackages": [
         {
           "packageName": "com.utorrent.client",
-          "name": "µTorrent",
+          "name": "\u00b5Torrent",
           "description": null,
           "apkFileType": "APKS_REQUIRED",
           "appIconColor": "#0A191F",
@@ -10564,7 +10610,7 @@
         },
         {
           "packageName": "com.preisjaeger",
-          "name": "Preisjäger",
+          "name": "Preisj\u00e4ger",
           "description": null,
           "apkFileType": "XAPK_REQUIRED",
           "appIconColor": null,
@@ -10943,7 +10989,7 @@
         },
         {
           "packageName": "com.preisjaeger",
-          "name": "Preisjäger",
+          "name": "Preisj\u00e4ger",
           "description": null,
           "apkFileType": "XAPK_REQUIRED",
           "appIconColor": null,
@@ -12394,7 +12440,7 @@
         },
         {
           "packageName": "com.preisjaeger",
-          "name": "Preisjäger",
+          "name": "Preisj\u00e4ger",
           "description": null,
           "apkFileType": "XAPK_REQUIRED",
           "appIconColor": null,
@@ -13124,7 +13170,7 @@
         },
         {
           "packageName": "com.preisjaeger",
-          "name": "Preisjäger",
+          "name": "Preisj\u00e4ger",
           "description": null,
           "apkFileType": "XAPK_REQUIRED",
           "appIconColor": null,
@@ -13793,7 +13839,7 @@
         },
         {
           "packageName": "com.preisjaeger",
-          "name": "Preisjäger",
+          "name": "Preisj\u00e4ger",
           "description": null,
           "apkFileType": "XAPK_REQUIRED",
           "appIconColor": null,
@@ -14494,7 +14540,7 @@
       "compatiblePackages": [
         {
           "packageName": "com.utorrent.client",
-          "name": "µTorrent",
+          "name": "\u00b5Torrent",
           "description": null,
           "apkFileType": "APKS_REQUIRED",
           "appIconColor": "#0A191F",
@@ -14651,6 +14697,40 @@
               },
               "isExperimental": false,
               "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Fix silent audio",
+      "description": "Keeps strumming patterns audible after a long pause on phones where they go silent until the app is restarted.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.ultimateguitar.tabs",
+          "name": "Ultimate Guitar",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#141417",
+          "signatures": [
+            "47448c666caa451f8e5febb3b69262081f4d495405bda9a4f22d079febbfaef8"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "7.3.38",
+              "versionCodes": {
+                "ARM64_V8A": 4009339,
+                "ARMEABI_V7A": 4009339,
+                "X86_64": 4009339,
+                "X86": 4009339
+              },
+              "isExperimental": false,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -15312,7 +15392,7 @@
         },
         {
           "packageName": "com.preisjaeger",
-          "name": "Preisjäger",
+          "name": "Preisj\u00e4ger",
           "description": null,
           "apkFileType": "XAPK_REQUIRED",
           "appIconColor": null,
@@ -15753,7 +15833,7 @@
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through GmsCore instead of Google Play Services. Google Drive backup and restore of Fusions work only with this patch. Requires GmsCore to be installed.",
+      "description": "Signs in through MicroG instead of Google Play Services. Google Drive backup and restore of Fusions work only with this patch. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -15783,11 +15863,24 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "microGVersion",
+          "title": "MicroG version",
+          "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "8",
+          "values": {
+            "MicroG 7": "7",
+            "MicroG 8": "8"
+          }
+        }
+      ]
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -15829,11 +15922,24 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "microGVersion",
+          "title": "MicroG version",
+          "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "8",
+          "values": {
+            "MicroG 7": "7",
+            "MicroG 8": "8"
+          }
+        }
+      ]
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -15863,11 +15969,24 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "microGVersion",
+          "title": "MicroG version",
+          "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "8",
+          "values": {
+            "MicroG 7": "7",
+            "MicroG 8": "8"
+          }
+        }
+      ]
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -15909,11 +16028,24 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "microGVersion",
+          "title": "MicroG version",
+          "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "8",
+          "values": {
+            "MicroG 7": "7",
+            "MicroG 8": "8"
+          }
+        }
+      ]
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -15955,11 +16087,24 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "microGVersion",
+          "title": "MicroG version",
+          "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "8",
+          "values": {
+            "MicroG 7": "7",
+            "MicroG 8": "8"
+          }
+        }
+      ]
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -16001,11 +16146,24 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "microGVersion",
+          "title": "MicroG version",
+          "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "8",
+          "values": {
+            "MicroG 7": "7",
+            "MicroG 8": "8"
+          }
+        }
+      ]
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -16047,11 +16205,24 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "microGVersion",
+          "title": "MicroG version",
+          "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "8",
+          "values": {
+            "MicroG 7": "7",
+            "MicroG 8": "8"
+          }
+        }
+      ]
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -16081,11 +16252,24 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "microGVersion",
+          "title": "MicroG version",
+          "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "8",
+          "values": {
+            "MicroG 7": "7",
+            "MicroG 8": "8"
+          }
+        }
+      ]
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -16127,11 +16311,24 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "microGVersion",
+          "title": "MicroG version",
+          "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "8",
+          "values": {
+            "MicroG 7": "7",
+            "MicroG 8": "8"
+          }
+        }
+      ]
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -16185,11 +16382,24 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "microGVersion",
+          "title": "MicroG version",
+          "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "8",
+          "values": {
+            "MicroG 7": "7",
+            "MicroG 8": "8"
+          }
+        }
+      ]
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -16231,11 +16441,24 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "microGVersion",
+          "title": "MicroG version",
+          "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "8",
+          "values": {
+            "MicroG 7": "7",
+            "MicroG 8": "8"
+          }
+        }
+      ]
     },
     {
       "name": "GmsCore support",
-      "description": "Opens Chipolo with its map and Google sign-in on phones without Google Play Services. Requires GmsCore to be installed.",
+      "description": "Opens Chipolo with its map and Google sign-in on phones without Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -16265,11 +16488,24 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "microGVersion",
+          "title": "MicroG version",
+          "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "8",
+          "values": {
+            "MicroG 7": "7",
+            "MicroG 8": "8"
+          }
+        }
+      ]
     },
     {
       "name": "GmsCore support",
-      "description": "Shows the map and its price markers through GmsCore. Requires GmsCore for the device's architecture. The position dot also needs GmsCore to have precise location access all the time. Price alerts keep using Google Play Services.",
+      "description": "Shows the map and its price markers through MicroG. Requires MicroG 8, or MicroG 7 if selected in the options. It must match the device's architecture. The position dot also needs MicroG to have precise location access all the time. Price alerts keep using Google Play Services.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -16299,11 +16535,24 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "microGVersion",
+          "title": "MicroG version",
+          "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "8",
+          "values": {
+            "MicroG 7": "7",
+            "MicroG 8": "8"
+          }
+        }
+      ]
     },
     {
       "name": "GmsCore support",
-      "description": "Opens DeepSeek on phones without Google Play Services and signs in with Google through GmsCore. Requires GmsCore to be installed.",
+      "description": "Opens DeepSeek on phones without Google Play Services and signs in with Google through MicroG. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -16349,11 +16598,24 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "microGVersion",
+          "title": "MicroG version",
+          "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "8",
+          "values": {
+            "MicroG 7": "7",
+            "MicroG 8": "8"
+          }
+        }
+      ]
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -16383,11 +16645,24 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "microGVersion",
+          "title": "MicroG version",
+          "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "8",
+          "values": {
+            "MicroG 7": "7",
+            "MicroG 8": "8"
+          }
+        }
+      ]
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -16429,11 +16704,24 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "microGVersion",
+          "title": "MicroG version",
+          "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "8",
+          "values": {
+            "MicroG 7": "7",
+            "MicroG 8": "8"
+          }
+        }
+      ]
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -16475,11 +16763,24 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "microGVersion",
+          "title": "MicroG version",
+          "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "8",
+          "values": {
+            "MicroG 7": "7",
+            "MicroG 8": "8"
+          }
+        }
+      ]
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -16521,11 +16822,24 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "microGVersion",
+          "title": "MicroG version",
+          "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "8",
+          "values": {
+            "MicroG 7": "7",
+            "MicroG 8": "8"
+          }
+        }
+      ]
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -16555,11 +16869,24 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "microGVersion",
+          "title": "MicroG version",
+          "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "8",
+          "values": {
+            "MicroG 7": "7",
+            "MicroG 8": "8"
+          }
+        }
+      ]
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -16601,11 +16928,24 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "microGVersion",
+          "title": "MicroG version",
+          "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "8",
+          "values": {
+            "MicroG 7": "7",
+            "MicroG 8": "8"
+          }
+        }
+      ]
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -16647,11 +16987,24 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "microGVersion",
+          "title": "MicroG version",
+          "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "8",
+          "values": {
+            "MicroG 7": "7",
+            "MicroG 8": "8"
+          }
+        }
+      ]
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -16718,11 +17071,24 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "microGVersion",
+          "title": "MicroG version",
+          "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "8",
+          "values": {
+            "MicroG 7": "7",
+            "MicroG 8": "8"
+          }
+        }
+      ]
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -16752,11 +17118,24 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "microGVersion",
+          "title": "MicroG version",
+          "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "8",
+          "values": {
+            "MicroG 7": "7",
+            "MicroG 8": "8"
+          }
+        }
+      ]
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -16786,11 +17165,24 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "microGVersion",
+          "title": "MicroG version",
+          "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "8",
+          "values": {
+            "MicroG 7": "7",
+            "MicroG 8": "8"
+          }
+        }
+      ]
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -16832,11 +17224,24 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "microGVersion",
+          "title": "MicroG version",
+          "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "8",
+          "values": {
+            "MicroG 7": "7",
+            "MicroG 8": "8"
+          }
+        }
+      ]
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -16878,11 +17283,24 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "microGVersion",
+          "title": "MicroG version",
+          "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "8",
+          "values": {
+            "MicroG 7": "7",
+            "MicroG 8": "8"
+          }
+        }
+      ]
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -16912,11 +17330,24 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "microGVersion",
+          "title": "MicroG version",
+          "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "8",
+          "values": {
+            "MicroG 7": "7",
+            "MicroG 8": "8"
+          }
+        }
+      ]
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -16958,11 +17389,24 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "microGVersion",
+          "title": "MicroG version",
+          "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "8",
+          "values": {
+            "MicroG 7": "7",
+            "MicroG 8": "8"
+          }
+        }
+      ]
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -16992,11 +17436,24 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "microGVersion",
+          "title": "MicroG version",
+          "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "8",
+          "values": {
+            "MicroG 7": "7",
+            "MicroG 8": "8"
+          }
+        }
+      ]
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -17026,11 +17483,24 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "microGVersion",
+          "title": "MicroG version",
+          "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "8",
+          "values": {
+            "MicroG 7": "7",
+            "MicroG 8": "8"
+          }
+        }
+      ]
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -17073,11 +17543,24 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "microGVersion",
+          "title": "MicroG version",
+          "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "8",
+          "values": {
+            "MicroG 7": "7",
+            "MicroG 8": "8"
+          }
+        }
+      ]
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through GmsCore instead of Google Play Services. Google Drive sync works only with this patch. Requires GmsCore to be installed.",
+      "description": "Signs in through MicroG instead of Google Play Services. Google Drive sync works only with this patch. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -17119,11 +17602,24 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "microGVersion",
+          "title": "MicroG version",
+          "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "8",
+          "values": {
+            "MicroG 7": "7",
+            "MicroG 8": "8"
+          }
+        }
+      ]
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in to Google accounts through GmsCore instead of Google Play Services. Requires GmsCore.",
+      "description": "Signs in to Google accounts through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -17165,11 +17661,24 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "microGVersion",
+          "title": "MicroG version",
+          "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "8",
+          "values": {
+            "MicroG 7": "7",
+            "MicroG 8": "8"
+          }
+        }
+      ]
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -17209,11 +17718,24 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "microGVersion",
+          "title": "MicroG version",
+          "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "8",
+          "values": {
+            "MicroG 7": "7",
+            "MicroG 8": "8"
+          }
+        }
+      ]
     },
     {
       "name": "GmsCore support",
-      "description": "Receives push notifications through GmsCore. Requires GmsCore to be installed.",
+      "description": "Receives push notifications through MicroG. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -17255,11 +17777,24 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "microGVersion",
+          "title": "MicroG version",
+          "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "8",
+          "values": {
+            "MicroG 7": "7",
+            "MicroG 8": "8"
+          }
+        }
+      ]
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -17301,11 +17836,24 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "microGVersion",
+          "title": "MicroG version",
+          "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "8",
+          "values": {
+            "MicroG 7": "7",
+            "MicroG 8": "8"
+          }
+        }
+      ]
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -17347,11 +17895,24 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "microGVersion",
+          "title": "MicroG version",
+          "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "8",
+          "values": {
+            "MicroG 7": "7",
+            "MicroG 8": "8"
+          }
+        }
+      ]
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -17393,11 +17954,24 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "microGVersion",
+          "title": "MicroG version",
+          "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "8",
+          "values": {
+            "MicroG 7": "7",
+            "MicroG 8": "8"
+          }
+        }
+      ]
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -17514,11 +18088,24 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "microGVersion",
+          "title": "MicroG version",
+          "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "8",
+          "values": {
+            "MicroG 7": "7",
+            "MicroG 8": "8"
+          }
+        }
+      ]
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -17548,11 +18135,24 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "microGVersion",
+          "title": "MicroG version",
+          "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "8",
+          "values": {
+            "MicroG 7": "7",
+            "MicroG 8": "8"
+          }
+        }
+      ]
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -17582,11 +18182,24 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "microGVersion",
+          "title": "MicroG version",
+          "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "8",
+          "values": {
+            "MicroG 7": "7",
+            "MicroG 8": "8"
+          }
+        }
+      ]
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -17616,11 +18229,24 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "microGVersion",
+          "title": "MicroG version",
+          "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "8",
+          "values": {
+            "MicroG 7": "7",
+            "MicroG 8": "8"
+          }
+        }
+      ]
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -17662,11 +18288,24 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "microGVersion",
+          "title": "MicroG version",
+          "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "8",
+          "values": {
+            "MicroG 7": "7",
+            "MicroG 8": "8"
+          }
+        }
+      ]
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -17708,11 +18347,24 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "microGVersion",
+          "title": "MicroG version",
+          "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "8",
+          "values": {
+            "MicroG 7": "7",
+            "MicroG 8": "8"
+          }
+        }
+      ]
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -17754,11 +18406,24 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "microGVersion",
+          "title": "MicroG version",
+          "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "8",
+          "values": {
+            "MicroG 7": "7",
+            "MicroG 8": "8"
+          }
+        }
+      ]
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -17788,11 +18453,24 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "microGVersion",
+          "title": "MicroG version",
+          "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "8",
+          "values": {
+            "MicroG 7": "7",
+            "MicroG 8": "8"
+          }
+        }
+      ]
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through GmsCore instead of Google Play Services. Google Drive backup and restore work only with this patch. Requires GmsCore to be installed.",
+      "description": "Signs in through MicroG instead of Google Play Services. Google Drive backup and restore work only with this patch. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -17846,11 +18524,24 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "microGVersion",
+          "title": "MicroG version",
+          "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "8",
+          "values": {
+            "MicroG 7": "7",
+            "MicroG 8": "8"
+          }
+        }
+      ]
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -17890,11 +18581,24 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "microGVersion",
+          "title": "MicroG version",
+          "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "8",
+          "values": {
+            "MicroG 7": "7",
+            "MicroG 8": "8"
+          }
+        }
+      ]
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -17936,11 +18640,24 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "microGVersion",
+          "title": "MicroG version",
+          "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "8",
+          "values": {
+            "MicroG 7": "7",
+            "MicroG 8": "8"
+          }
+        }
+      ]
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through GmsCore instead of Google Play Services. Requires GmsCore to be installed.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -17970,7 +18687,20 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "microGVersion",
+          "title": "MicroG version",
+          "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "8",
+          "values": {
+            "MicroG 7": "7",
+            "MicroG 8": "8"
+          }
+        }
+      ]
     },
     {
       "name": "Hide AI assistant",
@@ -18368,7 +19098,7 @@
         },
         {
           "packageName": "com.preisjaeger",
-          "name": "Preisjäger",
+          "name": "Preisj\u00e4ger",
           "description": null,
           "apkFileType": "XAPK_REQUIRED",
           "appIconColor": null,
@@ -20754,7 +21484,7 @@
         },
         {
           "packageName": "com.preisjaeger",
-          "name": "Preisjäger",
+          "name": "Preisj\u00e4ger",
           "description": null,
           "apkFileType": "XAPK_REQUIRED",
           "appIconColor": null,
@@ -21133,7 +21863,7 @@
         },
         {
           "packageName": "com.preisjaeger",
-          "name": "Preisjäger",
+          "name": "Preisj\u00e4ger",
           "description": null,
           "apkFileType": "XAPK_REQUIRED",
           "appIconColor": null,
@@ -23831,7 +24561,7 @@
     },
     {
       "name": "Keep deleted messages",
-      "description": "Keeps messages the other person deletes and marks deleted text messages with 🗑.",
+      "description": "Keeps messages the other person deletes and marks deleted text messages with \ud83d\uddd1.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -24295,7 +25025,7 @@
         },
         {
           "packageName": "com.preisjaeger",
-          "name": "Preisjäger",
+          "name": "Preisj\u00e4ger",
           "description": null,
           "apkFileType": "XAPK_REQUIRED",
           "appIconColor": null,
@@ -24936,6 +25666,52 @@
       "options": []
     },
     {
+      "name": "Linear lesson progress",
+      "description": "The lesson progress bar starts almost empty, and every correct answer moves it by the same amount. A mistake still moves it less, or moves it back.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.duolingo",
+          "name": "Duolingo",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#58CC02",
+          "signatures": [
+            "1233ff6de4c70ef4d7deae54af15b167fc7cfd2539517bd2175870f3cb771731"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.108.3",
+              "versionCodes": {
+                "ARM64_V8A": 2514,
+                "ARMEABI_V7A": 2514,
+                "X86_64": 2514,
+                "X86": 2514
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": "6.109.5",
+              "versionCodes": {
+                "ARM64_V8A": 2520,
+                "ARMEABI_V7A": 2520,
+                "X86_64": 2520,
+                "X86": 2520
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Link as secondary device",
       "description": "Links to your main Viber phone.",
       "default": true,
@@ -25389,7 +26165,7 @@
         },
         {
           "packageName": "com.preisjaeger",
-          "name": "Preisjäger",
+          "name": "Preisj\u00e4ger",
           "description": null,
           "apkFileType": "XAPK_REQUIRED",
           "appIconColor": null,
@@ -26033,7 +26809,7 @@
         },
         {
           "packageName": "com.preisjaeger",
-          "name": "Preisjäger",
+          "name": "Preisj\u00e4ger",
           "description": null,
           "apkFileType": "XAPK_REQUIRED",
           "appIconColor": null,
@@ -26536,7 +27312,7 @@
         },
         {
           "packageName": "com.preisjaeger",
-          "name": "Preisjäger",
+          "name": "Preisj\u00e4ger",
           "description": null,
           "apkFileType": "XAPK_REQUIRED",
           "appIconColor": null,
@@ -27233,7 +28009,7 @@
         },
         {
           "packageName": "com.preisjaeger",
-          "name": "Preisjäger",
+          "name": "Preisj\u00e4ger",
           "description": null,
           "apkFileType": "XAPK_REQUIRED",
           "appIconColor": null,
@@ -27612,7 +28388,7 @@
         },
         {
           "packageName": "com.preisjaeger",
-          "name": "Preisjäger",
+          "name": "Preisj\u00e4ger",
           "description": null,
           "apkFileType": "XAPK_REQUIRED",
           "appIconColor": null,
@@ -28557,7 +29333,7 @@
         },
         {
           "packageName": "com.preisjaeger",
-          "name": "Preisjäger",
+          "name": "Preisj\u00e4ger",
           "description": null,
           "apkFileType": "XAPK_REQUIRED",
           "appIconColor": null,
@@ -30267,7 +31043,7 @@
         },
         {
           "packageName": "com.preisjaeger",
-          "name": "Preisjäger",
+          "name": "Preisj\u00e4ger",
           "description": null,
           "apkFileType": "XAPK_REQUIRED",
           "appIconColor": null,
@@ -32366,7 +33142,7 @@
         },
         {
           "packageName": "com.preisjaeger",
-          "name": "Preisjäger",
+          "name": "Preisj\u00e4ger",
           "description": null,
           "apkFileType": "XAPK_REQUIRED",
           "appIconColor": null,
@@ -33725,7 +34501,7 @@
         },
         {
           "packageName": "com.preisjaeger",
-          "name": "Preisjäger",
+          "name": "Preisj\u00e4ger",
           "description": null,
           "apkFileType": "XAPK_REQUIRED",
           "appIconColor": null,
@@ -38520,7 +39296,7 @@
         },
         {
           "packageName": "com.preisjaeger",
-          "name": "Preisjäger",
+          "name": "Preisj\u00e4ger",
           "description": null,
           "apkFileType": "XAPK_REQUIRED",
           "appIconColor": null,
@@ -39322,7 +40098,7 @@
         },
         {
           "packageName": "com.preisjaeger",
-          "name": "Preisjäger",
+          "name": "Preisj\u00e4ger",
           "description": null,
           "apkFileType": "XAPK_REQUIRED",
           "appIconColor": null,
@@ -40038,7 +40814,7 @@
         },
         {
           "packageName": "com.preisjaeger",
-          "name": "Preisjäger",
+          "name": "Preisj\u00e4ger",
           "description": null,
           "apkFileType": "XAPK_REQUIRED",
           "appIconColor": null,
@@ -41894,7 +42670,7 @@
         },
         {
           "packageName": "com.preisjaeger",
-          "name": "Preisjäger",
+          "name": "Preisj\u00e4ger",
           "description": null,
           "apkFileType": "XAPK_REQUIRED",
           "appIconColor": null,
@@ -50097,7 +50873,7 @@
       "compatiblePackages": [
         {
           "packageName": "com.utorrent.client",
-          "name": "µTorrent",
+          "name": "\u00b5Torrent",
           "description": null,
           "apkFileType": "APKS_REQUIRED",
           "appIconColor": "#0A191F",
@@ -51733,7 +52509,7 @@
         },
         {
           "packageName": "com.preisjaeger",
-          "name": "Preisjäger",
+          "name": "Preisj\u00e4ger",
           "description": null,
           "apkFileType": "XAPK_REQUIRED",
           "appIconColor": null,
