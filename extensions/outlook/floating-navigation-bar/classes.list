@@ -11,3 +11,4 @@ app/hxreborn/extension/outlook/navigation/NavigationPreview
 app/hxreborn/extension/outlook/navigation/PreviewTab
 app/hxreborn/extension/outlook/navigation/SheetPanel
 app/hxreborn/extension/outlook/navigation/SheetPlacement
+app/hxreborn/extension/outlook/navigation/TopFadeView

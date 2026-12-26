@@ -85,7 +85,7 @@ private val SETTING_STUBS = mapOf(
 @Suppress("unused")
 val floatingNavigationBarPatch: Patch = patch(
     name = "Floating navigation bar",
-    description = "Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later.",
+    description = "Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3, with a thin progressive blur fade under the header. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later.",
     default = false,
 ) {
     compatibleWith(AppCompatibilities.OUTLOOK)

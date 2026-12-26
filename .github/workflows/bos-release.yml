@@ -28,7 +28,7 @@ jobs:
               return [c["packageName"] for c in p.get("compatiblePackages") or []]
           allpkgs = {x for p in d["patches"] for x in pkgs(p)}
           print("version", d.get("version"), "patches", len(d["patches"]), "packages", len(allpkgs))
-          assert d.get("version") == "1.112.1"
+          assert d.get("version") == "1.112.2"
           assert "com.community.oneroom" not in allpkgs
           assert "com.community.mbox.tv" not in allpkgs
           checks = [
@@ -95,5 +95,5 @@ jobs:
           test -n "$MPP"
           gh release create "v$VERSION" "$MPP" patches-list.json \
             --title "BOS v$VERSION" \
-            --notes "BOS fork build of upstream hxreborn v1.112.0 as v$VERSION. MovieBox and dashhook.dex removed entirely. BOS privacy defaults preserved; GmsCore support default off with MicroG 8 (app.morphe.android.gms) as the default MicroG version option (MicroG 7 selectable). New Proton Mail Choose launcher icon and Duolingo Linear lesson progress default off. Outlook/Meetup/shared-glass unchanged. See BOS-AUDIT.md. Not device-tested." \
+            --notes "BOS fork build of upstream hxreborn v1.112.0 as v$VERSION. MovieBox and dashhook.dex removed entirely. BOS privacy defaults preserved; GmsCore support default off with MicroG 8 (app.morphe.android.gms) as the default MicroG version option (MicroG 7 selectable). New Proton Mail Choose launcher icon and Duolingo Linear lesson progress default off. Outlook gains a thin top progressive blur fade under the header (setting on by default, in the patches menu). See BOS-AUDIT.md. Not device-tested." \
             || gh release upload "v$VERSION" "$MPP" patches-list.json --clobber

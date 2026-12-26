@@ -179,3 +179,24 @@ instead of upstream MicroG 7; MicroG 7 stays selectable in patch options.
 privacy defaults. New runtime code is local: missing-MicroG notice, stale
 push-token prefs cleared after a MicroG reinstall, sign-in through the
 selected MicroG package. Not device-tested.
+
+## Outlook top progressive fade (BOS v1.112.2, 2026-12-26)
+
+BOS-only extension change on top of v1.112.1, requested by the user from a
+device screenshot: a thin progressive blur/fade band directly under the
+Outlook header, in the iPhone/ColorOS character. Only the top edge band is
+affected; the list dissolves as it scrolls under the header, with no hard
+strip and no whole-screen smearing.
+
+Implementation (`TopFadeView`, attached from `GlassBar.prepare` when the
+floating navigation bar is prepared): a non-touchable overlay above the
+content and below the floating capsule, offset by the status-bar inset plus
+the header height, 58dp tall. On Android 12+ it draws a blurred copy of
+`fragments_holder` through the existing shared `GlassBackdrop`, masked by a
+vertical alpha gradient so blur and tint fade to zero at the bottom of the
+band; where blur is unavailable it is a plain gradient fade in the window
+background colour. Redraws only when the content is dirty or scrolled.
+Setting `top_progressive_fade` in the patches menu, on by default, restart
+on leave like the floating bar setting. No new permissions, hosts, trackers
+or data collection; the bottom capsule and all privacy defaults are
+unchanged. Not device-tested; candidate first.

@@ -33,6 +33,8 @@ public final class PatchSettings {
 
     public static final String FLOATING_NAVIGATION_BAR = "floating_navigation_bar";
 
+    public static final String TOP_PROGRESSIVE_FADE = "top_progressive_fade";
+
     static final String KEEP_MESSAGES_UNREAD = "keep_messages_unread";
 
     static final String REMOVE_INBOX_ADS = "remove_inbox_ads";
@@ -126,6 +128,14 @@ public final class PatchSettings {
 
     public static boolean setFloatingNavigationBar(boolean enabled) {
         return setEnabled(FLOATING_NAVIGATION_BAR, enabled);
+    }
+
+    public static boolean topProgressiveFade() {
+        return isEnabled(TOP_PROGRESSIVE_FADE);
+    }
+
+    public static boolean setTopProgressiveFade(boolean enabled) {
+        return setEnabled(TOP_PROGRESSIVE_FADE, enabled);
     }
 
     public static SharedPreferences preferences(Context context) {

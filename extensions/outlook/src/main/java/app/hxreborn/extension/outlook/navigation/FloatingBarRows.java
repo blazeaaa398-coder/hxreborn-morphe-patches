@@ -54,6 +54,16 @@ public final class FloatingBarRows {
                     });
         if (PatchSettings.floatingNavigationBar()) {
             screen.rows()
+                .patchSwitchRow(card, "hx_outlook_ic_blur", "Top progressive fade",
+                        "Thin blur and fade under the header, as on iPhone and ColorOS",
+                        PatchSettings.topProgressiveFade(),
+                        screen.setting(PatchSettings.TOP_PROGRESSIVE_FADE, RestartPolicy.ON_LEAVE,
+                                PatchSettings::topProgressiveFade),
+                        (enabled) -> {
+                            PatchSettings.setTopProgressiveFade(enabled);
+                            refresh.run();
+                        });
+            screen.rows()
                 .pageRow(card, PAGE_ICON, NavigationBarPage.TITLE, NavigationBarPage.summary(screen.activity()),
                         () -> open(screen));
         }

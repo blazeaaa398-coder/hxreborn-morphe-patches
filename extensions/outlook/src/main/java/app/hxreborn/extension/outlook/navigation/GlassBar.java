@@ -46,6 +46,7 @@ final class GlassBar implements View.OnApplyWindowInsetsListener {
         }
         View row = menu.findViewById(FloatingNavigationBar.mainViewId());
         Drawable rowFill = (row != null) ? row.getBackground() : menu.getBackground();
+        TopFadeView.attach(bar);
         ActionButtonGlass glass = ComposeButtonGlass.attach(bar, menu, copyOf(rowFill));
         SheetPanel.attach(bar, menu, glass, copyOf(rowFill));
         FloatingNavigationBar.attachScrimBehavior(bar, menu);
