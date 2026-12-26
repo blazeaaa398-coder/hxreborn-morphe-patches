@@ -70,6 +70,14 @@ final class TopFadeView extends View implements Choreographer.FrameCallback {
     /** Height of the dissolving zone under the header. */
     private static final float BAND_DP = 72f;
 
+    /**
+     * Side bleed: the band is laid out wider than the screen by this
+     * much on each side and its alpha dissolves across the bleed, so
+     * no vertical edge line can appear at the left or right screen
+     * edge even if the parent pads the band.
+     */
+    private static final float SIDE_BLEED_DP = 28f;
+
     private static final float BLUR_RADIUS_DP = 20f;
 
     /** Power exponent: density grows accelerated towards the top. */
@@ -88,6 +96,13 @@ final class TopFadeView extends View implements Choreographer.FrameCallback {
     private final int backdropColor;
 
     private int statusInset;
+
+    /** Current top margin, smoothed towards the tracked header. */
+    private float currentTop = -1f;
+
+    private final int[] tmpLocation = new int[2];
+
+    private final int[] parentLocation = new int[2];
 
     private boolean frameLoop;
 
@@ -119,6 +134,9 @@ final class TopFadeView extends View implements Choreographer.FrameCallback {
         TopFadeView fade = new TopFadeView(bar.getContext(), source);
         ViewGroup.MarginLayoutParams params = new ViewGroup.MarginLayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, Math.round(fade.dp(BAND_DP)));
+        int bleed = Math.round(fade.dp(SIDE_BLEED_DP));
+        params.leftMargin = -bleed;
+        params.rightMargin = -bleed;
         setTopGravity(params);
         // Above the content, below the floating capsule and its sheet.
         parent.addView(fade, parent.indexOfChild(bar), params);
@@ -145,13 +163,109 @@ final class TopFadeView extends View implements Choreographer.FrameCallback {
     }
 
     private void applyTopMargin() {
+        float target = trackedHeaderBottom();
+        if (this.currentTop < 0f) {
+            this.currentTop = target;
+        }
+        // Smooth follow: the band glides with the collapsing header
+        // instead of jumping, and never detaches from it.
+        this.currentTop += (target - this.currentTop) * 0.4f;
+        if (Math.abs(target - this.currentTop) < 1f) {
+            this.currentTop = target;
+        }
         if (getLayoutParams() instanceof ViewGroup.MarginLayoutParams params) {
-            int margin = this.statusInset + Math.round(dp(HEADER_CLEAR_DP));
+            int margin = Math.round(this.currentTop);
             if (params.topMargin != margin) {
                 params.topMargin = margin;
                 setLayoutParams(params);
             }
         }
+    }
+
+    /**
+     * Bottom edge of the header as it currently is, in parent
+     * coordinates. Outlook collapses the Inbox title and the
+     * Focused/Other chips while scrolling, so a fixed 54dp offset
+     * leaves a gap between the shrunken header and the fade band.
+     * Two provable signals, in order: layout bounds of header-height
+     * views near the top of the content, and the mail list scroll
+     * offset (collapse grows with the first HEADER_CLEAR_DP of
+     * scroll and returns at the top). Falls back to the resting
+     * header height when neither is readable.
+     */
+    private float trackedHeaderBottom() {
+        float resting = this.statusInset + dp(HEADER_CLEAR_DP);
+        if (this.source == null || !(getParent() instanceof View parent)) {
+            return resting;
+        }
+        parent.getLocationOnScreen(this.parentLocation);
+        float byLayout = scanHeaderBottom(this.source, 0);
+        if (byLayout > 0f) {
+            return clamp(byLayout - this.parentLocation[1] - dp(2f),
+                    this.statusInset, resting);
+        }
+        int offset = scanScrollOffset(this.source, 0);
+        if (offset >= 0) {
+            float collapse = Math.min(offset, dp(HEADER_CLEAR_DP));
+            return resting - collapse;
+        }
+        return resting;
+    }
+
+    private float scanHeaderBottom(View view, int depth) {
+        if (depth > 6 || view.getVisibility() != View.VISIBLE || view == this) {
+            return -1f;
+        }
+        view.getLocationOnScreen(this.tmpLocation);
+        int top = this.tmpLocation[1];
+        int bottom = top + view.getHeight();
+        float minH = dp(20f);
+        float maxH = dp(160f);
+        boolean headerLike = view.getHeight() >= minH && view.getHeight() <= maxH
+                && view.getWidth() > getResources().getDisplayMetrics().widthPixels * 0.6f
+                && top <= this.statusInset + dp(90f)
+                && bottom >= this.statusInset + dp(20f)
+                && bottom <= this.statusInset + dp(150f);
+        float best = headerLike ? bottom : -1f;
+        if (view instanceof ViewGroup group) {
+            for (int i = 0; i < group.getChildCount(); i++) {
+                float child = scanHeaderBottom(group.getChildAt(i), depth + 1);
+                if (child > best) {
+                    best = child;
+                }
+            }
+        }
+        return best;
+    }
+
+    private int scanScrollOffset(View view, int depth) {
+        if (depth > 8 || view.getVisibility() != View.VISIBLE) {
+            return -1;
+        }
+        if (view.getHeight() > dp(300f) && view.canScrollVertically(-1)) {
+            try {
+                Object value = view.getClass()
+                        .getMethod("computeVerticalScrollOffset").invoke(view);
+                if (value instanceof Integer offset) {
+                    return offset;
+                }
+            } catch (ReflectiveOperationException ignored) {
+                // Not a scrollable list view; keep scanning.
+            }
+        }
+        if (view instanceof ViewGroup group) {
+            for (int i = 0; i < group.getChildCount(); i++) {
+                int child = scanScrollOffset(group.getChildAt(i), depth + 1);
+                if (child >= 0) {
+                    return child;
+                }
+            }
+        }
+        return -1;
+    }
+
+    private static float clamp(float value, float min, float max) {
+        return Math.max(min, Math.min(max, value));
     }
 
     @Override
@@ -176,8 +290,11 @@ final class TopFadeView extends View implements Choreographer.FrameCallback {
         }
         // Before traversal: if the list scrolled or changed, redraw
         // the band in this same frame from the current position.
-        if (isShown() && this.source != null && this.source.isDirty()) {
-            invalidate();
+        if (isShown()) {
+            applyTopMargin();
+            if (this.source != null && this.source.isDirty()) {
+                invalidate();
+            }
         }
         Choreographer.getInstance().postFrameCallback(this);
     }
@@ -196,9 +313,19 @@ final class TopFadeView extends View implements Choreographer.FrameCallback {
     }
 
     private void dissolve(Canvas canvas, int width, int height, int peak) {
+        this.paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
         this.paint.setShader(new LinearGradient(0f, 0f, 0f, height,
                 powerMask(peak), STOPS, Shader.TileMode.CLAMP));
-        this.paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
+        canvas.drawRect(0f, 0f, width, height, this.paint);
+        // Side dissolve across the bleed zone only: alpha reaches
+        // zero at the band edges outside the screen, so no vertical
+        // line can stand at the left or right screen edge.
+        float edge = Math.min(dp(SIDE_BLEED_DP) / Math.max(width, 1), 0.25f);
+        int full = Color.argb(255, 0, 0, 0);
+        int none = Color.argb(0, 0, 0, 0);
+        this.paint.setShader(new LinearGradient(0f, 0f, width, 0f,
+                new int[]{none, full, full, none},
+                new float[]{0f, edge, 1f - edge, 1f}, Shader.TileMode.CLAMP));
         canvas.drawRect(0f, 0f, width, height, this.paint);
         this.paint.setXfermode(null);
     }

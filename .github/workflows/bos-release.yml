@@ -28,7 +28,7 @@ jobs:
               return [c["packageName"] for c in p.get("compatiblePackages") or []]
           allpkgs = {x for p in d["patches"] for x in pkgs(p)}
           print("version", d.get("version"), "patches", len(d["patches"]), "packages", len(allpkgs))
-          assert d.get("version") == "1.112.5"
+          assert d.get("version") == "1.112.6"
           assert "com.community.oneroom" not in allpkgs
           assert "com.community.mbox.tv" not in allpkgs
           checks = [

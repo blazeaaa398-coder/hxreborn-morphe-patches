@@ -211,3 +211,18 @@ colour (alpha 238 -> 205 -> 150 -> 92 -> 44 -> 0), non-touchable,
 no scroll redraws, setting top_progressive_fade unchanged and on by
 default. No new permissions, hosts or trackers. Candidate only;
 production stays 1.0.45 until the device verdict.
+
+## Outlook top fade candidate5 (BOS v1.112.6, 2026-12-26)
+
+Device/render verdict on candidate4: vertical lines visible at the
+left and right edges of the blurred zone, and while scrolling the
+Inbox header collapses temporarily, leaving a gap between the
+shrunken header and the fade band. Fixes: the band is laid out with
+a 28dp side bleed beyond both screen edges and its alpha dissolves
+across the bleed, so no vertical edge line can stand at either
+screen edge; the band top tracks the current header bottom every
+frame (layout bounds of header-height views near the top, else the
+mail list scroll offset) and glides smoothly, staying directly
+under the header at rest and while scrolling, no gap. Power-curve
+density upwards, readable header, no bottom seam unchanged.
+Candidate only; production stays 1.0.45, not device-tested.
