@@ -26,18 +26,14 @@ import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.LinearGradient;
 import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
 import android.graphics.Shader;
 import android.util.TypedValue;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.ViewTreeObserver;
 import android.view.WindowInsets;
 
 import app.hxreborn.extension.outlook.settings.PatchSettings;
 import app.hxreborn.extension.shared.glass.FloatingNavigationView;
-import app.hxreborn.extension.shared.glass.GlassBackdrop;
 
 /**
  * Thin progressive fade directly under the Outlook header, in the
@@ -45,45 +41,41 @@ import app.hxreborn.extension.shared.glass.GlassBackdrop;
  * list dissolves as it scrolls under the header, and there is no
  * hard strip or whole-screen smearing.
  *
- * <p>On Android 12+ the band draws a blurred copy of the content
- * behind it (the same {@link GlassBackdrop} the floating capsule
- * uses) masked by a vertical alpha gradient, so blur strength and
- * tint both fade to zero at the bottom of the band. Where blur is
- * unavailable the band is a plain gradient fade in the window
- * background colour. The view never takes touches.
+ * <p>Gradient only, deliberately no blur and no copy of the
+ * content: a blurred copy lags scrolling and ghosts a second image
+ * of the list over the real one (candidate1 device verdict). The
+ * band is a multi-stop vertical gradient in the window background
+ * colour whose alpha eases to zero at the bottom edge, so rows
+ * dissolve into the header background with no doubling and no
+ * visible strip. The view never takes touches and never redraws
+ * on scroll.
  */
-final class TopFadeView extends View implements ViewTreeObserver.OnPreDrawListener {
+final class TopFadeView extends View {
 
     /** Header height below the status bar that stays fully clear. */
     private static final float HEADER_CLEAR_DP = 54f;
 
     /** Height of the dissolving band under the header. */
-    private static final float BAND_DP = 58f;
+    private static final float BAND_DP = 48f;
 
-    private static final float BLUR_RADIUS_DP = 16f;
+    /**
+     * Alpha curve of the gradient, top to bottom: near-opaque where
+     * rows meet the header, easing out so the bottom edge is
+     * invisible. Multi-stop keeps it from reading as a flat veil.
+     */
+    private static final int[] ALPHAS = {238, 205, 150, 92, 44, 0};
 
-    /** Strongest tint at the top of the band, fading to zero. */
-    private static final int TINT_ALPHA = 150;
+    private static final float[] STOPS = {0f, 0.28f, 0.52f, 0.72f, 0.88f, 1f};
 
-    private final View source;
-
-    private final GlassBackdrop backdrop;
-
-    private final Paint tintPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-
-    private final Paint maskPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint fadePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
 
     private final int backdropColor;
 
     private int statusInset;
 
-    private TopFadeView(Context context, View source) {
+    private TopFadeView(Context context) {
         super(context);
-        this.source = source;
         this.backdropColor = resolveBackdropColor(context);
-        this.backdrop = (GlassBackdrop.isSupported() && GlassBackdrop.canBlur(source))
-                ? new GlassBackdrop(dp(BLUR_RADIUS_DP), 0f)
-                : null;
         setClickable(false);
         setFocusable(false);
         setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
@@ -93,9 +85,7 @@ final class TopFadeView extends View implements ViewTreeObserver.OnPreDrawListen
         if (!PatchSettings.topProgressiveFade()) {
             return;
         }
-        View root = bar.getRootView();
-        View source = root.findViewById(FloatingNavigationBar.blurSourceId());
-        if (source == null || !(bar.getParent() instanceof ViewGroup parent)) {
+        if (!(bar.getParent() instanceof ViewGroup parent)) {
             return;
         }
         for (int index = 0; index < parent.getChildCount(); index++) {
@@ -103,7 +93,7 @@ final class TopFadeView extends View implements ViewTreeObserver.OnPreDrawListen
                 return;
             }
         }
-        TopFadeView fade = new TopFadeView(bar.getContext(), source);
+        TopFadeView fade = new TopFadeView(bar.getContext());
         ViewGroup.MarginLayoutParams params = new ViewGroup.MarginLayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, Math.round(fade.dp(BAND_DP)));
         setTopGravity(params);
@@ -145,22 +135,6 @@ final class TopFadeView extends View implements ViewTreeObserver.OnPreDrawListen
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
         applyTopMargin();
-        getViewTreeObserver().addOnPreDrawListener(this);
-        getViewTreeObserver().addOnScrollChangedListener(this::invalidate);
-    }
-
-    @Override
-    protected void onDetachedFromWindow() {
-        getViewTreeObserver().removeOnPreDrawListener(this);
-        super.onDetachedFromWindow();
-    }
-
-    @Override
-    public boolean onPreDraw() {
-        if (this.source != null && this.source.isDirty()) {
-            invalidate();
-        }
-        return true;
     }
 
     @Override
@@ -170,23 +144,13 @@ final class TopFadeView extends View implements ViewTreeObserver.OnPreDrawListen
         if (width <= 0 || height <= 0) {
             return;
         }
-        int layer = canvas.saveLayer(0f, 0f, width, height, null);
-        if (this.backdrop != null && this.source != null) {
-            this.backdrop.draw(canvas, this.source, this, this.backdropColor);
+        int[] colors = new int[ALPHAS.length];
+        for (int i = 0; i < ALPHAS.length; i++) {
+            colors[i] = withAlpha(this.backdropColor, ALPHAS[i]);
         }
-        this.tintPaint.setShader(new LinearGradient(0f, 0f, 0f, height,
-                withAlpha(this.backdropColor, TINT_ALPHA),
-                withAlpha(this.backdropColor, 0),
-                Shader.TileMode.CLAMP));
-        canvas.drawRect(0f, 0f, width, height, this.tintPaint);
-        // Dissolve the whole band towards its bottom edge so neither
-        // the blur nor the tint ends in a visible strip.
-        this.maskPaint.setShader(new LinearGradient(0f, 0f, 0f, height,
-                Color.argb(235, 0, 0, 0), Color.TRANSPARENT, Shader.TileMode.CLAMP));
-        this.maskPaint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
-        canvas.drawRect(0f, 0f, width, height, this.maskPaint);
-        this.maskPaint.setXfermode(null);
-        canvas.restoreToCount(layer);
+        this.fadePaint.setShader(new LinearGradient(0f, 0f, 0f, height,
+                colors, STOPS, Shader.TileMode.CLAMP));
+        canvas.drawRect(0f, 0f, width, height, this.fadePaint);
     }
 
     private float dp(float value) {

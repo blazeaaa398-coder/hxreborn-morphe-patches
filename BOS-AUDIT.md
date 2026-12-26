@@ -200,3 +200,14 @@ Setting `top_progressive_fade` in the patches menu, on by default, restart
 on leave like the floating bar setting. No new permissions, hosts, trackers
 or data collection; the bottom capsule and all privacy defaults are
 unchanged. Not device-tested; candidate first.
+
+## Outlook top fade gradient-only (BOS v1.112.3, 2026-12-26)
+
+Candidate1 device verdict: the blurred copy of the list lagged
+scrolling and ghosted a second image of the mail over the real one.
+Blur and content copy removed entirely from TopFadeView. The band is
+now a 48dp multi-stop vertical gradient in the window background
+colour (alpha 238 -> 205 -> 150 -> 92 -> 44 -> 0), non-touchable,
+no scroll redraws, setting top_progressive_fade unchanged and on by
+default. No new permissions, hosts or trackers. Candidate only;
+production stays 1.0.45 until the device verdict.
