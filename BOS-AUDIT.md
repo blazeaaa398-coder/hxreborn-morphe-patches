@@ -226,3 +226,29 @@ mail list scroll offset) and glides smoothly, staying directly
 under the header at rest and while scrolling, no gap. Power-curve
 density upwards, readable header, no bottom seam unchanged.
 Candidate only; production stays 1.0.45, not device-tested.
+
+## Outlook top fade candidate6, no bottom line (BOS v1.112.7, 2026-12-26)
+
+Device verdict on candidate5: a line is still visible where the
+bar ends; it must dissolve into a soft blurred background with no
+visible edge. Cause: nine piecewise-linear gradient stops put
+slope kinks where the tint crosses visibility, the tint colour
+stayed fully saturated until its alpha vanished (last visible
+alpha steps against the white list), blur radius was constant
+until its ghost vanished, and the 72dp band made every slope
+steep. Fixes in TopFadeView only: band 72dp -> 108dp; masks
+sampled at 65 stops from the smooth power curve alpha=(1-t)^2.4
+(no kinks, alpha and derivative zero at the bottom edge, dither
+on); tint drawn in 72 slices whose colour lerps to the exact list
+background colour while alpha fades (double fade, peak 150 ->
+110), so the bottom edge is background colour at zero alpha;
+background-colour wash (alpha 235*(1-t)^1.6) under the blur
+suppresses the sharp list where blur is strong, no ghosting;
+blur strength ramps through crossfaded 20/10/3dp layers with
+smootherstep windows closing before the bottom edge, so blur
+converges to the sharp list instead of ending. Side bleed (no
+left/right lines), collapsing-header tracking (fade tight under
+the header), frame-synchronous redraw and readable header kept.
+No new permissions, hosts, trackers or data collection; defaults
+unchanged. Candidate only; production stays BOS 1.0.46
+(hxreborn v1.112.1), not device-tested.
