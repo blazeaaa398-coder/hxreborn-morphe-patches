@@ -26,6 +26,8 @@ import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.LinearGradient;
 import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
 import android.graphics.Shader;
 import android.util.TypedValue;
 import android.view.View;
@@ -56,14 +58,14 @@ final class TopFadeView extends View {
     private static final float HEADER_CLEAR_DP = 54f;
 
     /** Height of the dissolving band under the header. */
-    private static final float BAND_DP = 48f;
+    private static final float BAND_DP = 64f;
 
     /**
      * Alpha curve of the gradient, top to bottom: near-opaque where
      * rows meet the header, easing out so the bottom edge is
      * invisible. Multi-stop keeps it from reading as a flat veil.
      */
-    private static final int[] ALPHAS = {238, 205, 150, 92, 44, 0};
+    private static final int[] ALPHAS = {225, 200, 155, 100, 48, 0};
 
     private static final float[] STOPS = {0f, 0.28f, 0.52f, 0.72f, 0.88f, 1f};
 
@@ -144,13 +146,29 @@ final class TopFadeView extends View {
         if (width <= 0 || height <= 0) {
             return;
         }
-        int[] colors = new int[ALPHAS.length];
+        // Header tint, not window background: a white gradient over the
+        // white list was invisible on device (candidate2). Light theme
+        // extends the pastel header gradient (blue to pink); dark theme
+        // extends the dark header.
+        boolean night = (getResources().getConfiguration().uiMode
+                & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
+        int left = night ? 0xFF23242E : 0xFFD0DCFA;
+        int right = night ? 0xFF2A2430 : 0xFFF0CCF2;
+        int layer = canvas.saveLayer(0f, 0f, width, height, null);
+        this.fadePaint.setXfermode(null);
+        this.fadePaint.setShader(new LinearGradient(0f, 0f, width, 0f,
+                left, right, Shader.TileMode.CLAMP));
+        canvas.drawRect(0f, 0f, width, height, this.fadePaint);
+        int[] mask = new int[ALPHAS.length];
         for (int i = 0; i < ALPHAS.length; i++) {
-            colors[i] = withAlpha(this.backdropColor, ALPHAS[i]);
+            mask[i] = Color.argb(ALPHAS[i], 0, 0, 0);
         }
         this.fadePaint.setShader(new LinearGradient(0f, 0f, 0f, height,
-                colors, STOPS, Shader.TileMode.CLAMP));
+                mask, STOPS, Shader.TileMode.CLAMP));
+        this.fadePaint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
         canvas.drawRect(0f, 0f, width, height, this.fadePaint);
+        this.fadePaint.setXfermode(null);
+        canvas.restoreToCount(layer);
     }
 
     private float dp(float value) {
