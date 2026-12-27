@@ -28,7 +28,7 @@ jobs:
               return [c["packageName"] for c in p.get("compatiblePackages") or []]
           allpkgs = {x for p in d["patches"] for x in pkgs(p)}
           print("version", d.get("version"), "patches", len(d["patches"]), "packages", len(allpkgs))
-          assert d.get("version") == "1.112.1"
+          assert d.get("version") == "1.112.8"
           assert "com.community.oneroom" not in allpkgs
           assert "com.community.mbox.tv" not in allpkgs
           checks = [
@@ -43,6 +43,7 @@ jobs:
               ("Split tunneling rules", "ch.protonvpn.android", True),
               ("Unlock split tunneling", "ch.protonvpn.android", True),
               ("Disable telemetry", "ch.protonvpn.android", True),
+              ("Hide update and feedback prompts", "ch.protonvpn.android", True),
               ("AMOLED dark theme", "ch.protonvpn.android", False),
               ("Hide Club popups", "com.tippingcanoe.peppernl", True),
               ("Hide deal page prompts", "com.tippingcanoe.peppernl", True),
@@ -95,5 +96,5 @@ jobs:
           test -n "$MPP"
           gh release create "v$VERSION" "$MPP" patches-list.json \
             --title "BOS v$VERSION" \
-            --notes "BOS fork build of upstream hxreborn v1.112.0 as v$VERSION. MovieBox and dashhook.dex removed entirely. BOS privacy defaults preserved; GmsCore support default off with MicroG 8 (app.morphe.android.gms) as the default MicroG version option (MicroG 7 selectable). New Proton Mail Choose launcher icon and Duolingo Linear lesson progress default off. Outlook/Meetup/shared-glass unchanged. See BOS-AUDIT.md. Not device-tested." \
+            --notes "BOS fork v1.112.8: cherry-pick from upstream hxreborn v1.113.0 (Proton VPN telemetry/prompts, GmsCore stale push-token fix) onto v1.112.1. Patches-menu/shared-glass refactor not taken; Outlook/Meetup/shared-glass unchanged. MovieBox and dashhook removed. GmsCore default off, MicroG 8 option default. Not device-tested." \
             || gh release upload "v$VERSION" "$MPP" patches-list.json --clobber
