@@ -18,25 +18,55 @@
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to
  * this code.
  */
-package app.hxreborn.extension.pepper.alerts;
+package app.hxreborn.extension.shared.gms;
 
-final class AlertMatch {
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
+import android.util.Log;
 
-    private final LocalAlert alert;
+final class StalePushTokens {
 
-    private final Deal deal;
+    private static final String TAG = "hxMicroG";
 
-    AlertMatch(LocalAlert alert, Deal deal) {
-        this.alert = alert;
-        this.deal = deal;
+    private static final String ISSUING_INSTALL_SUFFIX = ".push_token_install";
+
+    private static final String TOKEN_KEY_MARKER = "|T|";
+
+    private final Context context;
+
+    StalePushTokens(Context context) {
+        this.context = context;
     }
 
-    LocalAlert getAlert() {
-        return this.alert;
+    void clearUnlessIssuedByCurrentInstall() {
+        long installTime;
+        try {
+            installTime = this.context.getPackageManager().getPackageInfo(MicroG.packageName(), 0).firstInstallTime;
+        } catch (PackageManager.NameNotFoundException ex) {
+            Log.i(TAG, MicroG.label() + " is not installed, keeping the push token");
+            return;
+        }
+        SharedPreferences preferences = MicroG.preferences(this.context);
+        String key = MicroG.packageName() + ISSUING_INSTALL_SUFFIX;
+        if (preferences.getLong(key, 0) == installTime) {
+            return;
+        }
+        if (removeTokens()) {
+            preferences.edit().putLong(key, installTime).apply();
+        }
     }
 
-    Deal getDeal() {
-        return this.deal;
+    private boolean removeTokens() {
+        SharedPreferences store = this.context.getSharedPreferences(MicroG.pushTokenStore(), Context.MODE_PRIVATE);
+        SharedPreferences.Editor editor = store.edit();
+        for (String key : store.getAll().keySet()) {
+            if (key.contains(TOKEN_KEY_MARKER)) {
+                Log.i(TAG, "Dropping a push token that this install of " + MicroG.label() + " may not have issued");
+                editor.remove(key);
+            }
+        }
+        return editor.commit();
     }
 
 }

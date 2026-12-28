@@ -28,7 +28,7 @@ jobs:
               return [c["packageName"] for c in p.get("compatiblePackages") or []]
           allpkgs = {x for p in d["patches"] for x in pkgs(p)}
           print("version", d.get("version"), "patches", len(d["patches"]), "packages", len(allpkgs))
-          assert d.get("version") == "1.112.8"
+          assert d.get("version") == "1.112.9"
           assert "com.community.oneroom" not in allpkgs
           assert "com.community.mbox.tv" not in allpkgs
           checks = [
@@ -44,6 +44,10 @@ jobs:
               ("Unlock split tunneling", "ch.protonvpn.android", True),
               ("Disable telemetry", "ch.protonvpn.android", True),
               ("Hide update and feedback prompts", "ch.protonvpn.android", True),
+              ("Hide real IP address", "ch.protonvpn.android", False),
+              ("GmsCore support", "com.getaloa.app", False),
+              ("GmsCore support", "com.thesortdapp.sortd", False),
+              ("Backup and restore", "com.michaldrabik.showly_oss", False),
               ("AMOLED dark theme", "ch.protonvpn.android", False),
               ("Hide Club popups", "com.tippingcanoe.peppernl", True),
               ("Hide deal page prompts", "com.tippingcanoe.peppernl", True),
@@ -96,5 +100,5 @@ jobs:
           test -n "$MPP"
           gh release create "v$VERSION" "$MPP" patches-list.json \
             --title "BOS v$VERSION" \
-            --notes "BOS fork v1.112.8: cherry-pick from upstream hxreborn v1.113.0 (Proton VPN telemetry/prompts, GmsCore stale push-token fix) onto v1.112.1. Patches-menu/shared-glass refactor not taken; Outlook/Meetup/shared-glass unchanged. MovieBox and dashhook removed. GmsCore default off, MicroG 8 option default. Not device-tested." \
+            --notes "BOS fork v1.112.9 - cherry-pick from upstream hxreborn v1.114.0 and v1.115.0 onto v1.112.8: Proton Pass Sentinel row, Proton VPN split-tunneling reconnect and new Hide real IP address (default off), Proton Mail newest-first and always-show-entire-message (default off), GmsCore MicroG-download notice and Chipolo map position, Pepper deal links and keyword alerts, Showly analytics off plus Backup and restore (default off), Duolingo 6.110.2, Viber, Network Analyzer, QR scanner and other clean app fixes/new patches. Patches-menu/shared-glass refactor NOT taken; Outlook/Meetup/shared-glass unchanged. MovieBox/dashhook cut, GmsCore default off (Aloa/Albo upstream default-on not taken) with MicroG 8 option default. Proton Disable telemetry and Hide update and feedback prompts default on. DeepSeek Local API held. Code re-audited, trackers blocked, no data collected. Not device-tested." \
             || gh release upload "v$VERSION" "$MPP" patches-list.json --clobber

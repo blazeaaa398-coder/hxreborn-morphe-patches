@@ -859,8 +859,8 @@ internal object AppCompatibilities {
             "1233ff6de4c70ef4d7deae54af15b167fc7cfd2539517bd2175870f3cb771731",
         ),
         targets = listOf(
-            AppTarget(version = "6.108.3", versionCode = 2514, minSdk = 29),
             AppTarget(version = "6.109.5", versionCode = 2520, minSdk = 29),
+            AppTarget(version = "6.110.2", versionCode = 2523, minSdk = 29, isExperimental = true),
         ),
     )
 
@@ -1363,6 +1363,20 @@ internal object AppCompatibilities {
         packageName = "com.kick.mobile",
         apkFileType = ApkFileType.APKS,
         appIconColor = 0x53FC18,
+        signatures = setOf(
+            "b12320227268c9c37e190b493120a7f6ce83c0e9a761f9213df677b58d095b73",
+        ),
+        targets = listOf(
+            AppTarget(version = "40.35.4", versionCode = 60006993, minSdk = 24),
+            AppTarget(version = "40.35.11", versionCode = 60007012, minSdk = 29),
+        ),
+    )
+
+    val KICK_ANY_VERSION = Compatibility(
+        name = KICK.name!!,
+        packageName = KICK.packageName!!,
+        apkFileType = KICK.apkFileType,
+        appIconColor = KICK.appIconColor,
     )
 
     val KEEPA = Compatibility(
@@ -2661,6 +2675,15 @@ internal object AppCompatibilities {
             AppTarget(version = "3.72.0", versionCode = 843, minSdk = 28),
             AppTarget(version = "3.73.0", versionCode = 844, minSdk = 28),
         ),
+    )
+
+    val SHOWLY_OSS = Compatibility(
+        name = "Showly OSS",
+        packageName = "com.michaldrabik.showly_oss",
+        apkFileType = ApkFileType.APK,
+        appIconColor = 0xF44336,
+        signatures = setOf("291fea652771500dcc4874fbed98662bf50b958f37b7cbc2b521de459efc1133"),
+        targets = listOf(AppTarget(version = "3.28.0", versionCode = 625, minSdk = 23)),
     )
 
     val SHREDDIT = Compatibility(

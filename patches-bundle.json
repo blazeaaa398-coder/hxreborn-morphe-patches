@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-27T12:00:00",
-  "description": "BOS fork v1.112.8 - cherry-pick from upstream hxreborn v1.113.0 onto v1.112.1: Proton VPN Disable telemetry stops Sentry crash/install reports, Hide upgrade promotions skips streaming offers and surveys, new Hide update and feedback prompts default on, Proton floating bar pure black with AMOLED, GmsCore stale push-token fix. Patches-menu/shared-glass refactor NOT taken; Outlook/Meetup/shared-glass unchanged. MovieBox/dashhook cut, GmsCore default off with MicroG 8 option default. Code re-audited, trackers blocked, no data collected. Not device-tested.",
-  "download_url": "https://github.com/blazeaaa398-coder/hxreborn-morphe-patches/releases/download/v1.112.8/patches-1.112.8.mpp",
+  "created_at": "2026-12-28T22:00:00",
+  "description": "BOS fork v1.112.9 - cherry-pick from upstream hxreborn v1.114.0 and v1.115.0 onto v1.112.8: Proton Pass Sentinel row, Proton VPN split-tunneling reconnect and new Hide real IP address (default off), Proton Mail newest-first and always-show-entire-message (default off), GmsCore MicroG-download notice and Chipolo map position, Pepper deal links and keyword alerts, Showly analytics off plus Backup and restore (default off), Duolingo 6.110.2, Viber, Network Analyzer, QR scanner and other clean app fixes/new patches. Patches-menu/shared-glass refactor NOT taken; Outlook/Meetup/shared-glass unchanged. MovieBox/dashhook cut, GmsCore default off (Aloa/Albo upstream default-on not taken) with MicroG 8 option default. Proton Disable telemetry and Hide update and feedback prompts default on. DeepSeek Local API held. Code re-audited, trackers blocked, no data collected. Not device-tested.",
+  "download_url": "https://github.com/blazeaaa398-coder/hxreborn-morphe-patches/releases/download/v1.112.9/patches-1.112.9.mpp",
   "signature_download_url": "",
-  "version": "1.112.8"
+  "version": "1.112.9"
 }
