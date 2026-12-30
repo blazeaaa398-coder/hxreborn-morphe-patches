@@ -33,7 +33,6 @@ jobs:
           assert "com.community.mbox.tv" not in allpkgs
           names = {p["name"] for p in d["patches"]}
           assert "Local API" not in names, [n for n in names if "Local" in n]
-          assert not any("consent" in n.lower() and "skip" in n.lower() for n in names), names
           checks = [
               ("Amazon wishlist sync", "com.keepa.mobile", False),
               ("Multiple accounts", "com.keepa.mobile", False),
@@ -110,7 +109,7 @@ jobs:
           mpp = [x for x in glob.glob("patches/build/libs/patches-*.mpp") if "sources" not in x and "javadoc" not in x]
           assert len(mpp) == 1, mpp
           z = zipfile.ZipFile(mpp[0])
-          for term in (b"aoneroom", b"dashhook", b"oneroom", b"mbox.tv"):
+          for term in (b"aoneroom", b"dashhook", b"oneroom", b"mbox.tv", b"adconsentform", b"localapi"):
               hits = [n for n in z.namelist() if term in z.read(n).lower()]
               assert not hits, (term, hits)
           print("BOS defaults ok, no MovieBox strings in", mpp[0])
