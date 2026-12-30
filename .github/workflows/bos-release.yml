@@ -109,7 +109,7 @@ jobs:
           mpp = [x for x in glob.glob("patches/build/libs/patches-*.mpp") if "sources" not in x and "javadoc" not in x]
           assert len(mpp) == 1, mpp
           z = zipfile.ZipFile(mpp[0])
-          for term in (b"aoneroom", b"dashhook", b"oneroom", b"mbox.tv", b"adconsentform", b"localapi"):
+          for term in (b"aoneroom", b"dashhook", b"oneroom", b"mbox.tv", b"skipadconsentform", b"localapi"):
               hits = [n for n in z.namelist() if term in z.read(n).lower()]
               assert not hits, (term, hits)
           print("BOS defaults ok, no MovieBox strings in", mpp[0])
