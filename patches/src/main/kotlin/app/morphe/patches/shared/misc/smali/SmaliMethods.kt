@@ -48,8 +48,11 @@ internal fun Method.parameterPosition(index: Int): Int {
 
 internal fun Method.parameterRegister(index: Int): String = "p${parameterPosition(index)}"
 
-internal fun Method.parameterRegisterNumber(index: Int): Int =
-    implementation!!.registerCount - numberOfParameterRegisters + parameterPosition(index)
+internal fun Method.parameterRegisterNumber(index: Int): Int {
+    val parameterRegisters = (if (AccessFlags.STATIC.isSet(accessFlags)) 0 else 1) +
+        parameterTypes.sumOf { it.registerWidth() }
+    return implementation!!.registerCount - parameterRegisters + parameterPosition(index)
+}
 
 private fun MutableClass.compileMethod(
     name: String,
