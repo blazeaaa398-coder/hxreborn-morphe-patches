@@ -14,6 +14,7 @@ import app.morphe.patcher.checkCast
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
+import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
 internal const val SESSION_END_MESSAGE_TYPE = "Lcom/duolingo/core/sessionend/api/SessionEndMessageType;"

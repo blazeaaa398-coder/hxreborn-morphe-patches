@@ -267,7 +267,7 @@ public abstract class SettingsStyle {
                 appBarAction(backIcon(this.primaryText), backLabel(), back), action);
     }
 
-    public View appBarAction(Drawable icon, String description, Runnable action) {
+    public ImageView appBarAction(Drawable icon, String description, Runnable action) {
         ImageView button = new ImageView(this.context);
         button.setImageDrawable(icon);
         button.setScaleType(ImageView.ScaleType.CENTER_INSIDE);

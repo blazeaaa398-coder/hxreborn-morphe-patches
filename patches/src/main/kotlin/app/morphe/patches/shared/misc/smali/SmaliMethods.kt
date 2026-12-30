@@ -48,6 +48,9 @@ internal fun Method.parameterPosition(index: Int): Int {
 
 internal fun Method.parameterRegister(index: Int): String = "p${parameterPosition(index)}"
 
+internal fun Method.parameterRegisterNumber(index: Int): Int =
+    implementation!!.registerCount - numberOfParameterRegisters + parameterPosition(index)
+
 private fun MutableClass.compileMethod(
     name: String,
     parameters: List<ImmutableMethodParameter>,
@@ -128,6 +131,15 @@ internal fun MutableClass.addStaticMethod(
     smali: String,
 ): String = descriptor(
     addMethod(name, parameters, returnType, AccessFlags.PUBLIC.value or AccessFlags.STATIC.value, registers, smali),
+)
+
+internal fun MutableClass.replaceIntStub(name: String, value: Number) = replaceStub(
+    name,
+    1,
+    """
+        const v0, $value
+        return v0
+    """,
 )
 
 internal fun MutableClass.replaceStub(name: String, registers: Int, smali: String) {
