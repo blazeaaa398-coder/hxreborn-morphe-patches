@@ -28,7 +28,7 @@ jobs:
               return [c["packageName"] for c in p.get("compatiblePackages") or []]
           allpkgs = {x for p in d["patches"] for x in pkgs(p)}
           print("version", d.get("version"), "patches", len(d["patches"]), "packages", len(allpkgs))
-          assert d.get("version") == "1.112.9"
+          assert d.get("version") == "1.112.10"
           assert "com.community.oneroom" not in allpkgs
           assert "com.community.mbox.tv" not in allpkgs
           checks = [
@@ -67,6 +67,23 @@ jobs:
               ("GmsCore support", "ch.protonmail.android", False),
               ("GmsCore support", "com.viber.voip", False),
               ("Linear lesson progress", "com.duolingo", False),
+              ("Hide country", "ch.protonvpn.android", True),
+              ("Connect on Wi-Fi", "ch.protonvpn.android", True),
+              ("Warn when VPN disconnects", "ch.protonvpn.android", True),
+              ("Floating navigation bar", "ch.protonvpn.android", False),
+              ("Never save in chosen apps", "proton.android.pass", True),
+              ("Hide suggested feed posts", "com.duolingo", True),
+              ("Mute character voices", "com.duolingo", True),
+              ("Skip after-lesson prompts", "com.duolingo", True),
+              ("Change header", "com.viber.voip", True),
+              ("Floating navigation bar", "com.viber.voip", False),
+              ("Hide Polish message", "com.viber.voip", False),
+              ("Hide Viber Dating", "com.viber.voip", False),
+              ("Hide foldered groups", "com.viber.voip", False),
+              ("Mute reaction sound", "com.viber.voip", False),
+              ("Remove locked Plus items", "com.viber.voip", False),
+              ("Send any file type", "com.viber.voip", False),
+              ("Chat backup to file", "com.viber.voip", False),
           ]
           for name, pkg, want in checks:
               got = [p["default"] for p in d["patches"] if p["name"] == name and pkg in pkgs(p)]
@@ -80,6 +97,7 @@ jobs:
               return out
           assert {"8.22.05", "8.23.02"} <= targets("com.tippingcanoe.peppernl"), targets("com.tippingcanoe.peppernl")
           assert {"5.22.3.0", "5.22.38.0"} <= targets("ch.protonvpn.android"), targets("ch.protonvpn.android")
+          assert {"29.9.0.0", "29.11.2.0"} <= targets("com.viber.voip"), targets("com.viber.voip")
           import glob
           mpp = [x for x in glob.glob("patches/build/libs/patches-*.mpp") if "sources" not in x and "javadoc" not in x]
           assert len(mpp) == 1, mpp
@@ -100,5 +118,5 @@ jobs:
           test -n "$MPP"
           gh release create "v$VERSION" "$MPP" patches-list.json \
             --title "BOS v$VERSION" \
-            --notes "BOS fork v1.112.9 - cherry-pick from upstream hxreborn v1.114.0 and v1.115.0 onto v1.112.8: Proton Pass Sentinel row, Proton VPN split-tunneling reconnect and new Hide real IP address (default off), Proton Mail newest-first and always-show-entire-message (default off), GmsCore MicroG-download notice and Chipolo map position, Pepper deal links and keyword alerts, Showly analytics off plus Backup and restore (default off), Duolingo 6.110.2, Viber, Network Analyzer, QR scanner and other clean app fixes/new patches. Patches-menu/shared-glass refactor NOT taken; Outlook/Meetup/shared-glass unchanged. MovieBox/dashhook cut, GmsCore default off (Aloa/Albo upstream default-on not taken) with MicroG 8 option default. Proton Disable telemetry and Hide update and feedback prompts default on. DeepSeek Local API held. Code re-audited, trackers blocked, no data collected. Not device-tested." \
+            --notes "Improved version: code rechecked, trackers removed, no data collected. BOS fork v1.112.10 - clean cherry-picks from upstream hxreborn v1.116.0 and v1.117.0 onto v1.112.9: Proton VPN Hide country, Connect on Wi-Fi (in-app switch off) and Warn when VPN disconnects with shared connection refactor; Proton Mail Hide layout components (Unread and pictures); Proton Pass Never save in chosen apps; Duolingo Hide suggested feed posts (switch off), Skip after-lesson prompts with streak/league switch (off) and Mute character voices fix (switch off, Step by step stays spoken); Viber 29.11.2.0 support, Change header, typing-privacy banner fix and main-phone activation fix; shared patches-menu risk text and Patch status expand-all. BOS defaults preserved: Proton Mail Choose launcher icon off, Duolingo Linear lesson progress off, Proton VPN Floating navigation bar and Hide real IP address off, all Viber default flips not taken. MovieBox, DeepSeek, AdConsentForm helper, non-BOS apps and Outlook/shared-glass not taken. Not device-tested." \
             || gh release upload "v$VERSION" "$MPP" patches-list.json --clobber

@@ -26,7 +26,6 @@ import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
 import app.morphe.patches.shared.misc.smali.replaceStub
 import app.morphe.patches.viber.shared.VIBER_SETTINGS_CLASS
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import org.w3c.dom.Element
@@ -41,6 +40,10 @@ import app.morphe.patches.all.misc.resources.setAddResourceLocale
 import app.morphe.patches.shared.misc.glass.FLOATING_BAR_ICONS
 
 private const val PATCHES_MENU = "Lapp/hxreborn/extension/viber/settings/PatchesMenu;"
+
+private const val MORE_VIEW = "Lcom/viber/voip/user/more/MoreViewImpl;"
+
+private const val MORE_FRAGMENT = "Lcom/viber/voip/user/more/MoreFragment;"
 
 private const val PLUS_AD_ROW = "Lapp/hxreborn/extension/viber/settings/PlusAdRow;"
 
@@ -117,6 +120,7 @@ internal val patchesSettingsPatch = patch {
                 "disable_ai_features" to "auto_awesome",
                 "compact_chatgpt_replies" to "unfold_less",
                 "hide_ads" to "ad_off", "hide_more_items" to "more_horiz",
+                "change_header" to "toolbar",
                 "hide_navigation_buttons" to "bottom_navigation", "disable_analytics" to "shield",
                 "floating_navigation_bar" to "floating_navigation",
                 "unlock_viber_plus" to "workspace_premium",
@@ -240,11 +244,13 @@ private fun addMoreEntry() {
         invoke-virtual {v${add.registerC}, v$creatorRegister}, ${descriptor(addCall.instruction.getReference<MethodReference>()!!)}
     """)
     val click = MoreClickFingerprint.match()
-    val (_, activityResult) = click.instructionMatches
-    val activity = (activityResult.instruction as OneRegisterInstruction).registerA
-    val index = activityResult.index + 1
+    val (adapterRead) = click.instructionMatches
+    val index = adapterRead.index
     click.method.addInstructions(index, """
-        invoke-static {v$activity, p1}, $PATCHES_MENU->openSettings(Landroid/app/Activity;I)Z
+        iget-object t0, p0, $MORE_VIEW->mFragment:$MORE_FRAGMENT
+        invoke-virtual {t0}, Landroidx/fragment/app/Fragment;->getActivity()Landroidx/fragment/app/FragmentActivity;
+        move-result-object t0
+        invoke-static {t0, p1}, $PATCHES_MENU->openSettings(Landroid/app/Activity;I)Z
         move-result t0
         if-eqz t0, :native_click
         return-void

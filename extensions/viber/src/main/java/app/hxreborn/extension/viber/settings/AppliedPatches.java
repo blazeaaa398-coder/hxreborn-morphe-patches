@@ -27,7 +27,7 @@ public final class AppliedPatches {
 
     private static final List<String> KEYS = List.of("removeListGaps", "removeTypingPrivacyBanner", "disableAiFeatures",
             "removeChatPayments", "removeDeletedMessageNotices", "keepDeletedMessages", "hideImageRemix", "hideAds",
-            "hidePromotions", "hideMoreItems", "hideNavigationButtons", "startFolder", "unfiledChats",
+            "hidePromotions", "hideMoreItems", "changeHeader", "hideNavigationButtons", "startFolder", "unfiledChats",
             "hideFolderedGroups", "raiseFolderLimit", "disappearingMediaPrivacy", "saveDisappearingMedia",
             "filterBusinessChats", "ignoreAccentsInContactSearch", "snoozeChatsForever", "muteReactionSound",
             "removeOnlineStatusLimit", "disableAnalytics", "disableUpdatePrompts", "linkAsSecondaryDevice",
@@ -53,6 +53,18 @@ public final class AppliedPatches {
 
     static String description(String key) {
         return metadata(key, true);
+    }
+
+    public static boolean changeHeader() {
+        return isApplied("changeHeader");
+    }
+
+    public static String changeHeaderName() {
+        return name("changeHeader");
+    }
+
+    public static String changeHeaderDescription() {
+        return description("changeHeader");
     }
 
     public static boolean disableAiFeatures() {
@@ -421,8 +433,6 @@ public final class AppliedPatches {
 
     public static boolean explainDriveErrors() {
         return isApplied("explainDriveErrors");
-    }
-
     static List<String> keys() {
         return KEYS;
     }

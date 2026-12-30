@@ -188,12 +188,14 @@ public abstract class SettingsRows {
     public LinearLayout savedPatchSwitchRow(LinearLayout card, String iconName, String patchName, String description,
             boolean checked, RestartSetting setting, SwitchSaveListener listener) {
         this.patchStates.trackSwitch(patchName, setting);
-        return createSwitchRow(card, iconName, MenuStrings.patchName(this.context, patchName), description, checked,
-                (enabled) -> {
+        LinearLayout row = createSwitchRow(card, iconName, MenuStrings.patchName(this.context, patchName), description,
+                checked, (enabled) -> {
                     if (listener.onSave(enabled)) {
                         setting.changed();
                     }
                 });
+        markRisk(row, patchName);
+        return row;
     }
 
     public LinearLayout patchSwitchRow(LinearLayout card, int iconId, String patchName, String description,
@@ -205,14 +207,25 @@ public abstract class SettingsRows {
     public LinearLayout patchSwitchRow(LinearLayout card, int iconId, String patchName, String title,
             String description, boolean checked, RestartSetting setting, SwitchChangeListener listener) {
         this.patchStates.trackSwitch(patchName, setting);
-        return switchRow(card, iconId, title, description, checked, setting, listener);
+        LinearLayout row = switchRow(card, iconId, title, description, checked, setting, listener);
+        markRisk(row, patchName);
+        return row;
     }
 
     public LinearLayout patchSwitchRow(LinearLayout card, String iconName, String patchName, String description,
             boolean checked, RestartSetting setting, SwitchChangeListener listener) {
         this.patchStates.trackSwitch(patchName, setting);
-        return switchRow(card, iconName, MenuStrings.patchName(this.context, patchName), description, checked, setting,
-                listener);
+        LinearLayout row = switchRow(card, iconName, MenuStrings.patchName(this.context, patchName), description,
+                checked, setting, listener);
+        markRisk(row, patchName);
+        return row;
+    }
+
+    private void markRisk(LinearLayout row, String patchName) {
+        String risk = MenuStrings.patchRisk(this.context, patchName);
+        if (risk != null && row.getChildCount() > 0 && row.getChildAt(0) instanceof android.widget.ImageView) {
+            new RiskMark(this.context, this.style, risk).addTo(row);
+        }
     }
 
     public PatchStates patchStates() {

@@ -31,6 +31,12 @@ public final class AppliedPatches {
 
     public static final String UNLIMITED_RAMPUP_TIME = "Unlimited RampUp time";
 
+    public static final String HIDE_SUGGESTED_FEED_POSTS = "Hide suggested feed posts";
+
+    public static final String MUTE_CHARACTER_VOICES = "Mute character voices";
+
+    public static final String SKIP_AFTER_LESSON_PROMPTS = "Skip after-lesson prompts";
+
     private AppliedPatches() {
     }
 
@@ -38,7 +44,7 @@ public final class AppliedPatches {
         return null;
     }
 
-    static boolean isApplied(String key) {
+    public static boolean isApplied(String key) {
         return name(key) != null;
     }
 
@@ -120,6 +126,42 @@ public final class AppliedPatches {
 
     public static String disableTrackingName() {
         return name("disableTracking");
+    }
+
+    public static boolean hideSuggestedFeedPosts() {
+        return isApplied("hideSuggestedFeedPosts");
+    }
+
+    public static String hideSuggestedFeedPostsName() {
+        return name("hideSuggestedFeedPosts");
+    }
+
+    public static String hideSuggestedFeedPostsDescription() {
+        return description("hideSuggestedFeedPosts");
+    }
+
+    public static boolean muteCharacterVoices() {
+        return isApplied("muteCharacterVoices");
+    }
+
+    public static String muteCharacterVoicesName() {
+        return name("muteCharacterVoices");
+    }
+
+    public static String muteCharacterVoicesDescription() {
+        return description("muteCharacterVoices");
+    }
+
+    public static boolean skipAfterLessonPrompts() {
+        return isApplied("skipAfterLessonPrompts");
+    }
+
+    public static String skipAfterLessonPromptsName() {
+        return name("skipAfterLessonPrompts");
+    }
+
+    public static String skipAfterLessonPromptsDescription() {
+        return description("skipAfterLessonPrompts");
     }
 
 }

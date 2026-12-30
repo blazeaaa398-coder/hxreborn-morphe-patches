@@ -43,6 +43,8 @@
   <string name="hx_menu_on">On</string>
   <string name="hx_menu_off">Off</string>
   <string name="hx_menu_copy_patch_status">Copy patch status</string>
+  <string name="hx_menu_expand_all">Expand all</string>
+  <string name="hx_menu_collapse_all">Collapse all</string>
   <string name="hx_menu_copied">Copied</string>
   <string name="hx_menu_github">GitHub</string>
   <string name="hx_menu_changelog">Changelog</string>
@@ -147,4 +149,7 @@
   <string name="hx_navbar_requires_android_12">Requires Android 12 or later</string>
   <string name="hx_navbar_requires_android_13">Requires Android 13 or later</string>
   <string name="hx_navbar_requires">Requires %1$s</string>
+  <string name="hx_menu_expand_all">Expand all</string>
+  <string name="hx_menu_risk_of">Risk of %1$s</string>
+  <string name="hx_menu_show_risk">Show risk</string>
 </resources>

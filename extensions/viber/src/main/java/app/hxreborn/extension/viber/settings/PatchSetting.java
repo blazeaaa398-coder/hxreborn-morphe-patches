@@ -49,6 +49,7 @@ public enum PatchSetting {
     START_FOLDER("Folders", "startFolder", RestartPolicy.REQUIRED, true),
     RAISE_FOLDER_LIMIT("Folders", "raiseFolderLimit", RestartPolicy.LIVE),
     HIDE_ADS("Ads", "Hide ads", RestartPolicy.LIVE), HIDE_PROMOTIONS("Ads", "hidePromotions", RestartPolicy.REQUIRED),
+    CHANGE_HEADER("Navigation", "changeHeader", RestartPolicy.LIVE),
     HIDE_NAVIGATION_BUTTONS("Navigation", "Hide navigation buttons", RestartPolicy.REQUIRED),
     FLOATING_NAVIGATION_BAR("Navigation", "floatingNavigationBar", RestartPolicy.ON_LEAVE),
     HIDE_MORE_ITEMS("Navigation", "Hide More screen items", RestartPolicy.LIVE),
@@ -98,6 +99,7 @@ public enum PatchSetting {
             case HIDE_ADS -> AppliedPatches.hideAdsName();
             case HIDE_PROMOTIONS -> AppliedPatches.hidePromotionsName();
             case HIDE_MORE_ITEMS -> AppliedPatches.hideMoreItemsName();
+            case CHANGE_HEADER -> AppliedPatches.changeHeaderName();
             case HIDE_NAVIGATION_BUTTONS -> AppliedPatches.hideNavigationButtonsName();
             case FLOATING_NAVIGATION_BAR -> AppliedPatches.floatingNavigationBarName();
             case FILTER_BUSINESS_CHATS -> AppliedPatches.filterBusinessChatsName();
@@ -149,6 +151,7 @@ public enum PatchSetting {
             case RAISE_FOLDER_LIMIT -> AppliedPatches.raiseFolderLimitDescription();
             case HIDE_ADS -> AppliedPatches.hideAdsDescription();
             case HIDE_PROMOTIONS -> AppliedPatches.hidePromotionsDescription();
+            case CHANGE_HEADER -> AppliedPatches.changeHeaderDescription();
             case HIDE_NAVIGATION_BUTTONS -> AppliedPatches.hideNavigationButtonsDescription();
             case FLOATING_NAVIGATION_BAR -> AppliedPatches.floatingNavigationBarDescription();
             case HIDE_MORE_ITEMS -> AppliedPatches.hideMoreItemsDescription();
@@ -180,6 +183,7 @@ public enum PatchSetting {
             case HIDE_ADS -> AppliedPatches.hideAds();
             case HIDE_PROMOTIONS -> AppliedPatches.hidePromotions();
             case HIDE_MORE_ITEMS -> AppliedPatches.hideMoreItems();
+            case CHANGE_HEADER -> AppliedPatches.changeHeader();
             case HIDE_NAVIGATION_BUTTONS -> AppliedPatches.hideNavigationButtons();
             case FLOATING_NAVIGATION_BAR -> AppliedPatches.floatingNavigationBar();
             case FILTER_BUSINESS_CHATS -> AppliedPatches.filterBusinessChats();
@@ -194,7 +198,8 @@ public enum PatchSetting {
     }
 
     public String icon() {
-        return "hx_viber_ic_" + name().toLowerCase(Locale.ROOT);
+        return (this == CHANGE_HEADER) ? "hx_viber_ic_toolbar"
+                : "hx_viber_ic_" + name().toLowerCase(Locale.ROOT);
     }
 
 }

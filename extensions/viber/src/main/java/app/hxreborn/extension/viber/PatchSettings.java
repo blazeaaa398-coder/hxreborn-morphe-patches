@@ -34,6 +34,7 @@ import android.content.SharedPreferences;
 import android.view.MenuItem;
 
 import app.hxreborn.extension.viber.chatbackup.BackupKeep;
+import app.hxreborn.extension.viber.header.HeaderLogo;
 import app.hxreborn.extension.viber.settings.AppliedPatches;
 import app.hxreborn.extension.viber.settings.HomeTab;
 import app.hxreborn.extension.viber.settings.PatchSetting;
@@ -48,6 +49,8 @@ public final class PatchSettings {
     public static final String DISABLED_KEY_PREFIX = "hx_disabled_";
 
     public static final String START_FOLDER = "start_folder";
+
+    public static final String HEADER_LOGO = "header_logo";
 
     public static final String SELECTED_BUSINESS_CHATS = "selected_business_chats";
 
@@ -152,6 +155,10 @@ public final class PatchSettings {
 
     public static boolean removeTypingPrivacyBanner() {
         return AppliedPatches.removeTypingPrivacyBanner() && isEnabled(PatchSetting.REMOVE_TYPING_PRIVACY_BANNER.key);
+
+    public static boolean typingPrivacyBannerDismissed(boolean dismissed) {
+        return dismissed || (AppliedPatches.removeTypingPrivacyBanner()
+                && isEnabled(PatchSetting.REMOVE_TYPING_PRIVACY_BANNER.key));
     }
 
     public static boolean hideAds() {
@@ -217,6 +224,10 @@ public final class PatchSettings {
 
     public static boolean activateAsSecondary(boolean tablet) {
         return tablet || linkAsSecondaryDevice();
+    }
+
+    public static boolean activateCloneAsSecondary(boolean tablet) {
+        return AppliedPatches.cloneApp() ? activateAsSecondary(tablet) : tablet;
     }
 
     public static String[] filterBackupPermissions(String[] permissions) {
@@ -321,6 +332,17 @@ public final class PatchSettings {
     public static void setStartFolder(String folderId) {
         if (preferences != null) {
             preferences.edit().putString(START_FOLDER, folderId).commit();
+        }
+    }
+
+    public static HeaderLogo headerLogo() {
+        return HeaderLogo.of((preferences != null) ? preferences.getString(HEADER_LOGO, "") : "");
+    }
+
+    @SuppressLint("ApplySharedPref")
+    public static void setHeaderLogo(HeaderLogo logo) {
+        if (preferences != null) {
+            preferences.edit().putString(HEADER_LOGO, logo.key()).commit();
         }
     }
 

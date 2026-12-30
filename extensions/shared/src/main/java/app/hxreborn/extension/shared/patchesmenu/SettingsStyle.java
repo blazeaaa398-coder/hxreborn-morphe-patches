@@ -253,6 +253,11 @@ public abstract class SettingsStyle {
         return bar;
     }
 
+    ViewGroup.LayoutParams actionParams(View action) {
+        ViewGroup.LayoutParams own = action.getLayoutParams();
+        return (own != null) ? own : new LinearLayout.LayoutParams(dp(BACK_TOUCH_TARGET_DP), dp(BACK_TOUCH_TARGET_DP));
+    }
+
     private String backLabel() {
         return MenuStrings.text(this.context, "hx_menu_back", "Back");
     }
@@ -350,6 +355,10 @@ public abstract class SettingsStyle {
     private static int secondaryContainer(boolean dark, int screenBackground, int cardSurface, int accent) {
         return dark ? blend(cardSurface, accent, DARK_SECONDARY_CONTAINER_TONE)
                 : blend(screenBackground, accent, SECONDARY_CONTAINER_TONE);
+    }
+
+    static boolean isLighter(int color, int other) {
+        return relativeLuminance(color) > relativeLuminance(other);
     }
 
     public static int blend(int from, int to, float amount) {

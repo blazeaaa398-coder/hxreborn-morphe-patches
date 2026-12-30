@@ -37,3 +37,9 @@ app/hxreborn/extension/shared/patchesmenu/SettingsStyle
 app/hxreborn/extension/shared/patchesmenu/SliderSetting
 app/hxreborn/extension/shared/patchesmenu/SliderTrack
 app/hxreborn/extension/shared/patchesmenu/SpringInterpolator
+app/hxreborn/extension/shared/patchesmenu/BubbleDrawable
+app/hxreborn/extension/shared/patchesmenu/RiskBubble
+app/hxreborn/extension/shared/patchesmenu/RiskIcon
+app/hxreborn/extension/shared/patchesmenu/RiskMark
+app/hxreborn/extension/shared/patchesmenu/RiskRowAccessibility
+app/hxreborn/extension/shared/patchesmenu/SwitchRowAccessibility

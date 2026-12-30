@@ -19,6 +19,8 @@ import app.morphe.patcher.patch.resourceFile
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
+import app.morphe.patches.all.misc.resources.addAppResources
+import app.morphe.patches.all.misc.resources.addResourcesPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.addAppliedPatchMetadata
 import app.morphe.patches.shared.misc.patchesmenu.addAboutRow
@@ -59,7 +61,7 @@ private const val ROW_TITLE_SLOT = 0
 private const val ROW_POSITION_SLOT = 1
 private const val FUNCTION_TYPE = "Lkotlin/jvm/functions/Function0;"
 
-internal val ICON_RESOURCES = listOf("premium", "subscription", "dynamic_icon", "debug", "rampup", "reset")
+internal val ICON_RESOURCES = listOf("premium", "subscription", "dynamic_icon", "debug", "rampup", "reset", "after_lesson", "streak", "feed", "voice")
     .map { "hx_duolingo_ic_$it" }
 
 private val logger = Logger.getLogger("app.morphe.patches.duolingo.misc.settings")
@@ -193,6 +195,7 @@ internal val patchesSettingsPatch = patch {
         morpheLibraryCoreExtensionPatch,
         sharedActivityCallbacksAdapterExtensionPatch,
         sharedPatchesAboutExtensionPatch,
+        addResourcesPatch,
     )
     dependsOn(
         patch {
@@ -207,6 +210,7 @@ internal val patchesSettingsPatch = patch {
     )
     execute {
         attachPatchContext()
+        addAppResources("duolingo")
         addAboutRow(AppCompatibilities.DUOLINGO)
         try {
             replaceSettingsStyleStubs()

@@ -43,6 +43,8 @@
   <string name="hx_menu_on">Вкл.</string>
   <string name="hx_menu_off">Изкл.</string>
   <string name="hx_menu_copy_patch_status">Копирай състоянието на пачовете</string>
+  <string name="hx_menu_expand_all">Разгъни всички</string>
+  <string name="hx_menu_collapse_all">Свий всички</string>
   <string name="hx_menu_copied">Копирано</string>
   <string name="hx_menu_github">GitHub</string>
   <string name="hx_menu_changelog">Промени</string>
@@ -147,4 +149,7 @@
   <string name="hx_navbar_requires_android_12">Изисква Android 12 или по-нова версия</string>
   <string name="hx_navbar_requires_android_13">Изисква Android 13 или по-нова версия</string>
   <string name="hx_navbar_requires">Изисква %1$s</string>
+  <string name="hx_menu_expand_all">Разгъни всички</string>
+  <string name="hx_menu_risk_of">Риск при \"%1$s\"</string>
+  <string name="hx_menu_show_risk">Показване на риска</string>
 </resources>

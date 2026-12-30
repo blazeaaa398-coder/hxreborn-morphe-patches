@@ -114,6 +114,26 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
                     setting(PatchSettings.SUBSCRIPTION_KEY, RestartPolicy.REQUIRED, PatchSettings::subscription),
                     this::chooseSubscription);
         }
+        if (AppliedPatches.skipAfterLessonPrompts()) {
+            this.rows.patchSwitchRow(learning, "hx_duolingo_ic_after_lesson",
+                    AppliedPatches.SKIP_AFTER_LESSON_PROMPTS, AppliedPatches.skipAfterLessonPromptsName(),
+                    AppliedPatches.skipAfterLessonPromptsDescription(),
+                    switchSetting(AppliedPatches.SKIP_AFTER_LESSON_PROMPTS, RestartPolicy.LIVE));
+            this.rows.patchSwitchRow(learning, "hx_duolingo_ic_streak", "Skip streak and league screens",
+                    "Skip streak and league screens",
+                    "Also skips the streak and league screens after a lesson.",
+                    switchSetting(PatchSettings.SKIP_STREAK_AND_LEAGUE_KEY, RestartPolicy.LIVE));
+        }
+        if (AppliedPatches.muteCharacterVoices()) {
+            this.rows.patchSwitchRow(learning, "hx_duolingo_ic_voice", AppliedPatches.MUTE_CHARACTER_VOICES,
+                    AppliedPatches.muteCharacterVoicesName(), AppliedPatches.muteCharacterVoicesDescription(),
+                    switchSetting(AppliedPatches.MUTE_CHARACTER_VOICES, RestartPolicy.LIVE));
+        }
+        if (AppliedPatches.hideSuggestedFeedPosts()) {
+            this.rows.patchSwitchRow(learning, "hx_duolingo_ic_feed", AppliedPatches.HIDE_SUGGESTED_FEED_POSTS,
+                    AppliedPatches.hideSuggestedFeedPostsName(), AppliedPatches.hideSuggestedFeedPostsDescription(),
+                    switchSetting(AppliedPatches.HIDE_SUGGESTED_FEED_POSTS, RestartPolicy.LIVE));
+        }
         if (AppliedPatches.unlimitedRampUpTime()) {
             this.rows.patchSwitchRow(learning, "hx_duolingo_ic_rampup", AppliedPatches.UNLIMITED_RAMPUP_TIME,
                     AppliedPatches.unlimitedRampUpTimeName(), AppliedPatches.unlimitedRampUpTimeDescription(),

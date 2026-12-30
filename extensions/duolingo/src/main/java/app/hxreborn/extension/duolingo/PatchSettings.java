@@ -22,6 +22,7 @@ package app.hxreborn.extension.duolingo;
 
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
@@ -44,11 +45,29 @@ public final class PatchSettings {
 
     static final Subscription SUBSCRIPTION_DEFAULT = Subscription.SUPER;
 
+    public static final String SKIP_STREAK_AND_LEAGUE_KEY = "skip_streak_and_league_screens";
+
     private static final List<String> SWITCH_KEYS = Arrays.asList(AppliedPatches.UNLOCK_PREMIUM,
             AppliedPatches.DISABLE_DYNAMIC_APP_ICON, AppliedPatches.ENABLE_DEBUG_MODE,
-            AppliedPatches.UNLIMITED_RAMPUP_TIME);
+            AppliedPatches.UNLIMITED_RAMPUP_TIME, AppliedPatches.HIDE_SUGGESTED_FEED_POSTS,
+            AppliedPatches.MUTE_CHARACTER_VOICES, AppliedPatches.SKIP_AFTER_LESSON_PROMPTS,
+            SKIP_STREAK_AND_LEAGUE_KEY);
 
-    private static final Set<String> OFF_BY_DEFAULT = Collections.singleton(AppliedPatches.ENABLE_DEBUG_MODE);
+    private static final Set<String> OFF_BY_DEFAULT = new HashSet<>(Arrays.asList(AppliedPatches.ENABLE_DEBUG_MODE,
+            AppliedPatches.HIDE_SUGGESTED_FEED_POSTS, AppliedPatches.MUTE_CHARACTER_VOICES,
+            SKIP_STREAK_AND_LEAGUE_KEY));
+
+    private static final float SILENT = 0f;
+
+    private static final float FULL_VOLUME = 1f;
+
+    private static boolean stepByStepLevel;
+
+    private static boolean nextVoiceMuted;
+
+    private static boolean voiceMuted;
+
+    private static boolean voiceVolumeChanged;
 
     private static final int UNLIMITED_RAMPUP_SECONDS = 3600;
 
@@ -78,6 +97,52 @@ public final class PatchSettings {
     public static int rampUpSecondsOrUnlimited(int seconds) {
         return isFeatureEnabled(AppliedPatches.unlimitedRampUpTime(), AppliedPatches.UNLIMITED_RAMPUP_TIME)
                 ? UNLIMITED_RAMPUP_SECONDS : seconds;
+    }
+
+    public static boolean areSuggestedFeedPostsHidden() {
+        return isFeatureEnabled(AppliedPatches.hideSuggestedFeedPosts(),
+                AppliedPatches.HIDE_SUGGESTED_FEED_POSTS);
+    }
+
+    public static boolean areAfterLessonPromptsSkipped() {
+        return isFeatureEnabled(AppliedPatches.skipAfterLessonPrompts(),
+                AppliedPatches.SKIP_AFTER_LESSON_PROMPTS);
+    }
+
+    public static boolean areStreakAndLeagueScreensSkipped() {
+        return isFeatureEnabled(AppliedPatches.skipAfterLessonPrompts(), SKIP_STREAK_AND_LEAGUE_KEY);
+    }
+
+    public static boolean areCharacterVoicesMuted() {
+        return isFeatureEnabled(AppliedPatches.muteCharacterVoices(), AppliedPatches.MUTE_CHARACTER_VOICES);
+    }
+
+    public static void onExerciseOpened(boolean inStepByStepLevel) {
+        stepByStepLevel = inStepByStepLevel;
+    }
+
+    public static void onMathVoice() {
+        nextVoiceMuted = !stepByStepLevel && areCharacterVoicesMuted();
+    }
+
+    public static void onChessVoice() {
+        nextVoiceMuted = areCharacterVoicesMuted();
+    }
+
+    public static void onVoiceStart() {
+        voiceMuted = nextVoiceMuted;
+        nextVoiceMuted = false;
+        if (voiceMuted) {
+            voiceVolumeChanged = true;
+        }
+    }
+
+    public static boolean isVoiceVolumeChanged() {
+        return voiceVolumeChanged;
+    }
+
+    public static float voiceVolume() {
+        return voiceMuted ? SILENT : FULL_VOLUME;
     }
 
     static boolean isFeatureEnabled(boolean patched, String key) {
