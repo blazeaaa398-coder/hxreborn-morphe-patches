@@ -31,6 +31,9 @@ jobs:
           assert d.get("version") == "1.112.10"
           assert "com.community.oneroom" not in allpkgs
           assert "com.community.mbox.tv" not in allpkgs
+          names = {p["name"] for p in d["patches"]}
+          assert "Local API" not in names, [n for n in names if "Local" in n]
+          assert not any("consent" in n.lower() and "skip" in n.lower() for n in names), names
           checks = [
               ("Amazon wishlist sync", "com.keepa.mobile", False),
               ("Multiple accounts", "com.keepa.mobile", False),
@@ -84,6 +87,11 @@ jobs:
               ("Remove locked Plus items", "com.viber.voip", False),
               ("Send any file type", "com.viber.voip", False),
               ("Chat backup to file", "com.viber.voip", False),
+              ("Always show entire message", "ch.protonmail.android", False),
+              ("Show newest message first", "ch.protonmail.android", False),
+              ("Disable dynamic app icon", "com.duolingo", False),
+              ("Skip collected puzzle pieces", "com.duolingo", False),
+              ("Unlimited RampUp time", "com.duolingo", False),
           ]
           for name, pkg, want in checks:
               got = [p["default"] for p in d["patches"] if p["name"] == name and pkg in pkgs(p)]

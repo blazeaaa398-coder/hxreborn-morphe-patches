@@ -277,6 +277,11 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
             .setNegativeButton(MenuStrings.text(this, "hx_menu_cancel", "Cancel"), null));
     }
 
+    private void applyChoice(RestartSetting change) {
+        refreshContent();
+        change.changed();
+    }
+
     private void showHeaderSelection(PatchSetting setting, RestartSetting change) {
         HeaderLogo[] logos = HeaderLogo.values();
         CharSequence[] previews = new CharSequence[logos.length];
