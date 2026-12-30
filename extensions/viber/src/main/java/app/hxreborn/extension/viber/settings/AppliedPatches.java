@@ -433,6 +433,12 @@ public final class AppliedPatches {
 
     public static boolean explainDriveErrors() {
         return isApplied("explainDriveErrors");
+    }
+
+    public static boolean cloneApp() {
+        return isApplied("cloneApp");
+    }
+
     static List<String> keys() {
         return KEYS;
     }

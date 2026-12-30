@@ -155,6 +155,7 @@ public final class PatchSettings {
 
     public static boolean removeTypingPrivacyBanner() {
         return AppliedPatches.removeTypingPrivacyBanner() && isEnabled(PatchSetting.REMOVE_TYPING_PRIVACY_BANNER.key);
+    }
 
     public static boolean typingPrivacyBannerDismissed(boolean dismissed) {
         return dismissed || (AppliedPatches.removeTypingPrivacyBanner()
