@@ -7,8 +7,6 @@
  */
 package app.morphe.patches.viber.layout.ai
 
-private const val CONVERSATION_ENTITY = "Lcom/viber/voip/feature/model/main/conversation/ConversationEntity;"
-
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
@@ -34,6 +32,8 @@ import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
+
+private const val CONVERSATION_ENTITY = "Lcom/viber/voip/feature/model/main/conversation/ConversationEntity;"
 
 private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/viber/chats/AiPreferences;"
 private const val ASSISTANT_CHATS_CLASS = "Lapp/hxreborn/extension/viber/chats/AssistantChats;"

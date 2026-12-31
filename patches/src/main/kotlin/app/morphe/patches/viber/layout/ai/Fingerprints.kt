@@ -7,8 +7,6 @@
  */
 package app.morphe.patches.viber.layout.ai
 
-private const val CONVERSATION_ENTITY = "Lcom/viber/voip/feature/model/main/conversation/ConversationEntity;"
-
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
@@ -24,6 +22,8 @@ import app.morphe.patches.viber.shared.preferenceFilters
 import app.morphe.patches.viber.shared.sharedKeyPreferenceFilters
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
+
+private const val CONVERSATION_ENTITY = "Lcom/viber/voip/feature/model/main/conversation/ConversationEntity;"
 
 private const val INLINE_TRANSLATE_VIEW_NULL_CHECK_WINDOW = 1
 private const val CHATGPT_SETTINGS_ROW_CREATION_WINDOW = 2
