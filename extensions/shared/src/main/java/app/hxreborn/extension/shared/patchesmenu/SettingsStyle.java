@@ -54,6 +54,10 @@ public abstract class SettingsStyle {
 
     public static final int ROW_GAP_DP = 2;
 
+    public static final int GROUP_OUTER_RADIUS_DP = 20;
+
+    public static final int GROUP_INNER_RADIUS_DP = 4;
+
     public static final int CARD_RADIUS_DP = 16;
 
     public static final int ICON_DP = 24;

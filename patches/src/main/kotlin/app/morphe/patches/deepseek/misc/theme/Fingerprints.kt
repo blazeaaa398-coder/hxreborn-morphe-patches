@@ -15,7 +15,8 @@ import app.morphe.patcher.opcode
 import app.morphe.patches.deepseek.shared.composableKey
 import app.morphe.patches.deepseek.shared.paletteColorRead
 import app.morphe.patches.deepseek.shared.paletteGroupRead
-import com.android.tools.smali.dexlib2.AccessFlagsimport app.morphe.patcher.string
+import app.morphe.patcher.string
+import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
 internal object ForceDarkPaletteFingerprint : Fingerprint(

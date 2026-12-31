@@ -7,6 +7,8 @@
  */
 package app.morphe.patches.viber.layout.ai
 
+private const val CONVERSATION_ENTITY = "Lcom/viber/voip/feature/model/main/conversation/ConversationEntity;"
+
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
@@ -19,7 +21,6 @@ import app.morphe.patches.shared.misc.extension.viberDisableAiFeaturesExtensionP
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.viber.layout.business.ChatSelectionFingerprint
 import app.morphe.patches.viber.layout.unfiled.FolderQueryFingerprint
-import app.morphe.patches.viber.misc.businessmute.CONVERSATION_ENTITY
 import app.morphe.patches.viber.misc.fix.signature.spoofSignaturePatch
 import app.morphe.patches.viber.misc.settings.patchesSettingsPatch
 import app.morphe.patches.viber.shared.VIBER_SETTINGS_CLASS

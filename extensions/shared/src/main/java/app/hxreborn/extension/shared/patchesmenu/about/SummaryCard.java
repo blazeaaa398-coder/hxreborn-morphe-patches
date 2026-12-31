@@ -332,17 +332,6 @@ final class SummaryCard extends LinearLayout implements CheckListener<CheckResul
         this.updateSection.addView(managerButton());
     }
 
-    private void animateFold() {
-        TransitionSet transition = new TransitionSet().setOrdering(TransitionSet.ORDERING_TOGETHER)
-            .addTransition(new ChangeBounds())
-            .addTransition(new Fade())
-            .setDuration(MenuMotion.STANDARD_DURATION_MS)
-            .setInterpolator(MenuMotion.standardEasing());
-        ViewParent parent = getParent();
-        ViewGroup sceneRoot = (parent instanceof ViewGroup) ? (ViewGroup) parent : this;
-        TransitionManager.beginDelayedTransition(sceneRoot, transition);
-    }
-
     private void applyFold(View header, ImageView expand, FoldingView fold, String title, String summary,
             boolean animated) {
         float rotation = this.unfolded ? UNFOLDED_ROTATION : 0f;

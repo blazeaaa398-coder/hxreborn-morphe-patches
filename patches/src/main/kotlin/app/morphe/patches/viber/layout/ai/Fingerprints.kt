@@ -7,6 +7,8 @@
  */
 package app.morphe.patches.viber.layout.ai
 
+private const val CONVERSATION_ENTITY = "Lcom/viber/voip/feature/model/main/conversation/ConversationEntity;"
+
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
@@ -18,7 +20,6 @@ import app.morphe.patcher.opcode
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
 import app.morphe.patcher.string
-import app.morphe.patches.viber.misc.businessmute.CONVERSATION_ENTITY
 import app.morphe.patches.viber.shared.preferenceFilters
 import app.morphe.patches.viber.shared.sharedKeyPreferenceFilters
 import com.android.tools.smali.dexlib2.AccessFlags
