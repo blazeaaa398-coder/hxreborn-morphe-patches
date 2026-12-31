@@ -58,6 +58,8 @@ public final class PatchSettings {
 
     public static final String CUSTOM_INSTRUCTIONS = "custom_instructions";
 
+    public static final String CUSTOM_INSTRUCTIONS_HISTORY = "custom_instructions_history";
+
     public static final String AMOLED_THEME = "amoled_theme";
 
     public static final String CACHE_CLEANUP_DAYS = "cache_cleanup_days";
@@ -109,7 +111,6 @@ public final class PatchSettings {
     public static final String TEXT_WAVE_SPEED = "text_wave_speed";
 
     public static final String LIFT_EDIT_AND_REGENERATE_LIMITS = "lift_edit_and_regenerate_limits";
-    public static final String SHOW_EXPERT_AND_VISION_MODELS = "show_expert_and_vision_models";
 
     public static final String ACCEPT_EVERY_FILE_TYPE = "accept_every_file_type";
 
@@ -225,7 +226,7 @@ public final class PatchSettings {
             return false;
         }
         SharedPreferences.Editor editor = saved.edit().clear();
-        for (String key : new String[] { PERSONAL_SETTINGS_OWNER, PERSONAL_FILES_FOLDER }) {
+        for (String key : new String[] { PERSONAL_SETTINGS_OWNER, PERSONAL_FILES_FOLDER, CUSTOM_INSTRUCTIONS_HISTORY }) {
             String value = saved.getString(key, null);
             if (value != null) {
                 editor.putString(key, value);
@@ -302,9 +303,6 @@ public final class PatchSettings {
         return AppliedPatches.swipeUpForNewChat() && active(SWIPE_UP_FOR_NEW_CHAT);
     }
 
-    public static boolean showExpertAndVisionModels() {
-        return AppliedPatches.showExpertAndVisionModels() && active(SHOW_EXPERT_AND_VISION_MODELS);
-    }
 
     public static boolean acceptEveryFileType() {
         return AppliedPatches.liftAttachmentLimits() && active(ACCEPT_EVERY_FILE_TYPE);

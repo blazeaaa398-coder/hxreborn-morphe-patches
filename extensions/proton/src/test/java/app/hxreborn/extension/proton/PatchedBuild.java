@@ -349,6 +349,16 @@ public final class PatchedBuild {
         }
 
         @Implementation
+        public static boolean composerTextSize() {
+            return true;
+        }
+
+        @Implementation
+        public static String composerTextSizeName() {
+            return "Keep text size while writing";
+        }
+
+        @Implementation
         public static boolean chooseLauncherIcon() {
             return true;
         }
@@ -483,6 +493,16 @@ public final class PatchedBuild {
         @Implementation
         public static String connectOnWifiName() {
             return "Connect on Wi-Fi";
+        }
+
+        @Implementation
+        public static boolean reconnectWhenStuck() {
+            return true;
+        }
+
+        @Implementation
+        public static String reconnectWhenStuckName() {
+            return "Reconnect when stuck";
         }
 
         @Implementation

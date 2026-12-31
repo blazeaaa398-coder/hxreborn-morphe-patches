@@ -18,26 +18,31 @@
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to
  * this code.
  */
-package app.hxreborn.extension.deepseek.models;
+package app.hxreborn.extension.protonmail.composer;
 
-import app.hxreborn.extension.deepseek.PatchSettings;
+import app.hxreborn.extension.proton.PatchSettings;
+import app.hxreborn.extension.proton.WebAssets;
+import app.hxreborn.extension.protonmail.settings.MailSettings;
 
 @SuppressWarnings("unused")
-public final class ModelPicker {
+public final class ComposerTextSize {
 
-    private static final String EXPERT_MODEL = "expert";
+    public static final String KEY = "composer_text_size";
 
-    private static final String VISION_MODEL = "vision";
+    private ComposerTextSize() {
 
-    private ModelPicker() {
     }
 
-    public static boolean isSwitchable(String modelType, boolean switchable) {
-        return switchable || (isExpertOrVision(modelType) && PatchSettings.showExpertAndVisionModels());
+    public static boolean isKept() {
+        return PatchSettings.isFeatureEnabled(MailSettings.composerTextSize(), KEY);
     }
 
-    private static boolean isExpertOrVision(String modelType) {
-        return EXPERT_MODEL.equals(modelType) || VISION_MODEL.equals(modelType);
+    public static void setKept(boolean kept) {
+        PatchSettings.setEnabled(KEY, kept);
+    }
+
+    public static String extendEditorScript(String script) {
+        return isKept() ? script + '\n' + WebAssets.COMPOSER_TEXT_SIZE : script;
     }
 
 }

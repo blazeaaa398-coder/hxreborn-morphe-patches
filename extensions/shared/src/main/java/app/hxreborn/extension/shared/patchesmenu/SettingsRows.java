@@ -136,6 +136,14 @@ public abstract class SettingsRows {
         this.pressed = (style.primaryText & 0x00FFFFFF) | (SettingsStyle.PRESSED_ALPHA << 24);
     }
 
+    public static void roundCorners(GradientDrawable surface, float top, float bottom) {
+        surface.setCornerRadii(new float[] { top, top, top, top, bottom, bottom, bottom, bottom });
+    }
+
+    public static GradientDrawable surface(View row) {
+        return (GradientDrawable) ((RippleDrawable) row.getBackground()).getDrawable(0);
+    }
+
     public TextView sectionHeader(String title) {
         TextView header = this.style.text(title, SettingsStyle.SECTION_SP, this.style.accent, this.style.medium);
         header.setPadding(this.style.dp(SECTION_HEADER_START_PADDING_DP), this.style.dp(SECTION_HEADER_TOP_PADDING_DP),

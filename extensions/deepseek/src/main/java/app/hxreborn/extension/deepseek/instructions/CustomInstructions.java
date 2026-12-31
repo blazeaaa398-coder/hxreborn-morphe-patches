@@ -25,11 +25,23 @@ import app.hxreborn.extension.deepseek.PatchSettings;
 @SuppressWarnings("unused")
 public final class CustomInstructions {
 
+    static final String SEPARATOR = "\n\n";
+
     static final int MAX_LENGTH = 2000;
 
-    private static final String SEPARATOR = "\n\n";
-
     private CustomInstructions() {
+    }
+
+    public static String withoutInstructions(String question, Integer parentMessageId) {
+        if (question == null || parentMessageId != null) {
+            return question;
+        }
+        int length = InstructionsHistory.lengthAtStartOf(question);
+        return (length == 0) ? question : question.substring(Math.min(question.length(), length + SEPARATOR.length()));
+    }
+
+    public static String prefixEdited(Integer parentMessageId, String prompt) {
+        return prefix(prompt, parentMessageId, null);
     }
 
     public static String prefix(String prompt, Integer parentMessageId, String action) {
@@ -37,7 +49,10 @@ public final class CustomInstructions {
             return prompt;
         }
         String instructions = PatchSettings.activeText(PatchSettings.CUSTOM_INSTRUCTIONS);
-        return instructions.isEmpty() ? prompt : instructions + SEPARATOR + prompt;
+        if (instructions.isEmpty() || InstructionsHistory.lengthAtStartOf(prompt) > 0) {
+            return prompt;
+        }
+        return instructions + SEPARATOR + prompt;
     }
 
     static String saved() {
@@ -46,7 +61,9 @@ public final class CustomInstructions {
 
     static boolean save(String typed) {
         String previous = saved();
-        if (PatchSettings.setText(PatchSettings.CUSTOM_INSTRUCTIONS, normalize(typed))) {
+        String instructions = normalize(typed);
+        if (PatchSettings.setTexts(PatchSettings.CUSTOM_INSTRUCTIONS, instructions,
+                PatchSettings.CUSTOM_INSTRUCTIONS_HISTORY, InstructionsHistory.including(previous, instructions))) {
             return true;
         }
         PatchSettings.setText(PatchSettings.CUSTOM_INSTRUCTIONS, previous);

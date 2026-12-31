@@ -15,3 +15,4 @@ app/hxreborn/extension/duolingo/feed/FeedFilter
 app/hxreborn/extension/duolingo/feed/HostFeed
 app/hxreborn/extension/duolingo/sessionend/HostScreens
 app/hxreborn/extension/duolingo/sessionend/SessionEndScreens
+app/hxreborn/extension/duolingo/speaking/SpeakingGrade

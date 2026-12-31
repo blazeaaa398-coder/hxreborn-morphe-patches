@@ -124,6 +124,11 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
                     "Also skips the streak and league screens after a lesson.",
                     switchSetting(PatchSettings.SKIP_STREAK_AND_LEAGUE_KEY, RestartPolicy.LIVE));
         }
+        if (AppliedPatches.acceptLastSpeakingTry()) {
+            this.rows.patchSwitchRow(learning, "hx_duolingo_ic_speaking", AppliedPatches.ACCEPT_LAST_SPEAKING_TRY,
+                    AppliedPatches.acceptLastSpeakingTryName(), AppliedPatches.acceptLastSpeakingTryDescription(),
+                    switchSetting(AppliedPatches.ACCEPT_LAST_SPEAKING_TRY, RestartPolicy.LIVE));
+        }
         if (AppliedPatches.muteCharacterVoices()) {
             this.rows.patchSwitchRow(learning, "hx_duolingo_ic_voice", AppliedPatches.MUTE_CHARACTER_VOICES,
                     AppliedPatches.muteCharacterVoicesName(), AppliedPatches.muteCharacterVoicesDescription(),

@@ -28,11 +28,13 @@ jobs:
               return [c["packageName"] for c in p.get("compatiblePackages") or []]
           allpkgs = {x for p in d["patches"] for x in pkgs(p)}
           print("version", d.get("version"), "patches", len(d["patches"]), "packages", len(allpkgs))
-          assert d.get("version") == "1.112.10"
+          assert d.get("version") == "1.112.11"
           assert "com.community.oneroom" not in allpkgs
           assert "com.community.mbox.tv" not in allpkgs
           names = {p["name"] for p in d["patches"]}
           assert "Local API" not in names, [n for n in names if "Local" in n]
+          assert "Show Expert and Vision models" not in names
+          assert "Show model name on replies" not in names
           checks = [
               ("Amazon wishlist sync", "com.keepa.mobile", False),
               ("Multiple accounts", "com.keepa.mobile", False),
@@ -91,6 +93,11 @@ jobs:
               ("Disable dynamic app icon", "com.duolingo", False),
               ("Skip collected puzzle pieces", "com.duolingo", False),
               ("Unlimited RampUp time", "com.duolingo", False),
+              ("Reconnect when stuck", "ch.protonvpn.android", True),
+              ("Accept last speaking try", "com.duolingo", True),
+              ("Keep notifications dismissed", "com.microsoft.office.outlook", True),
+              ("Keep text size while writing", "ch.protonmail.android", True),
+              ("Disable AI features", "com.viber.voip", True),
           ]
           for name, pkg, want in checks:
               got = [p["default"] for p in d["patches"] if p["name"] == name and pkg in pkgs(p)]
@@ -109,7 +116,7 @@ jobs:
           mpp = [x for x in glob.glob("patches/build/libs/patches-*.mpp") if "sources" not in x and "javadoc" not in x]
           assert len(mpp) == 1, mpp
           z = zipfile.ZipFile(mpp[0])
-          for term in (b"aoneroom", b"dashhook", b"oneroom", b"mbox.tv", b"skipadconsentform", b"deepseek/misc/localapi", b"LocalApiPatch"):
+          for term in (b"aoneroom", b"dashhook", b"oneroom", b"mbox.tv", b"skipadconsentform", b"deepseek/misc/localapi", b"LocalApiPatch", b"translate.yandex", b"clients5.google.com"):
               hits = [n for n in z.namelist() if term in z.read(n).lower()]
               assert not hits, (term, hits)
           print("BOS defaults ok, no MovieBox strings in", mpp[0])
@@ -125,5 +132,5 @@ jobs:
           test -n "$MPP"
           gh release create "v$VERSION" "$MPP" patches-list.json \
             --title "BOS v$VERSION" \
-            --notes "Improved version: code rechecked, trackers removed, no data collected. BOS fork v1.112.10 - clean cherry-picks from upstream hxreborn v1.116.0 and v1.117.0 onto v1.112.9: Proton VPN Hide country, Connect on Wi-Fi (in-app switch off) and Warn when VPN disconnects with shared connection refactor; Proton Mail Hide layout components (Unread and pictures); Proton Pass Never save in chosen apps; Duolingo Hide suggested feed posts (switch off), Skip after-lesson prompts with streak/league switch (off) and Mute character voices fix (switch off, Step by step stays spoken); Viber 29.11.2.0 support, Change header, typing-privacy banner fix and main-phone activation fix; shared patches-menu risk text and Patch status expand-all. BOS defaults preserved: Proton Mail Choose launcher icon off, Duolingo Linear lesson progress off, Proton VPN Floating navigation bar and Hide real IP address off, all Viber default flips not taken. MovieBox, DeepSeek, AdConsentForm helper, non-BOS apps and Outlook/shared-glass not taken. Not device-tested." \
+            --notes "Improved version: code rechecked, trackers removed, no data collected. BOS fork v1.112.11 - clean cherry-picks from upstream hxreborn v1.118.0 and v1.118.1 onto v1.112.10: Viber Disable AI features hides bot chats and notifications, promotions fix keeps contact filters; Proton Mail Keep text size while writing and 7.12.16 support; Proton VPN Reconnect when stuck (in-app switch off by default in BOS, traffic may bypass the VPN for about a second when it reconnects); Duolingo Accept last speaking try (in-app switch off by default in BOS); Outlook Keep notifications dismissed, 5.2649.2 support and AI/ML API provider for BYOK summaries; AliExpress 8.182.2, MuscleWiki 3.2.9, Perplexity 2.109.2 with signing certificate; TradingView custom minute/hour intervals and more indicators on 2m; DeepSeek Russian translation, edit/regenerate past six versions, custom instructions hidden in the edit box, AMOLED Settings pages, Expert/Vision choices removed; shared patches-menu Patch status animation and changelog plain text. BOS defaults preserved. MovieBox, DeepSeek Local API, changelog translation, AdConsent and non-BOS apps not taken. Not device-tested." \
             || gh release upload "v$VERSION" "$MPP" patches-list.json --clobber

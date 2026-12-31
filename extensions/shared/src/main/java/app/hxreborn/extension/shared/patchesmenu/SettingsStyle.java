@@ -52,6 +52,8 @@ public abstract class SettingsStyle {
 
     public static final int SCREEN_INSET_DP = 16;
 
+    public static final int ROW_GAP_DP = 2;
+
     public static final int CARD_RADIUS_DP = 16;
 
     public static final int ICON_DP = 24;
@@ -218,6 +220,10 @@ public abstract class SettingsStyle {
         thumb.setCornerRadius(dp(SCROLLBAR_WIDTH_DP));
         scroll.setScrollBarSize(dp(SCROLLBAR_WIDTH_DP + SCROLLBAR_END_INSET_DP));
         scroll.setVerticalScrollbarThumbDrawable(new InsetDrawable(thumb, 0, 0, dp(SCROLLBAR_END_INSET_DP), 0));
+    }
+
+    public int groupRadius(boolean atGroupEnd) {
+        return dp(atGroupEnd ? GROUP_OUTER_RADIUS_DP : GROUP_INNER_RADIUS_DP);
     }
 
     public TextView text(String value, float sizeSp, int color, Typeface typeface) {

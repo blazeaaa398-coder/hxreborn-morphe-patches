@@ -23,6 +23,8 @@ package app.hxreborn.extension.duolingo.settings;
 @SuppressWarnings("unused")
 public final class AppliedPatches {
 
+    public static final String ACCEPT_LAST_SPEAKING_TRY = "Accept last speaking try";
+
     public static final String UNLOCK_PREMIUM = "Unlock premium";
 
     public static final String DISABLE_DYNAMIC_APP_ICON = "Disable dynamic app icon";
@@ -54,6 +56,18 @@ public final class AppliedPatches {
 
     static String description(String key) {
         return metadata(key, true);
+    }
+
+    public static boolean acceptLastSpeakingTry() {
+        return isApplied("acceptLastSpeakingTry");
+    }
+
+    public static String acceptLastSpeakingTryName() {
+        return metadata("acceptLastSpeakingTry", false);
+    }
+
+    public static String acceptLastSpeakingTryDescription() {
+        return metadata("acceptLastSpeakingTry", true);
     }
 
     public static boolean unlockPremium() {

@@ -47,13 +47,15 @@ public final class PatchSettings {
 
     public static final String SKIP_STREAK_AND_LEAGUE_KEY = "skip_streak_and_league_screens";
 
-    private static final List<String> SWITCH_KEYS = Arrays.asList(AppliedPatches.UNLOCK_PREMIUM,
+    private static final List<String> SWITCH_KEYS = Arrays.asList(AppliedPatches.ACCEPT_LAST_SPEAKING_TRY,
+            AppliedPatches.UNLOCK_PREMIUM,
             AppliedPatches.DISABLE_DYNAMIC_APP_ICON, AppliedPatches.ENABLE_DEBUG_MODE,
             AppliedPatches.UNLIMITED_RAMPUP_TIME, AppliedPatches.HIDE_SUGGESTED_FEED_POSTS,
             AppliedPatches.MUTE_CHARACTER_VOICES, AppliedPatches.SKIP_AFTER_LESSON_PROMPTS,
             SKIP_STREAK_AND_LEAGUE_KEY);
 
-    private static final Set<String> OFF_BY_DEFAULT = new HashSet<>(Arrays.asList(AppliedPatches.ENABLE_DEBUG_MODE,
+    private static final Set<String> OFF_BY_DEFAULT = new HashSet<>(Arrays.asList(AppliedPatches.ACCEPT_LAST_SPEAKING_TRY,
+            AppliedPatches.ENABLE_DEBUG_MODE,
             AppliedPatches.HIDE_SUGGESTED_FEED_POSTS, AppliedPatches.MUTE_CHARACTER_VOICES,
             SKIP_STREAK_AND_LEAGUE_KEY));
 
@@ -72,6 +74,11 @@ public final class PatchSettings {
     private static final int UNLIMITED_RAMPUP_SECONDS = 3600;
 
     private PatchSettings() {
+    }
+
+    public static boolean isLastSpeakingTryAccepted() {
+        return isFeatureEnabled(AppliedPatches.acceptLastSpeakingTry(),
+                AppliedPatches.ACCEPT_LAST_SPEAKING_TRY);
     }
 
     public static boolean isPremiumUnlocked() {

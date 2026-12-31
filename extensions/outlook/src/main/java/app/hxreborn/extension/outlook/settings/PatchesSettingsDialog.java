@@ -133,6 +133,15 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase implements V
                             () -> PatchSettings.isEnabled(PatchSettings.KEEP_MESSAGES_UNREAD)),
                     (enabled) -> PatchSettings.setEnabled(PatchSettings.KEEP_MESSAGES_UNREAD, enabled));
         }
+        if (AppliedPatches.isApplied(AppliedPatches.KEEP_NOTIFICATIONS_DISMISSED)) {
+            this.rows.patchSwitchRow(mail, PatchIcons.NOTIFICATIONS,
+                    AppliedPatches.name(AppliedPatches.KEEP_NOTIFICATIONS_DISMISSED),
+                    "A mail notification you swipe away doesn't come back when Outlook syncs again",
+                    PatchSettings.isEnabled(PatchSettings.KEEP_NOTIFICATIONS_DISMISSED),
+                    setting(PatchSettings.KEEP_NOTIFICATIONS_DISMISSED, RestartPolicy.LIVE,
+                            () -> PatchSettings.isEnabled(PatchSettings.KEEP_NOTIFICATIONS_DISMISSED)),
+                    (enabled) -> PatchSettings.setEnabled(PatchSettings.KEEP_NOTIFICATIONS_DISMISSED, enabled));
+        }
         if (AppliedPatches.isApplied(AppliedPatches.REMOVE_INBOX_ADS)) {
             this.rows.patchSwitchRow(mail, PatchIcons.ADS, AppliedPatches.name(AppliedPatches.REMOVE_INBOX_ADS),
                     REMOVE_INBOX_ADS_SUMMARY, PatchSettings.isEnabled(PatchSettings.REMOVE_INBOX_ADS),

@@ -22,11 +22,11 @@ import app.morphe.patches.patreon.misc.settings.markFeaturePatched
 import app.morphe.patches.patreon.misc.settings.patchesSettingsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.smali.descriptor
+import app.morphe.patches.shared.misc.smali.returnString
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
-import com.android.tools.smali.util.StringUtils.escapeString
 
 private enum class NavigationTab(val label: String, val tabName: String, val optional: Boolean = false) {
     FEED("Feed", "MemberModeHomeTab"),
@@ -63,7 +63,7 @@ val hideNavigationButtonsPatch: Patch = patch(
         val methodsByName = mutableClassDefBy(NAVIGATION_BUTTONS_CLASS).methods.associateBy { it.name }
         hideTabOptions.forEach { (tab, option) ->
             methodsByName.getValue("${tab.name.lowercase()}Description")
-                .returnEarly(escapeString(checkNotNull(option.description)))
+                .returnString(checkNotNull(option.description))
         }
 
         val defaultHiddenTabs = hideTabOptions.filterValues { it.value == true }.keys

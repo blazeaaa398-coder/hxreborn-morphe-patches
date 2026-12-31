@@ -23,10 +23,6 @@ package app.hxreborn.extension.shared.patchesmenu.about;
 import java.util.Collections;
 
 import android.graphics.drawable.Drawable;
-import android.transition.ChangeBounds;
-import android.transition.Fade;
-import android.transition.TransitionManager;
-import android.transition.TransitionSet;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -37,6 +33,8 @@ import android.widget.TextView;
 
 import app.hxreborn.extension.shared.loading.LoadingIndicatorView;
 import app.hxreborn.extension.shared.patchesmenu.MenuMotion;
+import app.hxreborn.extension.shared.patchesmenu.motion.FoldSpring;
+import app.hxreborn.extension.shared.patchesmenu.motion.FoldingView;
 import app.hxreborn.extension.shared.patchesmenu.PatchesMenuText;
 import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
 import app.hxreborn.extension.shared.patchesmenu.update.ChangeEntry;
@@ -310,6 +308,11 @@ final class SummaryCard extends LinearLayout implements CheckListener<CheckResul
                 ? this.content.text("hx_menu_one_change_for", "%1$d change for %2$s", count, this.content.appName)
                 : this.content.text("hx_menu_changes_for", "%1$d changes for %2$s", count, this.content.appName);
         LinearLayout changes = changeList(result);
+        FoldingView fold = new FoldingView(changes, (size, opacity) -> {
+            if (size == 0f && !this.unfolded) {
+                changes.setVisibility(View.GONE);
+            }
+        });
         LinearLayout header = row(null);
         header.setBackground(this.style.ripple(ROW_RADIUS_DP));
         addIcon(header, AboutIcons.history(this.style.primaryText));
@@ -318,12 +321,14 @@ final class SummaryCard extends LinearLayout implements CheckListener<CheckResul
         header.addView(expand, new LayoutParams(this.style.dp(ICON_DP), this.style.dp(ICON_DP)));
         header.setOnClickListener((view) -> {
             this.unfolded = !this.unfolded;
-            animateFold();
-            applyFold(header, expand, changes, title, summary, true);
+            if (this.unfolded) {
+                changes.setVisibility(View.VISIBLE);
+            }
+            applyFold(header, expand, fold, title, summary, true);
         });
-        applyFold(header, expand, changes, title, summary, false);
+        applyFold(header, expand, fold, title, summary, false);
         this.updateSection.addView(header);
-        this.updateSection.addView(changes);
+        this.updateSection.addView(fold);
         this.updateSection.addView(managerButton());
     }
 
@@ -338,16 +343,17 @@ final class SummaryCard extends LinearLayout implements CheckListener<CheckResul
         TransitionManager.beginDelayedTransition(sceneRoot, transition);
     }
 
-    private void applyFold(View header, ImageView expand, View changes, String title, String summary,
+    private void applyFold(View header, ImageView expand, FoldingView fold, String title, String summary,
             boolean animated) {
-        changes.setVisibility(this.unfolded ? View.VISIBLE : View.GONE);
         float rotation = this.unfolded ? UNFOLDED_ROTATION : 0f;
         if (animated) {
+            fold.springTo(this.unfolded, 0L);
             expand.animate()
                 .rotation(rotation)
-                .setDuration(MenuMotion.STANDARD_DURATION_MS)
-                .setInterpolator(MenuMotion.standardEasing());
+                .setDuration(FoldSpring.DURATION_MS)
+                .setInterpolator(MenuMotion.DEFAULT_SPATIAL_SPRING);
         } else {
+            fold.jumpTo(this.unfolded);
             expand.setRotation(rotation);
         }
         header.setContentDescription(

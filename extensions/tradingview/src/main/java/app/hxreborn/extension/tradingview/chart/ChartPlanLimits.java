@@ -42,6 +42,8 @@ public final class ChartPlanLimits {
 
     public static void addPlanLimitsScript(WebView view) {
         if (WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
+            WebViewCompat.addDocumentStartJavaScript(view, WebAssets.TRADINGVIEW_BUILT_CHART_WEBVIEW,
+                    ANY_ORIGIN_RULES);
             WebViewCompat.addDocumentStartJavaScript(view, WebAssets.TRADINGVIEW_PLAN_LIMITS_WEBVIEW,
                     ANY_ORIGIN_RULES);
             return;

@@ -37,6 +37,7 @@ app/hxreborn/extension/shared/patchesmenu/about/ParagraphStyle
 app/hxreborn/extension/shared/patchesmenu/about/PatchCatalog
 app/hxreborn/extension/shared/patchesmenu/about/PatchStatusPage
 app/hxreborn/extension/shared/patchesmenu/about/PatchStatusPage$1
+app/hxreborn/extension/shared/patchesmenu/about/PatchStatusRow
 app/hxreborn/extension/shared/patchesmenu/about/PathIcon
 app/hxreborn/extension/shared/patchesmenu/about/PressFeedback
 app/hxreborn/extension/shared/patchesmenu/about/SummaryCard
@@ -84,3 +85,9 @@ app/hxreborn/extension/shared/patchesmenu/update/Transport
 app/hxreborn/extension/shared/patchesmenu/update/TransportResponse
 app/hxreborn/extension/shared/patchesmenu/update/UpdateCheck
 app/hxreborn/extension/shared/patchesmenu/update/UpdateStatus
+app/hxreborn/extension/shared/patchesmenu/motion/FoldAllIcon
+app/hxreborn/extension/shared/patchesmenu/motion/FoldListener
+app/hxreborn/extension/shared/patchesmenu/motion/FoldSpring
+app/hxreborn/extension/shared/patchesmenu/motion/FoldingView
+app/hxreborn/extension/shared/patchesmenu/motion/OpenRowShapes
+app/hxreborn/extension/shared/patchesmenu/motion/ScrollPlace

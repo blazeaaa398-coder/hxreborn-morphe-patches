@@ -126,10 +126,6 @@ internal val deepseekQuotaExtensionPatch = patch {
     extendWithLicensed("extensions/hxreborn/deepseek-quota.mpe")
 }
 
-internal val deepseekModelsExtensionPatch = patch {
-    dependsOn(deepseekSettingsExtensionPatch)
-    extendWithLicensed("extensions/hxreborn/deepseek-models.mpe")
-}
 internal val deepseekAttachmentsExtensionPatch = patch {
     dependsOn(deepseekSettingsExtensionPatch)
     extendWithLicensed("extensions/hxreborn/deepseek-attachments.mpe")

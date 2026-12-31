@@ -86,8 +86,8 @@ internal object AppCompatibilities {
             "4fc3b267393ea2351c4716b37e6910517f197eb479bc43d9c9a5a46d49dd700e",
         ),
         targets = listOf(
-            AppTarget(version = "8.180.1", versionCode = 80005998, minSdk = 21),
             AppTarget(version = "8.180.6", versionCode = 80006006, minSdk = 21),
+            AppTarget(version = "8.182.2", versionCode = 80006015, minSdk = 21),
         ),
     )
 
@@ -1684,8 +1684,8 @@ internal object AppCompatibilities {
         appIconColor = 0x264294,
         signatures = setOf("349b485d627caaf4498794ec066b43928bf8b8cc6c9de6410b2b5ba5643c6f93"),
         targets = listOf(
-            AppTarget(version = "3.2.7", versionCode = 327001, minSdk = 26),
             AppTarget(version = "3.2.8", versionCode = 328001, minSdk = 26),
+            AppTarget(version = "3.2.9", versionCode = 329023, minSdk = 26),
         ),
     )
 
@@ -1948,8 +1948,8 @@ internal object AppCompatibilities {
             "cc66de496bc68a04cfcdc4db906b602a1a3ee916af6c4b3e772ac2755190f50f",
         ),
         targets = listOf(
-            AppTarget(version = "5.2645.1", versionCode = 72645119, minSdk = 30),
             AppTarget(version = "5.2647.1", versionCode = 72647119, minSdk = 30),
+            AppTarget(version = "5.2649.2", versionCode = 72649146, minSdk = 30),
         ),
     )
 
@@ -2127,9 +2127,12 @@ internal object AppCompatibilities {
         packageName = "ai.perplexity.app.android",
         apkFileType = ApkFileType.APKS,
         appIconColor = 0x20808D,
+        signatures = setOf(
+            "b5c7a5c959b1626fb0e77bc5b72e8c394ab5c2671702a8ddf10b9bdbb0bf6d18",
+        ),
         targets = listOf(
-            AppTarget(version = "2.106.1", versionCode = 260683, minSdk = 26),
             AppTarget(version = "2.107.0", versionCode = 260688, minSdk = 26),
+            AppTarget(version = "2.109.2", versionCode = 260697, minSdk = 26),
         ),
     )
 
@@ -2296,8 +2299,8 @@ internal object AppCompatibilities {
             "dcc9439ec1a6c6a8d0203f3423ee42bcc8b970628e53cb73a0393f398dd5b853",
         ),
         targets = listOf(
-            AppTarget(version = "7.12.13", versionCode = 19432, minSdk = 29),
             AppTarget(version = "7.12.14", versionCode = 19532, minSdk = 29),
+            AppTarget(version = "7.12.16", versionCode = 19611, minSdk = 29),
         ),
     )
 

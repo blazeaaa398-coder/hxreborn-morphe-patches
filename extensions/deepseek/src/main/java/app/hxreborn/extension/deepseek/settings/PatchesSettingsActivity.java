@@ -92,7 +92,6 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
     private static final String STORAGE_SECTION = "Storage";
 
-    private static final String MODELS_ICON = "hx_deepseek_ic_models";
 
     private static final String MODEL_SUGGESTIONS_ICON = "hx_deepseek_ic_chat_off";
 
@@ -319,11 +318,6 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
                     AppliedPatches.removeModelSwitchSuggestionsName(),
                     AppliedPatches.removeModelSwitchSuggestionsDescription(), RestartPolicy.LIVE);
         }
-        if (AppliedPatches.showExpertAndVisionModels()) {
-            addSwitchRow(messageBox, MODELS_ICON, PatchSettings.SHOW_EXPERT_AND_VISION_MODELS,
-                    AppliedPatches.showExpertAndVisionModelsName(),
-                    AppliedPatches.showExpertAndVisionModelsDescription(), RestartPolicy.REQUIRED);
-        }
         LinearLayout home = this.rows.card();
         if (AppliedPatches.standardHomeGreeting()) {
             if (StandardGreetingOverride.isActive(AppliedPatches.customGreeting(),
@@ -544,7 +538,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
     @Override
     protected SettingsStyle createStyle() {
-        this.style = new SettingsStyle(this);
+        this.style = SettingsStyle.forSettingsPages(this);
         return this.style;
     }
 
