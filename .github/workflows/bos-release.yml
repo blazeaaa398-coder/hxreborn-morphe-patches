@@ -28,7 +28,7 @@ jobs:
               return [c["packageName"] for c in p.get("compatiblePackages") or []]
           allpkgs = {x for p in d["patches"] for x in pkgs(p)}
           print("version", d.get("version"), "patches", len(d["patches"]), "packages", len(allpkgs))
-          assert d.get("version") == "1.112.11"
+          assert d.get("version") == "1.112.12"
           assert "com.community.oneroom" not in allpkgs
           assert "com.community.mbox.tv" not in allpkgs
           names = {p["name"] for p in d["patches"]}
@@ -132,5 +132,5 @@ jobs:
           test -n "$MPP"
           gh release create "v$VERSION" "$MPP" patches-list.json \
             --title "BOS v$VERSION" \
-            --notes "Improved version: code rechecked, trackers removed, no data collected. BOS fork v1.112.11 - clean cherry-picks from upstream hxreborn v1.118.0 and v1.118.1 onto v1.112.10: Viber Disable AI features hides bot chats and notifications, promotions fix keeps contact filters; Proton Mail Keep text size while writing and 7.12.16 support; Proton VPN Reconnect when stuck (in-app switch off by default in BOS, traffic may bypass the VPN for about a second when it reconnects); Duolingo Accept last speaking try (in-app switch off by default in BOS); Outlook Keep notifications dismissed, 5.2649.2 support and AI/ML API provider for BYOK summaries; AliExpress 8.182.2, MuscleWiki 3.2.9, Perplexity 2.109.2 with signing certificate; TradingView custom minute/hour intervals and more indicators on 2m; DeepSeek Russian translation, edit/regenerate past six versions, custom instructions hidden in the edit box, AMOLED Settings pages, Expert/Vision choices removed; shared patches-menu Patch status animation and changelog plain text. BOS defaults preserved. MovieBox, DeepSeek Local API, changelog translation, AdConsent and non-BOS apps not taken. Not device-tested." \
+            --notes "Improved version: code rechecked, trackers removed, no data collected. BOS fork v1.112.12 - fix Spoof signature failing with Could not find string instruction <package-name> when the shared dependency executes more than once in one patching session (reported on AliExpress 8.182.2 with the reward patches). spoofSignature() is now idempotent: already-written package name/certificate values are recognised, and an application hierarchy that already extends the spoof host is left untouched. No patch, default, target or extension changes. Not device-tested." \
             || gh release upload "v$VERSION" "$MPP" patches-list.json --clobber

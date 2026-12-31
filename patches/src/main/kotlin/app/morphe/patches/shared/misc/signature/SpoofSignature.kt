@@ -9,11 +9,13 @@ package app.morphe.patches.shared.misc.signature
 
 import app.morphe.patcher.PackageMetadata
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.Compatibility
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.packageMetadata
+import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.all.misc.fix.spoofsignature.isCertMaybeInauthentic
@@ -22,6 +24,7 @@ import app.morphe.util.NoCertificateException
 import app.morphe.util.getEndEntityCertificate
 import app.morphe.util.indexOfFirstStringInstructionOrThrow
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.reference.StringReference
 import java.security.MessageDigest
 import java.security.cert.X509Certificate
 import java.util.Base64
@@ -41,14 +44,23 @@ internal fun spoofSignature(
     mutableClassDefBy(SPOOF_SIGNATURE_CLASS)
         .methods.single { it.name == "<clinit>" }
         .apply {
-            replaceString(PACKAGE_NAME_PLACEHOLDER, packageMetadata.packageName)
-            replaceString(
+            // BOS: idempotent. The patcher can execute this shared dependency
+            // more than once in one session (e.g. AliExpress reward patches
+            // each depend on Spoof signature, which may also be selected
+            // explicitly). The first run replaces the placeholders, so a
+            // later run must recognise the already-written values instead
+            // of failing on the missing placeholder.
+            replacePlaceholder(PACKAGE_NAME_PLACEHOLDER, packageMetadata.packageName)
+            replacePlaceholder(
                 CERTIFICATE_PLACEHOLDER,
                 Base64.getEncoder().encodeToString(certificate.encoded),
             )
         }
 
-    applicationRoot(applicationClass).setSuperClass(hostClass)
+    val root = applicationRoot(applicationClass)
+    if (root.type != hostClass) {
+        root.setSuperClass(hostClass)
+    }
 }
 
 internal fun X509Certificate.digest(algorithm: String): ByteArray = MessageDigest.getInstance(algorithm).digest(encoded)
@@ -94,6 +106,18 @@ private fun declaredSignatures(packageName: String): Set<String> =
         .flatMap { it.signatures.orEmpty() }
         .toSet()
 
+private fun MutableMethod.replacePlaceholder(placeholder: String, value: String) {
+    val strings = instructions.mapNotNull { it.getReference<StringReference>()?.string }
+    if (placeholder !in strings) {
+        if (value in strings) return
+        throw PatchException(
+            "Could not find string instruction: '$placeholder' in $SPOOF_SIGNATURE_CLASS <clinit>, " +
+                "and the expected value is not present either",
+        )
+    }
+    replaceString(placeholder, value)
+}
+
 internal fun MutableMethod.replaceString(placeholder: String, value: String) {
     val index = indexOfFirstStringInstructionOrThrow(placeholder)
     val register = getInstruction<OneRegisterInstruction>(index).registerA
@@ -114,9 +138,8 @@ private fun applicationRoot(applicationClass: String): MutableClass {
         classDef = mutableClassDefBy(superclass)
     }
 
-    if (classDef.type == SPOOF_SIGNATURE_CLASS) {
-        throw PatchException("Application hierarchy already extends $SPOOF_SIGNATURE_CLASS")
-    }
-
+    // BOS: on a repeat run the walk ends at the spoof host class itself,
+    // which already extends android.app.Application. That is the applied
+    // state, not an error; the caller leaves its superclass untouched.
     return classDef
 }
