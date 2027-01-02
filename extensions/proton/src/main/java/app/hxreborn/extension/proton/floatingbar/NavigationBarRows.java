@@ -50,7 +50,7 @@ public final class NavigationBarRows {
                 }));
         if (enabled) {
             rows.add(
-                    activity.pageRow(PatchesIcons.BLUR_ON, NavigationBarPage.TITLE, NavigationBarPage.summary(activity),
+                    activity.pageRow("floating_navigation_bar_page", PatchesIcons.BLUR_ON, NavigationBarPage.TITLE, NavigationBarPage.summary(activity),
                             () -> new NavigationBarPage.Builder(activity).style(activity.style())
                                 .rows(activity.rows())
                                 .preview(NavigationOverlay.preview(activity))
