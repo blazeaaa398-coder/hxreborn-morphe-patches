@@ -25,6 +25,7 @@ import java.util.List;
 import android.content.Context;
 import android.content.res.ColorStateList;
 import android.graphics.drawable.Drawable;
+import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.LayerDrawable;
 import android.graphics.drawable.RippleDrawable;
@@ -206,6 +207,12 @@ public abstract class SettingsRows {
         return row;
     }
 
+    public void addRiskMark(LinearLayout row, String risk) {
+        if (risk != null && row.getChildAt(0) instanceof ImageView) {
+            new RiskMark(this.context, this.style, risk).addTo(row);
+        }
+    }
+
     public LinearLayout patchSwitchRow(LinearLayout card, int iconId, String patchName, String description,
             boolean checked, RestartSetting setting, SwitchChangeListener listener) {
         return patchSwitchRow(card, iconId, patchName, MenuStrings.patchName(this.context, patchName), description,
@@ -250,14 +257,16 @@ public abstract class SettingsRows {
         actionRow(card, iconName, title, description, () -> action.show(setting));
     }
 
-    public void choiceRow(LinearLayout card, int iconId, String title, String description, String value,
+    public TextView choiceRow(LinearLayout card, int iconId, String title, String description, String value,
             RestartSetting setting, ChoiceAction action) {
-        valueActionRow(card, iconId, title, description, () -> action.show(setting)).setText(value);
+        TextView valueView = valueActionRow(card, iconId, title, description, () -> action.show(setting));
+        valueView.setText(value);
+        return valueView;
     }
 
-    public void choiceRow(LinearLayout card, String iconName, String title, String description, String value,
+    public TextView choiceRow(LinearLayout card, String iconName, String title, String description, String value,
             RestartSetting setting, ChoiceAction action) {
-        choiceRow(card, this.style.iconResource(iconName), title, description, value, setting, action);
+        return choiceRow(card, this.style.iconResource(iconName), title, description, value, setting, action);
     }
 
     public static SeekBar.OnSeekBarChangeListener sliderListener(RestartSetting setting,
@@ -654,4 +663,93 @@ public abstract class SettingsRows {
         return value != null && !value.isEmpty();
     }
 
+
+    // BOS adaptation of upstream row keys (6ffe3bc70): keyed overloads delegate to the
+    // existing BOS rows unchanged. Keys are not stored (new-settings dot held), so the
+    // approved menu look and behaviour are preserved exactly.
+
+    public static View lastRow(LinearLayout card) {
+        return card.getChildAt(card.getChildCount() - 1);
+    }
+
+    public void showAsDefault(TextView value, boolean unchanged) {
+        value.setTextColor(unchanged ? this.style.secondaryText : this.style.accent);
+        value.setTypeface(unchanged ? Typeface.DEFAULT : this.style.medium);
+    }
+
+    protected LinearLayout createSwitchRow(LinearLayout card, String key, int iconId, String title,
+            String description, boolean checked, SwitchChangeListener listener) {
+        return createSwitchRow(card, iconId, title, description, checked, listener);
+    }
+
+    protected LinearLayout createSwitchRow(LinearLayout card, String key, String iconName, String title,
+            String description, boolean checked, SwitchChangeListener listener) {
+        return createSwitchRow(card, iconName, title, description, checked, listener);
+    }
+
+    public LinearLayout actionRow(LinearLayout card, String key, int iconId, String title, String description,
+            Runnable action) {
+        actionRow(card, iconId, title, description, action);
+        return (LinearLayout) lastRow(card);
+    }
+
+    public LinearLayout actionRow(LinearLayout card, String key, String iconName, String title, String description,
+            Runnable action) {
+        actionRow(card, iconName, title, description, action);
+        return (LinearLayout) lastRow(card);
+    }
+
+    public LinearLayout pageRow(LinearLayout card, String key, String iconName, String title, String description,
+            Runnable open) {
+        pageRow(card, iconName, title, description, open);
+        return (LinearLayout) lastRow(card);
+    }
+
+    public LinearLayout searchablePageRow(LinearLayout card, String key, String iconName, String title,
+            String description, Runnable open) {
+        return pageRow(card, key, iconName, title, description, open);
+    }
+
+    public LinearLayout patchPageRow(LinearLayout card, String key, String iconName, String patchName, String title,
+            String description, Runnable open) {
+        return pageRow(card, key, iconName, title, description, open);
+    }
+
+    public LinearLayout patchRow(LinearLayout card, String key, String iconName, String title, String description) {
+        patchRow(card, iconName, title, description);
+        return (LinearLayout) lastRow(card);
+    }
+
+    public LinearLayout patchRow(LinearLayout card, String key, int iconId, String title, String description) {
+        patchRow(card, iconId, title, description);
+        return (LinearLayout) lastRow(card);
+    }
+
+    public TextView valueActionRow(LinearLayout card, String key, String iconName, String title, String description,
+            Runnable action) {
+        return valueActionRow(card, iconName, title, description, action);
+    }
+
+    public TextView valueActionRow(LinearLayout card, String key, int iconId, String title, String description,
+            Runnable action) {
+        return valueActionRow(card, iconId, title, description, action);
+    }
+
+    public TextView valueActionRow(LinearLayout card, String key, String iconName, String title, String description,
+            View leadingValueView, Runnable action) {
+        return valueActionRow(card, iconName, title, description, leadingValueView, action);
+    }
+
+    public TextView valueActionRow(LinearLayout card, String key, int iconId, String title, String description,
+            View leadingValueView, Runnable action) {
+        return valueActionRow(card, iconId, title, description, leadingValueView, action);
+    }
+
+    public void valueRow(LinearLayout card, String key, String iconName, String label, String value) {
+        valueRow(card, iconName, label, value);
+    }
+
+    public void valueRow(LinearLayout card, String key, int iconId, String label, String value) {
+        valueRow(card, iconId, label, value);
+    }
 }

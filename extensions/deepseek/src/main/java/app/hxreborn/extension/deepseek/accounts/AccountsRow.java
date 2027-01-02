@@ -40,8 +40,9 @@ public final class AccountsRow {
         String name = AppliedPatches.accountSwitcherName();
         menu.rows().patchStates().report(name, true);
         menu.rows()
-            .pageRow(card, ICON, MenuStrings.patchName(activity, name),
-                    MenuStrings.patchDescription(activity, name, AppliedPatches.accountSwitcherDescription()),
+            .pageRow(
+                    card, "accountSwitcher", ICON, MenuStrings.patchName(activity, name), MenuStrings
+                        .patchDescription(activity, name, AppliedPatches.accountSwitcherDescription()),
                     () -> openPage(menu));
     }
 

@@ -63,8 +63,9 @@ public final class LauncherIconRow {
         ImageView preview = ChoicePreview.create(activity, menu.style(), LauncherIcons.preview(activity, current),
                 ROW_PREVIEW_DP);
         TextView value = menu.rows()
-            .valueActionRow(card, ICON, title,
-                    MenuStrings.patchDescription(activity, name, AppliedPatches.chooseLauncherIconDescription()),
+            .valueActionRow(card, setting.key(), ICON, title,
+                    MenuStrings.patchDescription(activity, name,
+                            AppliedPatches.chooseLauncherIconDescription()),
                     preview, () -> choose(menu, title, () -> {
                         refresh.run();
                         setting.changed();

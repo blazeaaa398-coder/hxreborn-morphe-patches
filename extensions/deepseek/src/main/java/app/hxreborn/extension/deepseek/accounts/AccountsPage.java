@@ -45,6 +45,7 @@ final class AccountsPage {
     private static final String REMOVE_ICON = "hx_deepseek_ic_account_remove";
 
     private static final int CARD_GAP_DP = 16;
+    private static final String ADD_KEY = "add_account";
 
     private final PatchesMenuScreen menu;
 
@@ -80,7 +81,7 @@ final class AccountsPage {
         this.column.addView(list);
         if (current != null) {
             LinearLayout actions = rows.card();
-            rows.actionRow(actions, ADD_ICON, text("add_title", "Add another account"),
+            rows.actionRow(actions, ADD_KEY, ADD_ICON, text("add_title", "Add another account"),
                     text("add_description", "Keeps the current account signed in"), () -> confirmAdd(current));
             LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT,
                     LinearLayout.LayoutParams.WRAP_CONTENT);
@@ -93,8 +94,8 @@ final class AccountsPage {
     }
 
     private void addCurrentRow(LinearLayout list, SavedAccount account) {
-        this.menu.rows().patchRow(list, CURRENT_ICON, label(account), text("current_description", "Current account"));
-        LinearLayout row = lastRow(list);
+        LinearLayout row = this.menu.rows()
+            .patchRow(list, account.id, CURRENT_ICON, label(account), text("current_description", "Current account"));
         ((ImageView) row.getChildAt(0))
             .setImageDrawable(this.menu.style().hostIcon(CURRENT_ICON, this.menu.style().accent));
     }
@@ -102,8 +103,8 @@ final class AccountsPage {
     private void addSavedRow(LinearLayout list, SavedAccount account) {
         String description = account.isReadable() ? text("switch_description", "Tap to switch")
                 : text("unreadable_description", "Can't be opened. Remove it and sign in again");
-        this.menu.rows().actionRow(list, ACCOUNT_ICON, label(account), description, () -> confirmSwitch(account));
-        LinearLayout row = lastRow(list);
+        LinearLayout row = this.menu.rows()
+            .actionRow(list, account.id, ACCOUNT_ICON, label(account), description, () -> confirmSwitch(account));
         SettingsStyle style = this.menu.style();
         View remove = style.appBarAction(style.hostIcon(REMOVE_ICON, style.secondaryText),
                 text("remove_label", "Remove %1$s", label(account)), () -> confirmRemove(account));

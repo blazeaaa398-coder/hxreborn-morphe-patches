@@ -48,8 +48,9 @@ public final class KeywordRainRow {
         RestartSetting setting = menu.setting(PatchSettings.KEYWORD_RAIN, RestartPolicy.LIVE, KeywordRain::saved);
         String title = MenuStrings.patchName(activity, name);
         TextView value = menu.rows()
-            .valueActionRow(card, ICON, title,
-                    MenuStrings.patchDescription(activity, name, AppliedPatches.keywordRainDescription()),
+            .valueActionRow(card, setting.key(), ICON, title,
+                    MenuStrings.patchDescription(activity, name,
+                            AppliedPatches.keywordRainDescription()),
                     () -> new KeywordRainDialog(activity, menu.style()).show(title, () -> {
                         refresh.run();
                         setting.changed();

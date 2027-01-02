@@ -18,17 +18,12 @@
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to
  * this code.
  */
-package app.hxreborn.extension.aliexpress.rewards;
+package app.hxreborn.extension.aliexpress.sharing;
 
-import android.app.Activity;
+public interface ShareContent {
 
-import app.hxreborn.extension.shared.activitycallbacks.ActivityCallbacksAdapter;
+    String patch_getContentUrl();
 
-final class ActivityReturns extends ActivityCallbacksAdapter {
-
-    @Override
-    public void onActivityResumed(Activity activity) {
-        LaunchRewards.runOnLaunch();
-    }
+    void patch_setTitle(String title);
 
 }

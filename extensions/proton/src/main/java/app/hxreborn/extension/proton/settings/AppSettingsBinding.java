@@ -26,6 +26,8 @@ import java.util.Map;
 
 import android.view.View;
 
+import app.hxreborn.extension.proton.accent.AccentColor;
+
 @SuppressWarnings("unused")
 public final class AppSettingsBinding {
 
@@ -38,6 +40,13 @@ public final class AppSettingsBinding {
         @Override
         public void layoutRows(SettingsScreen screen, List<View> rows) {
         }
+
+        @Override
+        public int darkButtonColor() {
+            return AccentColor.STOCK_LIGHT_ACCENT;
+        }
+
+
 
         @Override
         public boolean hasLayoutComponents() {

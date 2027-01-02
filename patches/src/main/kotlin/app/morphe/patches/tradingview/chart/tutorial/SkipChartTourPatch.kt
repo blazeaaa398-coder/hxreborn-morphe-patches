@@ -12,7 +12,10 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.tradingview.misc.settings.markPatchApplied
+import app.morphe.patches.tradingview.misc.settings.addInstructionsWhenSwitchOn
 import app.morphe.patches.tradingview.misc.settings.patchesSettingsPatch
+
+private const val SKIP_CHART_TOUR_KEY = "skip_chart_tour"
 
 @Suppress("unused")
 val skipChartTourPatch: Patch = patch(
@@ -24,7 +27,29 @@ val skipChartTourPatch: Patch = patch(
 
     execute {
         markPatchApplied("skipChartTour", skipChartTourPatch)
-        NewUserTutorialFingerprint.method.returnEarly(false)
-        UpdatedUserTutorialFingerprint.method.returnEarly(false)
+        val tourOffer = ChartTourOfferFingerprint.methodOrNull
+        if (tourOffer != null) {
+            tourOffer.offerNothingWhenTourSkipped()
+        } else {
+            NewUserTutorialFingerprint.method.returnFalseWhenTourSkipped()
+            UpdatedUserTutorialFingerprint.method.returnFalseWhenTourSkipped()
+        }
     }
 }
+
+private fun MutableMethod.offerNothingWhenTourSkipped() = addInstructionsWhenSwitchOn(
+    SKIP_CHART_TOUR_KEY,
+    """
+        invoke-static { }, Ljava/util/Collections;->emptyList()Ljava/util/List;
+        move-result-object t0
+        return-object t0
+    """,
+)
+
+private fun MutableMethod.returnFalseWhenTourSkipped() = addInstructionsWhenSwitchOn(
+    SKIP_CHART_TOUR_KEY,
+    """
+        const/4 t0, 0x0
+        return t0
+    """,
+)

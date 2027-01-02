@@ -49,8 +49,9 @@ public final class InstructionsRow {
                 CustomInstructions::saved);
         String title = MenuStrings.patchName(activity, name);
         TextView value = menu.rows()
-            .valueActionRow(card, ICON, title,
-                    MenuStrings.patchDescription(activity, name, AppliedPatches.customInstructionsDescription()),
+            .valueActionRow(card, setting.key(), ICON, title,
+                    MenuStrings.patchDescription(activity, name,
+                            AppliedPatches.customInstructionsDescription()),
                     () -> new InstructionsDialog(activity, menu.style()).show(title, () -> {
                         refresh.run();
                         setting.changed();

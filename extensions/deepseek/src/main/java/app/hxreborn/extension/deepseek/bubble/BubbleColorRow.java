@@ -50,8 +50,9 @@ public final class BubbleColorRow {
                 () -> UserBubbleColor.savedLight() + "," + UserBubbleColor.savedDark());
         String title = MenuStrings.patchName(activity, name);
         TextView value = menu.rows()
-            .valueActionRow(card, ICON, title,
-                    MenuStrings.patchDescription(activity, name, AppliedPatches.customUserMessageColorDescription()),
+            .valueActionRow(card, setting.key(), ICON, title,
+                    MenuStrings.patchDescription(activity, name,
+                            AppliedPatches.customUserMessageColorDescription()),
                     () -> new BubbleColorDialog(activity, menu.style()).show(title, () -> {
                         refresh.run();
                         setting.changed();

@@ -86,8 +86,8 @@ internal object AppCompatibilities {
             "4fc3b267393ea2351c4716b37e6910517f197eb479bc43d9c9a5a46d49dd700e",
         ),
         targets = listOf(
-            AppTarget(version = "8.180.6", versionCode = 80006006, minSdk = 21),
             AppTarget(version = "8.182.2", versionCode = 80006015, minSdk = 21),
+            AppTarget(version = "8.185.2", versionCode = 80006023, minSdk = 24),
         ),
     )
 
@@ -1684,8 +1684,8 @@ internal object AppCompatibilities {
         appIconColor = 0x264294,
         signatures = setOf("349b485d627caaf4498794ec066b43928bf8b8cc6c9de6410b2b5ba5643c6f93"),
         targets = listOf(
-            AppTarget(version = "3.2.8", versionCode = 328001, minSdk = 26),
             AppTarget(version = "3.2.9", versionCode = 329023, minSdk = 26),
+            AppTarget(version = "3.3.0", versionCode = 330001, minSdk = 26),
         ),
     )
 
@@ -1948,8 +1948,8 @@ internal object AppCompatibilities {
             "cc66de496bc68a04cfcdc4db906b602a1a3ee916af6c4b3e772ac2755190f50f",
         ),
         targets = listOf(
-            AppTarget(version = "5.2647.1", versionCode = 72647119, minSdk = 30),
             AppTarget(version = "5.2649.2", versionCode = 72649146, minSdk = 30),
+            AppTarget(version = "5.2649.3", versionCode = 72649147, minSdk = 30),
         ),
     )
 
@@ -2848,8 +2848,8 @@ internal object AppCompatibilities {
             "44f047fc6b34b0ba0c491f825bb4e43770d2bc941220d290a70f3a8467aed601",
         ),
         targets = listOf(
-            AppTarget(version = "1.20.86.0.1002565", versionCode = 1002565, minSdk = 26),
             AppTarget(version = "1.20.87.2.1002610", versionCode = 1002610, minSdk = 26),
+            AppTarget(version = "1.20.89.0.1002655", versionCode = 1002655, minSdk = 29),
         ),
     )
 

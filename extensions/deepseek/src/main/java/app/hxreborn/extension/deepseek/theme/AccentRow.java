@@ -52,9 +52,10 @@ public final class AccentRow {
         ImageView swatch = ChoicePreview.create(activity, menu.style(), AccentSwatch.create(menu.style(), saved),
                 AccentSwatch.ROW_DP);
         TextView value = menu.rows()
-            .valueActionRow(card, ICON, title,
-                    MenuStrings.patchDescription(activity, name, AppliedPatches.customAccentColorDescription()), swatch,
-                    () -> new AccentDialog(activity, menu.style()).show(title, () -> {
+            .valueActionRow(card, setting.key(), ICON, title,
+                    MenuStrings.patchDescription(activity, name,
+                            AppliedPatches.customAccentColorDescription()),
+                    swatch, () -> new AccentDialog(activity, menu.style()).show(title, () -> {
                         refresh.run();
                         setting.changed();
                     }));

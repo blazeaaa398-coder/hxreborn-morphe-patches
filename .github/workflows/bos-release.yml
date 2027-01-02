@@ -28,7 +28,7 @@ jobs:
               return [c["packageName"] for c in p.get("compatiblePackages") or []]
           allpkgs = {x for p in d["patches"] for x in pkgs(p)}
           print("version", d.get("version"), "patches", len(d["patches"]), "packages", len(allpkgs))
-          assert d.get("version") == "1.112.12"
+          assert d.get("version") == "1.112.13"
           assert "com.community.oneroom" not in allpkgs
           assert "com.community.mbox.tv" not in allpkgs
           names = {p["name"] for p in d["patches"]}
@@ -98,6 +98,8 @@ jobs:
               ("Keep notifications dismissed", "com.microsoft.office.outlook", True),
               ("Keep text size while writing", "ch.protonmail.android", True),
               ("Disable AI features", "com.viber.voip", True),
+              ("Sort servers by latency", "ch.protonvpn.android", True),
+              ("Sanitize sharing links", "com.alibaba.aliexpresshd", True),
           ]
           for name, pkg, want in checks:
               got = [p["default"] for p in d["patches"] if p["name"] == name and pkg in pkgs(p)]
@@ -112,11 +114,25 @@ jobs:
           assert {"8.22.05", "8.23.02"} <= targets("com.tippingcanoe.peppernl"), targets("com.tippingcanoe.peppernl")
           assert {"5.22.3.0", "5.22.38.0"} <= targets("ch.protonvpn.android"), targets("ch.protonvpn.android")
           assert {"29.9.0.0", "29.11.2.0"} <= targets("com.viber.voip"), targets("com.viber.voip")
+          assert len(d["patches"]) == 950, len(d["patches"])
+          assert {"5.2649.3", "5.2649.2"} <= targets("com.microsoft.office.outlook"), targets("com.microsoft.office.outlook")
+          assert {"3.3.0", "3.2.9"} <= targets("com.musclewiki.macro"), targets("com.musclewiki.macro")
+          assert {"8.185.2", "8.182.2"} <= targets("com.alibaba.aliexpresshd"), targets("com.alibaba.aliexpresshd")
+          assert {"1.20.89.0.1002655", "1.20.87.2.1002610"} <= targets("com.tradingview.tradingviewapp"), targets("com.tradingview.tradingviewapp")
+          for banned in ("snapseed", "grammarly", "peppedia", "moviebox", "oneroom", "dashhook"):
+              assert not any(banned in x.lower() for x in allpkgs), banned
+          def src(path):
+              return open(path).read()
+          assert "PatchSettings.isEnabled(KEY, false)" in src("extensions/proton/src/main/java/app/hxreborn/extension/protonvpn/serversorting/ServerSortingSettings.java")
+          assert "PatchSettings.isEnabled(KEY, false)" in src("extensions/proton/src/main/java/app/hxreborn/extension/protonvpn/reconnect/StuckReconnect.java")
+          assert "ACCEPT_LAST_SPEAKING_TRY" in src("extensions/duolingo/src/main/java/app/hxreborn/extension/duolingo/PatchSettings.java").split("OFF_BY_DEFAULT")[1].split(";")[0]
+          ali = src("extensions/aliexpress/src/main/java/app/hxreborn/extension/aliexpress/PatchSettings.java")
+          assert "getInt(REWARD_CHECK_MINUTES_KEY, CHECK_ON_RETURN)" in ali
           import glob
           mpp = [x for x in glob.glob("patches/build/libs/patches-*.mpp") if "sources" not in x and "javadoc" not in x]
           assert len(mpp) == 1, mpp
           z = zipfile.ZipFile(mpp[0])
-          for term in (b"aoneroom", b"dashhook", b"oneroom", b"mbox.tv", b"skipadconsentform", b"deepseek/misc/localapi", b"LocalApiPatch", b"translate.yandex", b"clients5.google.com"):
+          for term in (b"aoneroom", b"dashhook", b"oneroom", b"mbox.tv", b"skipadconsentform", b"deepseek/misc/localapi", b"LocalApiPatch", b"translate.yandex", b"clients5.google.com", b"translate.googleapis.com"):
               hits = [n for n in z.namelist() if term in z.read(n).lower()]
               assert not hits, (term, hits)
           print("BOS defaults ok, no MovieBox strings in", mpp[0])
@@ -132,5 +148,5 @@ jobs:
           test -n "$MPP"
           gh release create "v$VERSION" "$MPP" patches-list.json \
             --title "BOS v$VERSION" \
-            --notes "Improved version: code rechecked, trackers removed, no data collected. BOS fork v1.112.12 - fix Spoof signature failing with Could not find string instruction <package-name> when the shared dependency executes more than once in one patching session (reported on AliExpress 8.182.2 with the reward patches). spoofSignature() is now idempotent: already-written package name/certificate values are recognised, and an application hierarchy that already extends the spoof host is left untouched. No patch, default, target or extension changes. Not device-tested." \
+            --notes "Improved version: code rechecked, trackers removed, no data collected. BOS fork v1.112.13 - narrow cherry-pick of upstream v1.119.0: Proton VPN Sort servers by latency (in-app switch OFF by default), Proton accent brightness, AliExpress 8.185.2 with daily-rewards-once + check interval (On open default) + sanitize sharing links + remove bundle deals, TradingView 1.20.89 with slow-script paywall cover, Viber Suggest replies hidden, Outlook 5.2649.3, MuscleWiki 3.3.0, patcher 2.9.2. No MovieBox/Snapseed/Grammarly/PepPedia/DeepSeek Local API. Not device-tested." \
             || gh release upload "v$VERSION" "$MPP" patches-list.json --clobber

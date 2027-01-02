@@ -506,6 +506,16 @@ public final class PatchedBuild {
         }
 
         @Implementation
+        public static boolean sortServers() {
+            return true;
+        }
+
+        @Implementation
+        public static String sortServersName() {
+            return "Sort servers by latency";
+        }
+
+        @Implementation
         public static boolean unlockLanConnections() {
             return true;
         }

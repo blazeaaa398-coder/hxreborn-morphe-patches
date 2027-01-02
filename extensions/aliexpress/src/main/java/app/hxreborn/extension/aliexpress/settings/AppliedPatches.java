@@ -55,10 +55,22 @@ public final class AppliedPatches {
 
     public static final String CLAIM_GOGO_MATCH_CHECK_IN = "Claim GoGo Match check-in";
 
+    public static final String SHOW_REWARD_MESSAGES = "Show reward messages";
+
+    public static final String SANITIZE_SHARING_LINKS = "Sanitize sharing links";
+
     public static final List<String> SWITCH_KEYS = Collections.unmodifiableList(
             Arrays.asList(REMOVE_SPONSORED_ITEMS, REMOVE_BUNDLE_DEALS, HIDE_SUPER_DEALS, DISABLE_ANALYTICS,
                     DISABLE_UPDATE_PROMPTS, ENABLE_IMAGE_SAVING, REMOVE_PROMOTIONAL_POPUPS, SKIP_SPLASH_PROMOTIONS,
-                    COLLECT_DAILY_COINS, USE_DAILY_SPIN, CLAIM_GOGO_MATCH_CHECK_IN, FLOATING_NAVIGATION_BAR));
+                    COLLECT_DAILY_COINS, USE_DAILY_SPIN, CLAIM_GOGO_MATCH_CHECK_IN, SHOW_REWARD_MESSAGES,
+                    FLOATING_NAVIGATION_BAR, SANITIZE_SHARING_LINKS));
+
+    private static final List<String> KEYS = Collections
+        .unmodifiableList(Arrays.asList("collectDailyCoins", "disableAnalytics", "disableUpdatePrompts",
+                "enableImageSaving", "darkTheme", "fixBackNavigation", "floatingNavigationBar", "gmsCoreSupport",
+                "hideNavigationButtons", "removePromotionalNotifications", "removePromotionalPopups",
+                "removeBundleDeals", "removeSponsoredItems", "sanitizeSharingLinks", "skipSplashPromotions",
+                "spoofSignature", "useDailySpin", "claimGoGoMatchCheckIn", "chooseCheckoutCurrency", "cloneApp"));
 
     private AppliedPatches() {
     }
@@ -68,7 +80,8 @@ public final class AppliedPatches {
                 enableImageSavingName(), darkThemeName(), floatingNavigationBarName(), gmsCoreSupportName(),
                 hideNavigationButtonsName(), removePromotionalPopupsName(), removeBundleDealsName(),
                 removeSponsoredItemsName(), skipSplashPromotionsName(), spoofSignatureName(), useDailySpinName(),
-                claimGoGoMatchCheckInName(), chooseCheckoutCurrencyName(), cloneAppName());
+                claimGoGoMatchCheckInName(), chooseCheckoutCurrencyName(), cloneAppName(),
+                sanitizeSharingLinksName());
     }
 
     private static String metadata(String key, boolean description) {
@@ -263,4 +276,16 @@ public final class AppliedPatches {
         return description("useDailySpin");
     }
 
+
+    public static boolean sanitizeSharingLinks() {
+        return isApplied("sanitizeSharingLinks");
+    }
+
+    public static String sanitizeSharingLinksName() {
+        return name("sanitizeSharingLinks");
+    }
+
+    public static String sanitizeSharingLinksDescription() {
+        return description("sanitizeSharingLinks");
+    }
 }
