@@ -37,7 +37,7 @@ final class ServerSortingSettings {
     }
 
     static boolean isEnabled() {
-        return PatchSettings.isEnabled(KEY, false) // BOS: latency probing OFF by default;
+        return PatchSettings.isEnabled(KEY, false); // BOS: latency probing OFF by default
     }
 
     static void setEnabled(boolean enabled) {
