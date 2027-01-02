@@ -186,6 +186,10 @@ public final class PatchSettings {
         return isFeatureEnabled(AppliedPatches.removePromotionalPopups(), AppliedPatches.REMOVE_PROMOTIONAL_POPUPS);
     }
 
+    public static boolean sanitizeSharingLinks() {
+        return isFeatureEnabled(AppliedPatches.sanitizeSharingLinks(), AppliedPatches.SANITIZE_SHARING_LINKS);
+    }
+
     public static boolean skipSplashPromotions() {
         return isFeatureEnabled(AppliedPatches.skipSplashPromotions(), AppliedPatches.SKIP_SPLASH_PROMOTIONS);
     }

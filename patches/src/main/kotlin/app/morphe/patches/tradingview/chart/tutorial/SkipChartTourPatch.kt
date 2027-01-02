@@ -14,6 +14,7 @@ import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.tradingview.misc.settings.markPatchApplied
 import app.morphe.patches.tradingview.misc.settings.addInstructionsWhenSwitchOn
 import app.morphe.patches.tradingview.misc.settings.patchesSettingsPatch
+import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 
 private const val SKIP_CHART_TOUR_KEY = "skip_chart_tour"
 

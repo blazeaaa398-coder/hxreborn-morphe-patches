@@ -51,6 +51,7 @@ private const val DIVIDER_ID = "hx_tradingview_navigation_divider"
 private const val PILL_DRAWABLE = "hx_tradingview_glass_navigation"
 private const val LEGACY_FILL_ATTRIBUTE = "colorBackground"
 private const val CONTENT_ID = "main_fl_content_container"
+private const val SNACKBAR_CLASS = "Lcom/google/android/material/snackbar/BaseTransientBottomBar;"
 private const val SNACKBAR_VIEW = "$SNACKBAR_CLASS->view:Lcom/google/android/material/snackbar/BaseTransientBottomBar\$SnackbarBaseLayout;"
 private const val VIEW_HOLDER_ITEM = "Landroidx/recyclerview/widget/RecyclerView\$ViewHolder;->itemView:Landroid/view/View;"
 private val SETTING_STUBS = mapOf(
