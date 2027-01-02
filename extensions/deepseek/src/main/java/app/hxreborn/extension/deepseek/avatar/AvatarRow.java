@@ -23,6 +23,7 @@ package app.hxreborn.extension.deepseek.avatar;
 import android.app.Activity;
 import android.content.Context;
 import android.widget.LinearLayout;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import app.hxreborn.extension.deepseek.PatchSettings;
