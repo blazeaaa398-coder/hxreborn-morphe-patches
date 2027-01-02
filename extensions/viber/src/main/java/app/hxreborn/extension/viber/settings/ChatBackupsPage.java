@@ -170,7 +170,7 @@ final class ChatBackupsPage {
         if (this.usage != null) {
             folder.setText(Formatter.formatShortFileSize(this.activity, this.usage.totalBytes()));
         }
-        this.rows.choiceRow(this.scheduled, KEEP_ICON, text("hx_viber_auto_backup_keep_title", "Maximum backups"),
+        TextView keep = this.rows.choiceRow(this.scheduled, KEEP_ICON, text("hx_viber_auto_backup_keep_title", "Maximum backups"),
                 text("hx_viber_auto_backup_keep_summary", "Deletes older scheduled backups past this limit"),
                 BackupKeep.label(this.activity, PatchSettings.autoBackupKeep()),
                 this.activity.setting(PatchSettings.AUTO_BACKUP_KEEP, RestartPolicy.LIVE,
